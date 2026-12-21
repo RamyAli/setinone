@@ -1,0 +1,999 @@
+{
+ "desktop": {
+  "viewport": [
+   1440,
+   900
+  ],
+  "page_height": 7656,
+  "screens": 8.5,
+  "clarity_score": 64,
+  "clarity_sub": {
+   "visual_complexity": {
+    "value": 6.22,
+    "unit": "% edge pixels",
+    "score": 81,
+    "weight": 0.25
+   },
+   "attention_focus": {
+    "value": 26.4,
+    "unit": "% of attention in top 10% of area",
+    "score": 38,
+    "weight": 0.2
+   },
+   "competing_targets": {
+    "value": 27,
+    "unit": "clickable targets in first screen",
+    "score": 69,
+    "weight": 0.15
+   },
+   "headline_clarity": {
+    "value": 15,
+    "unit": "px largest live text in first screen, no H1; message only inside banner images",
+    "score": 30,
+    "weight": 0.2
+   },
+   "text_legibility": {
+    "value": 100.0,
+    "unit": "% of 19 text items pass WCAG AA; 0 under 12px",
+    "score": 100,
+    "weight": 0.2
+   },
+   "colorfulness_info": {
+    "value": 25.4,
+    "unit": "Hasler-Suesstrunk (informational)",
+    "score": null,
+    "weight": 0
+   }
+  },
+  "fixations": [
+   {
+    "order": 1,
+    "x": 1147,
+    "y": 40
+   },
+   {
+    "order": 2,
+    "x": 933,
+    "y": 44
+   },
+   {
+    "order": 3,
+    "x": 802,
+    "y": 326
+   },
+   {
+    "order": 4,
+    "x": 570,
+    "y": 76
+   },
+   {
+    "order": 5,
+    "x": 1165,
+    "y": 899
+   },
+   {
+    "order": 6,
+    "x": 772,
+    "y": 76
+   }
+  ],
+  "aoi_first_screen": [
+   {
+    "name": "Search bar",
+    "attention": 8.9,
+    "area": 3.2
+   },
+   {
+    "name": "Logo",
+    "attention": 0.2,
+    "area": 0.3
+   },
+   {
+    "name": "Deals pill",
+    "attention": 0.4,
+    "area": 0.2
+   },
+   {
+    "name": "Category nav bar",
+    "attention": 4.3,
+    "area": 2.6
+   },
+   {
+    "name": "Hero banner strip",
+    "attention": 41.3,
+    "area": 31.1
+   },
+   {
+    "name": "Category tiles row",
+    "attention": 18.0,
+    "area": 25.6
+   },
+   {
+    "name": "Collection grid (below)",
+    "attention": 11.7,
+    "area": 24.4
+   }
+  ],
+  "attention_by_screen": [
+   38.9,
+   16.6,
+   11.2,
+   7.7,
+   7.3,
+   5.3,
+   4.4,
+   6.5,
+   2.1
+  ],
+  "contrast": {
+   "total": 193,
+   "passed": 170,
+   "borderline": 0,
+   "failed": 23,
+   "first_screen": {
+    "total": 19,
+    "passed": 19
+   },
+   "worst": [
+    {
+     "text": "Homelves",
+     "median": 2.81,
+     "p10": 2.81,
+     "need": 4.5,
+     "color": [
+      153,
+      155,
+      150
+     ],
+     "fs": 14,
+     "y": 2193,
+     "bg": "solid"
+    },
+    {
+     "text": "Studio Obliq",
+     "median": 2.81,
+     "p10": 2.81,
+     "need": 4.5,
+     "color": [
+      153,
+      155,
+      150
+     ],
+     "fs": 14,
+     "y": 2193,
+     "bg": "solid"
+    },
+    {
+     "text": "Conceptual",
+     "median": 2.81,
+     "p10": 2.81,
+     "need": 4.5,
+     "color": [
+      153,
+      155,
+      150
+     ],
+     "fs": 14,
+     "y": 2193,
+     "bg": "solid"
+    },
+    {
+     "text": "Conceptual",
+     "median": 2.81,
+     "p10": 2.81,
+     "need": 4.5,
+     "color": [
+      153,
+      155,
+      150
+     ],
+     "fs": 14,
+     "y": 2193,
+     "bg": "solid"
+    },
+    {
+     "text": "Enza Home",
+     "median": 2.81,
+     "p10": 2.81,
+     "need": 4.5,
+     "color": [
+      153,
+      155,
+      150
+     ],
+     "fs": 14,
+     "y": 2209,
+     "bg": "solid"
+    },
+    {
+     "text": "Yi Dou",
+     "median": 2.81,
+     "p10": 2.81,
+     "need": 4.5,
+     "color": [
+      153,
+      155,
+      150
+     ],
+     "fs": 14,
+     "y": 3620,
+     "bg": "solid"
+    },
+    {
+     "text": "Yi Dou",
+     "median": 2.81,
+     "p10": 2.81,
+     "need": 4.5,
+     "color": [
+      153,
+      155,
+      150
+     ],
+     "fs": 14,
+     "y": 3620,
+     "bg": "solid"
+    },
+    {
+     "text": "Yi Dou",
+     "median": 2.81,
+     "p10": 2.81,
+     "need": 4.5,
+     "color": [
+      153,
+      155,
+      150
+     ],
+     "fs": 14,
+     "y": 3620,
+     "bg": "solid"
+    },
+    {
+     "text": "Yi Dou",
+     "median": 2.81,
+     "p10": 2.81,
+     "need": 4.5,
+     "color": [
+      153,
+      155,
+      150
+     ],
+     "fs": 14,
+     "y": 3620,
+     "bg": "solid"
+    },
+    {
+     "text": "E&J",
+     "median": 2.81,
+     "p10": 2.81,
+     "need": 4.5,
+     "color": [
+      153,
+      155,
+      150
+     ],
+     "fs": 14,
+     "y": 4889,
+     "bg": "solid"
+    },
+    {
+     "text": "Conceptual",
+     "median": 2.81,
+     "p10": 2.81,
+     "need": 4.5,
+     "color": [
+      153,
+      155,
+      150
+     ],
+     "fs": 14,
+     "y": 4889,
+     "bg": "solid"
+    },
+    {
+     "text": "Pan Home",
+     "median": 2.81,
+     "p10": 2.81,
+     "need": 4.5,
+     "color": [
+      153,
+      155,
+      150
+     ],
+     "fs": 14,
+     "y": 4905,
+     "bg": "solid"
+    },
+    {
+     "text": "Pan Home",
+     "median": 2.81,
+     "p10": 2.81,
+     "need": 4.5,
+     "color": [
+      153,
+      155,
+      150
+     ],
+     "fs": 14,
+     "y": 4905,
+     "bg": "solid"
+    },
+    {
+     "text": "Pan Home",
+     "median": 2.81,
+     "p10": 2.81,
+     "need": 4.5,
+     "color": [
+      153,
+      155,
+      150
+     ],
+     "fs": 14,
+     "y": 4905,
+     "bg": "solid"
+    },
+    {
+     "text": "Solthree Home",
+     "median": 2.81,
+     "p10": 2.81,
+     "need": 4.5,
+     "color": [
+      153,
+      155,
+      150
+     ],
+     "fs": 14,
+     "y": 6300,
+     "bg": "solid"
+    },
+    {
+     "text": "Homelves",
+     "median": 2.81,
+     "p10": 2.81,
+     "need": 4.5,
+     "color": [
+      153,
+      155,
+      150
+     ],
+     "fs": 14,
+     "y": 6300,
+     "bg": "solid"
+    },
+    {
+     "text": "Homelves",
+     "median": 2.81,
+     "p10": 2.81,
+     "need": 4.5,
+     "color": [
+      153,
+      155,
+      150
+     ],
+     "fs": 14,
+     "y": 6316,
+     "bg": "solid"
+    },
+    {
+     "text": "Mr John Goods",
+     "median": 2.81,
+     "p10": 2.81,
+     "need": 4.5,
+     "color": [
+      153,
+      155,
+      150
+     ],
+     "fs": 14,
+     "y": 6300,
+     "bg": "solid"
+    },
+    {
+     "text": "Mr John Goods",
+     "median": 2.81,
+     "p10": 2.81,
+     "need": 4.5,
+     "color": [
+      153,
+      155,
+      150
+     ],
+     "fs": 14,
+     "y": 6316,
+     "bg": "solid"
+    },
+    {
+     "text": "Home decor trends in 2027 looks set to become warm",
+     "median": 3.95,
+     "p10": 3.95,
+     "need": 4.5,
+     "color": [
+      128,
+      128,
+      128
+     ],
+     "fs": 15,
+     "y": 6865,
+     "bg": "solid"
+    },
+    {
+     "text": "The five essential features to look for in a home ",
+     "median": 3.95,
+     "p10": 3.95,
+     "need": 4.5,
+     "color": [
+      128,
+      128,
+      128
+     ],
+     "fs": 15,
+     "y": 6865,
+     "bg": "solid"
+    },
+    {
+     "text": "There\u2019s always one person on your Christmas list w",
+     "median": 3.95,
+     "p10": 3.95,
+     "need": 4.5,
+     "color": [
+      128,
+      128,
+      128
+     ],
+     "fs": 15,
+     "y": 6891,
+     "bg": "solid"
+    },
+    {
+     "text": "The right gift says you noticed something about th",
+     "median": 3.95,
+     "p10": 3.95,
+     "need": 4.5,
+     "color": [
+      128,
+      128,
+      128
+     ],
+     "fs": 15,
+     "y": 6916,
+     "bg": "solid"
+    }
+   ]
+  },
+  "a11y": {
+   "unnamed_links_buttons": 4,
+   "unnamed_examples": [
+    {
+     "tag": "a",
+     "w": 150,
+     "h": 23,
+     "y": 31
+    },
+    {
+     "tag": "a",
+     "w": 20,
+     "h": 24,
+     "y": 31
+    },
+    {
+     "tag": "a",
+     "w": 25,
+     "h": 25,
+     "y": 30
+    },
+    {
+     "tag": "a",
+     "w": 560,
+     "h": 280,
+     "y": 139
+    }
+   ],
+   "targets_under_24px": 46,
+   "targets_under_44px": 95,
+   "interactive_total": 252,
+   "small_examples": [
+    {
+     "name": "",
+     "w": 150,
+     "h": 23,
+     "y": 31
+    },
+    {
+     "name": "",
+     "w": 20,
+     "h": 24,
+     "y": 31
+    },
+    {
+     "name": "Arco Sideboard - Green",
+     "w": 234,
+     "h": 21,
+     "y": 2165
+    },
+    {
+     "name": "Homelves",
+     "w": 66,
+     "h": 17,
+     "y": 2193
+    },
+    {
+     "name": "Dolly Coffee Table Cream",
+     "w": 234,
+     "h": 21,
+     "y": 2165
+    },
+    {
+     "name": "Studio Obliq",
+     "w": 81,
+     "h": 17,
+     "y": 2193
+    },
+    {
+     "name": "Molaro Lounge Chair",
+     "w": 234,
+     "h": 21,
+     "y": 2165
+    },
+    {
+     "name": "Conceptual",
+     "w": 76,
+     "h": 17,
+     "y": 2193
+    },
+    {
+     "name": "Ardelle Dining Table",
+     "w": 234,
+     "h": 21,
+     "y": 2165
+    },
+    {
+     "name": "Conceptual",
+     "w": 76,
+     "h": 17,
+     "y": 2193
+    },
+    {
+     "name": "Enza Home",
+     "w": 75,
+     "h": 17,
+     "y": 2209
+    },
+    {
+     "name": "Yi Dou",
+     "w": 43,
+     "h": 17,
+     "y": 3620
+    },
+    {
+     "name": "Yi Dou",
+     "w": 43,
+     "h": 17,
+     "y": 3620
+    },
+    {
+     "name": "Glitterberry Wreath",
+     "w": 234,
+     "h": 21,
+     "y": 3576
+    },
+    {
+     "name": "Yi Dou",
+     "w": 43,
+     "h": 17,
+     "y": 3620
+    }
+   ],
+   "images_without_alt": 16,
+   "images_total": 99,
+   "h1": 0,
+   "h2": 38
+  },
+  "type": {
+   "sizes": [
+    12,
+    13,
+    14,
+    15,
+    16,
+    20,
+    61
+   ],
+   "families": [
+    "Inter"
+   ]
+  }
+ },
+ "mobile": {
+  "viewport": [
+   390,
+   664
+  ],
+  "page_height": 6342,
+  "screens": 9.6,
+  "clarity_score": 57,
+  "clarity_sub": {
+   "visual_complexity": {
+    "value": 8.4,
+    "unit": "% edge pixels",
+    "score": 63,
+    "weight": 0.25
+   },
+   "attention_focus": {
+    "value": 23.8,
+    "unit": "% of attention in top 10% of area",
+    "score": 26,
+    "weight": 0.2
+   },
+   "competing_targets": {
+    "value": 16,
+    "unit": "clickable targets in first screen",
+    "score": 92,
+    "weight": 0.15
+   },
+   "headline_clarity": {
+    "value": 15,
+    "unit": "px largest live text in first screen, no H1; message only inside banner images",
+    "score": 30,
+    "weight": 0.2
+   },
+   "text_legibility": {
+    "value": 100.0,
+    "unit": "% of 7 text items pass WCAG AA; 4 under 12px",
+    "score": 80,
+    "weight": 0.2
+   },
+   "colorfulness_info": {
+    "value": 23.4,
+    "unit": "Hasler-Suesstrunk (informational)",
+    "score": null,
+    "weight": 0
+   }
+  },
+  "fixations": [
+   {
+    "order": 1,
+    "x": 270,
+    "y": 101
+   },
+   {
+    "order": 2,
+    "x": 24,
+    "y": 84
+   },
+   {
+    "order": 3,
+    "x": 345,
+    "y": 80
+   },
+   {
+    "order": 4,
+    "x": 147,
+    "y": 79
+   },
+   {
+    "order": 5,
+    "x": 322,
+    "y": 21
+   },
+   {
+    "order": 6,
+    "x": 60,
+    "y": 30
+   }
+  ],
+  "aoi_first_screen": [
+   {
+    "name": "App download banner",
+    "attention": 20.7,
+    "area": 10.0
+   },
+   {
+    "name": "Logo + header icons",
+    "attention": 15.5,
+    "area": 9.9
+   },
+   {
+    "name": "Hero banner",
+    "attention": 30.7,
+    "area": 24.7
+   },
+   {
+    "name": "Category tiles row",
+    "attention": 15.5,
+    "area": 22.6
+   },
+   {
+    "name": "Collection grid (below)",
+    "attention": 10.9,
+    "area": 21.7
+   }
+  ],
+  "attention_by_screen": [
+   40.7,
+   15.0,
+   10.6,
+   7.5,
+   7.4,
+   4.2,
+   4.2,
+   4.7,
+   3.1,
+   2.6
+  ],
+  "contrast": {
+   "total": 76,
+   "passed": 67,
+   "borderline": 0,
+   "failed": 9,
+   "first_screen": {
+    "total": 7,
+    "passed": 7
+   },
+   "worst": [
+    {
+     "text": "Homelves",
+     "median": 2.81,
+     "p10": 2.81,
+     "need": 4.5,
+     "color": [
+      153,
+      155,
+      150
+     ],
+     "fs": 14,
+     "y": 1666,
+     "bg": "solid"
+    },
+    {
+     "text": "Studio Obliq",
+     "median": 2.81,
+     "p10": 2.81,
+     "need": 4.5,
+     "color": [
+      153,
+      155,
+      150
+     ],
+     "fs": 14,
+     "y": 1666,
+     "bg": "solid"
+    },
+    {
+     "text": "Yi Dou",
+     "median": 2.81,
+     "p10": 2.81,
+     "need": 4.5,
+     "color": [
+      153,
+      155,
+      150
+     ],
+     "fs": 14,
+     "y": 2684,
+     "bg": "solid"
+    },
+    {
+     "text": "Yi Dou",
+     "median": 2.81,
+     "p10": 2.81,
+     "need": 4.5,
+     "color": [
+      153,
+      155,
+      150
+     ],
+     "fs": 14,
+     "y": 2684,
+     "bg": "solid"
+    },
+    {
+     "text": "E&J",
+     "median": 2.81,
+     "p10": 2.81,
+     "need": 4.5,
+     "color": [
+      153,
+      155,
+      150
+     ],
+     "fs": 14,
+     "y": 3840,
+     "bg": "solid"
+    },
+    {
+     "text": "Conceptual",
+     "median": 2.81,
+     "p10": 2.81,
+     "need": 4.5,
+     "color": [
+      153,
+      155,
+      150
+     ],
+     "fs": 14,
+     "y": 3840,
+     "bg": "solid"
+    },
+    {
+     "text": "Solthree Home",
+     "median": 2.81,
+     "p10": 2.81,
+     "need": 4.5,
+     "color": [
+      153,
+      155,
+      150
+     ],
+     "fs": 14,
+     "y": 4859,
+     "bg": "solid"
+    },
+    {
+     "text": "Homelves",
+     "median": 2.81,
+     "p10": 2.81,
+     "need": 4.5,
+     "color": [
+      153,
+      155,
+      150
+     ],
+     "fs": 14,
+     "y": 4859,
+     "bg": "solid"
+    },
+    {
+     "text": "Home decor trends in 2027 looks set to become warm",
+     "median": 3.95,
+     "p10": 3.95,
+     "need": 4.5,
+     "color": [
+      128,
+      128,
+      128
+     ],
+     "fs": 15,
+     "y": 5353,
+     "bg": "solid"
+    }
+   ]
+  },
+  "a11y": {
+   "unnamed_links_buttons": 4,
+   "unnamed_examples": [
+    {
+     "tag": "a",
+     "w": 150,
+     "h": 46,
+     "y": 10
+    },
+    {
+     "tag": "a",
+     "w": 25,
+     "h": 25,
+     "y": 20
+    },
+    {
+     "tag": "a",
+     "w": 360,
+     "h": 180,
+     "y": 134
+    },
+    {
+     "tag": "a",
+     "w": 33,
+     "h": 34,
+     "y": 82
+    }
+   ],
+   "targets_under_24px": 14,
+   "targets_under_44px": 32,
+   "interactive_total": 227,
+   "small_examples": [
+    {
+     "name": "Arco Sideboard - Green",
+     "w": 232,
+     "h": 21,
+     "y": 1638
+    },
+    {
+     "name": "Homelves",
+     "w": 66,
+     "h": 17,
+     "y": 1666
+    },
+    {
+     "name": "Studio Obliq",
+     "w": 81,
+     "h": 17,
+     "y": 1666
+    },
+    {
+     "name": "Green Artificial Christmas Tre",
+     "w": 232,
+     "h": 21,
+     "y": 2656
+    },
+    {
+     "name": "Yi Dou",
+     "w": 43,
+     "h": 17,
+     "y": 2684
+    },
+    {
+     "name": "Yi Dou",
+     "w": 43,
+     "h": 17,
+     "y": 2684
+    },
+    {
+     "name": "Earth & Flow \u2014 Art print-2",
+     "w": 232,
+     "h": 21,
+     "y": 3812
+    },
+    {
+     "name": "E&J",
+     "w": 25,
+     "h": 17,
+     "y": 3840
+    },
+    {
+     "name": "Conceptual",
+     "w": 76,
+     "h": 17,
+     "y": 3840
+    },
+    {
+     "name": "Ola Hourglass Stool",
+     "w": 232,
+     "h": 21,
+     "y": 4831
+    },
+    {
+     "name": "Solthree Home",
+     "w": 98,
+     "h": 17,
+     "y": 4859
+    },
+    {
+     "name": "Homelves",
+     "w": 66,
+     "h": 17,
+     "y": 4859
+    },
+    {
+     "name": "Read now",
+     "w": 92,
+     "h": 19,
+     "y": 5538
+    },
+    {
+     "name": "See more",
+     "w": 85,
+     "h": 17,
+     "y": 5677
+    }
+   ],
+   "images_without_alt": 10,
+   "images_total": 96,
+   "h1": 0,
+   "h2": 38
+  },
+  "type": {
+   "sizes": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    20,
+    27
+   ],
+   "families": [
+    "Inter"
+   ]
+  }
+ }
+}
