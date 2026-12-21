@@ -1,0 +1,602 @@
+[
+ {
+  "name": "Furniture",
+  "href": "/collections/furniture",
+  "groups": [
+   {
+    "name": "Sofas & Armchairs",
+    "href": "/collections/sofas-and-armchairs",
+    "items": [
+     "Sofas",
+     "Armchairs",
+     "Chaise longues",
+     "Day beds",
+     "Poufs / Ottomans"
+    ]
+   },
+   {
+    "name": "Tables & Chairs",
+    "href": "/collections/tables-and-chairs",
+    "items": [
+     "Chairs",
+     "Bar Stools",
+     "Indoor benches",
+     "Dining Tables",
+     "Coffee tables",
+     "Console Tables"
+    ]
+   },
+   {
+    "name": "Storage Systems & Units",
+    "href": "/collections/storage-systems-and-units",
+    "items": [
+     "Bookcases",
+     "Sideboards",
+     "TV Units",
+     "Display Cabinets",
+     "Kitchen Units",
+     "Shoe Cabinets",
+     "Wall shelves & Cabinets",
+     "Wardrobes",
+     "Chests of Drawers",
+     "Food Trolleys",
+     "Storage Chests",
+     "Dressing Tables",
+     "Bedside tables"
+    ]
+   },
+   {
+    "name": "Bedroom",
+    "href": "/collections/bedroom",
+    "items": [
+     "Beds",
+     "Bedside Tables",
+     "Modular Beds",
+     "Dressing Tables",
+     "Mattresses",
+     "Bedroom sets"
+    ]
+   },
+   {
+    "name": "Kids Furniture",
+    "href": "/collections/kids-furniture",
+    "items": [
+     "Kids beds",
+     "Kids Storage",
+     "Kids Tables & Chairs",
+     "Kids Bedrooms Accessories",
+     "Kids Tableware",
+     "Kids Sofas & Armchairs",
+     "Kids Lighting",
+     "Kids Textiles"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Decor",
+  "href": "/collections/home-decor",
+  "groups": [
+   {
+    "name": "Home Decorations",
+    "href": "/collections/home-decorations",
+    "items": [
+     "Clocks",
+     "Mirrors",
+     "Frames",
+     "Vases",
+     "Decorative Objects",
+     "Centerpieces",
+     "Candles",
+     "Candle Holders",
+     "Pin Trays",
+     "Tissue Box Covers",
+     "Ashtrays",
+     "Books",
+     "Home Fragrance Diffusers",
+     "Jewel Boxes",
+     "Globes",
+     "Board Games"
+    ]
+   },
+   {
+    "name": "Textiles & Rugs",
+    "href": "/collections/textiles-and-rugs",
+    "items": [
+     "Bedding",
+     "Rugs",
+     "Cushions",
+     "Throws",
+     "Kitchen Textiles",
+     "Floor Mats",
+     "Furniture Covers"
+    ]
+   },
+   {
+    "name": "Art & Prints",
+    "href": "/collections/art-and-prints",
+    "items": [
+     "Paintings & Prints",
+     "Wall Stickers",
+     "Sculptures",
+     "Wall Décor Items"
+    ]
+   },
+   {
+    "name": "Storage & Space Organization",
+    "href": "/collections/storage-space-organization",
+    "items": [
+     "Room Dividers",
+     "Coat Racks",
+     "Valet Stands",
+     "Clothes Hangers",
+     "Step Stools",
+     "Storage Boxes",
+     "Key Storage",
+     "Safe boxes",
+     "Bookends",
+     "Watch Boxes",
+     "Waste Bins",
+     "Bookstands"
+    ]
+   },
+   {
+    "name": "Curtains & Blinds",
+    "href": "/collections/curtains-blinds",
+    "items": [
+     "Panel Curtains",
+     "Roller Blinds",
+     "Curtains Accessories"
+    ]
+   },
+   {
+    "name": "Plant Decorations",
+    "href": "/collections/plant-decorations",
+    "items": [
+     "Plants Pots",
+     "Artificial Plants",
+     "Artificial Flowers"
+    ]
+   },
+   {
+    "name": "Festive & Seasonal Decorations",
+    "href": "/collections/festive-seasonal-decorations",
+    "items": [
+     "Christmas Trees",
+     "Wreaths & Garlands",
+     "Gift Wrap & Ribbons",
+     "Festive Decorations"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Lighting",
+  "href": "/collections/lighting",
+  "groups": [
+   {
+    "name": "Interior Lighting",
+    "href": "/collections/interior-lighting",
+    "items": [
+     "Ceiling Lamps",
+     "Wall Lamps",
+     "Floor Lamps",
+     "Table Lamps",
+     "Spotlights",
+     "Lampshades",
+     "Lighting Components"
+    ]
+   },
+   {
+    "name": "Outdoor Lighting",
+    "href": "/collections/outdoor-lighting",
+    "items": [
+     "Outdoor Wall Lamps",
+     "Outdoor Ceiling Lamps",
+     "Outdoor Table Lamps",
+     "Outdoor Floor Lamps",
+     "Outdoor Pendant Lamps",
+     "Bollard Lights",
+     "Lanterns"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Kitchen",
+  "href": "/collections/kitchen",
+  "groups": [
+   {
+    "name": "Kitchen Accessories",
+    "href": "/collections/kitchen-accessories",
+    "items": [
+     "Kitchen Bins",
+     "Cutlery Tray",
+     "Dish Drainers",
+     "Bottle Racks",
+     "Paper Towel Holders",
+     "Food Storage Boxes",
+     "Food Covers",
+     "Jars",
+     "Bread Bins",
+     "Beverage dispensers",
+     "Kitchen Organizers"
+    ]
+   },
+   {
+    "name": "Kitchen Appliances",
+    "href": "/collections/kitchen-appliances",
+    "items": [
+     "Microwave Ovens",
+     "Cookers",
+     "Refrigerators",
+     "Dishwashers",
+     "Coffee Machines",
+     "Airfryers",
+     "Blenders & Mixers",
+     "Sandwich Maker & Toaster Grill",
+     "Ice Makers",
+     "Juicers",
+     "Rice Cookers",
+     "Drinking Water Dispensers",
+     "Cooker Hoods"
+    ]
+   },
+   {
+    "name": "Cooking Accessories",
+    "href": "/collections/cooking-accessories",
+    "items": [
+     "Utensils",
+     "Salt & Pepper Shakers",
+     "Oil Vinegar Sets",
+     "Chopping Boards",
+     "Coffee Makers",
+     "Teapots",
+     "Vacuum Flasks",
+     "Cocktail Shakers",
+     "Squeezers",
+     "Ice Buckets",
+     "Mortars & Pestles",
+     "Bottle Stoppers",
+     "Rolling Pins",
+     "Kitchen Measuring Tools"
+    ]
+   },
+   {
+    "name": "Tableware",
+    "href": "/collections/tableware",
+    "items": [
+     "Dinnerware",
+     "Drinkware",
+     "Cutlery",
+     "Trays",
+     "Napkin Holders",
+     "Drink Coasters",
+     "Creamers",
+     "Egg Cups",
+     "Jugs",
+     "Decanters",
+     "Bottles",
+     "Trivets",
+     "Butter Dishes"
+    ]
+   },
+   {
+    "name": "Cookware & Bakeware",
+    "href": "/collections/cookware-and-bakeware",
+    "items": [
+     "Pots",
+     "Pans",
+     "Cookware Sets",
+     "Small Saucepans",
+     "Woks",
+     "Steamer Inserts",
+     "Grill Pans",
+     "Pasta Strainer",
+     "Baking Trays",
+     "Oven Dishes",
+     "Cake Pans",
+     "Baking Molds"
+    ]
+   },
+   {
+    "name": "Kitchen Textiles",
+    "href": "/collections/kitchen-textiles",
+    "items": [
+     "Tablecloths",
+     "Placemats",
+     "Table Runners",
+     "Napkins",
+     "Dishcloths",
+     "Kitchen Aprons",
+     "Pot Holders",
+     "Oven Gloves",
+     "Kitchen Rugs"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Bathroom",
+  "href": "/collections/bathroom",
+  "groups": [
+   {
+    "name": "Bathroom Furniture",
+    "href": "/collections/bathroom-furniture",
+    "items": [
+     "Bathroom Mirrors",
+     "Bathroom stools",
+     "Bathroom furniture sets",
+     "Bathroom Shelves"
+    ]
+   },
+   {
+    "name": "Bathroom Accessories",
+    "href": "/collections/bathroom-accessories",
+    "items": [
+     "Towel Racks",
+     "Bathroom Accessories Sets",
+     "Soap Dishes",
+     "Bathroom Soap Dispensers",
+     "Toothbrush Holders",
+     "Toilet Brushes",
+     "Bathroom Waste Bins",
+     "Make-up Holders",
+     "Cotton Pads Holders",
+     "Bathroom Trays",
+     "Shower Curtains",
+     "Shower Curtain Rods",
+     "Bathroom Fixtures"
+    ]
+   },
+   {
+    "name": "Bath Linens & Textiles",
+    "href": "/collections/bath-linens-and-textiles",
+    "items": [
+     "Towels",
+     "Bathrobes",
+     "Bath Mats",
+     "Slippers"
+    ]
+   },
+   {
+    "name": "Laundry & Household Cleaning",
+    "href": "/collections/laundry-household-cleaning",
+    "items": [
+     "Laundry Shelves",
+     "Laundry Containers",
+     "Ironing Boards",
+     "Drying Racks",
+     "Brooms",
+     "Wipers",
+     "Mops",
+     "Laundry Accessories"
+    ]
+   },
+   {
+    "name": "Laundry Appliances",
+    "href": "/collections/laundry-appliances",
+    "items": [
+     "Washing Machines",
+     "Washer Dryers",
+     "Tumble Dryers",
+     "Irons",
+     "Vacuum Cleaners",
+     "Accessories for Vacuum Cleaners"
+    ]
+   },
+   {
+    "name": "Sanitary Ware",
+    "href": "/collections/sanitary-ware",
+    "items": [
+     "Wash Basins",
+     "Toilets",
+     "Bidets",
+     "Urinals",
+     "Bathtubs",
+     "Shower Trays"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Outdoor",
+  "href": "/collections/outdoor",
+  "groups": [
+   {
+    "name": "Outdoor Furniture",
+    "href": "/collections/outdoor-furniture",
+    "items": [
+     "Garden Sofas",
+     "Garden Sets",
+     "Balcony Sets",
+     "Garden Dining Tables",
+     "Garden Coffee Tables",
+     "Garden Chairs",
+     "Garden Benches",
+     "Garden Daybeds",
+     "Garden Beds",
+     "Sun Loungers",
+     "Garden Poufs / Footstools",
+     "Garden Bean Bags",
+     "Garden Swings",
+     "Outdoor Trolleys",
+     "Garden Partitions"
+    ]
+   },
+   {
+    "name": "Outdoor Textiles & Rugs",
+    "href": "/collections/outdoor-textiles-rugs",
+    "items": [
+     "Outdoor Cushions",
+     "Outdoor Rugs"
+    ]
+   },
+   {
+    "name": "Outdoor Decor",
+    "href": "/collections/outdoor-decor",
+    "items": [
+     "Outdoor Plants Stands",
+     "Garden Vases",
+     "Artificial Fences",
+     "Garden Fountains",
+     "Garden Tools & Equipment"
+    ]
+   },
+   {
+    "name": "Outdoor Kitchens & Barbecues",
+    "href": "/collections/outdoor-kitchens-barbecues",
+    "items": [
+     "Outdoor Kitchens",
+     "Barbecues"
+    ]
+   },
+   {
+    "name": "Outdoor Storage",
+    "href": "/collections/outdoor-storage",
+    "items": [
+     "Garden Cabinets",
+     "Garden Sheds"
+    ]
+   },
+   {
+    "name": "Outdoor Umbrellas & Shades",
+    "href": "/collections/outdoor-umbrellas-shades",
+    "items": [
+     "Gazebos",
+     "Umbrellas"
+    ]
+   },
+   {
+    "name": "Camping",
+    "href": "/collections/camping",
+    "items": [
+     "Tents & Camping Beds",
+     "Camping Tables & Chairs",
+     "Camping Tools & Equipment"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Office",
+  "href": "/collections/office",
+  "groups": [
+   {
+    "name": "Office Furniture",
+    "href": "/collections/office-furniture",
+    "items": [
+     "Desks",
+     "Office Chairs",
+     "Workstations",
+     "Office Storage Units",
+     "Meeting Tables",
+     "Reception Desks"
+    ]
+   },
+   {
+    "name": "Office Accessories",
+    "href": "/collections/office-accessories",
+    "items": [
+     "Waste Paper Bins",
+     "Office Notice Boards",
+     "Office Umbrella Stands",
+     "Office Magazine Racks",
+     "Laptop and CPU supports",
+     "Desk Accessories"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Electronics & Appliances",
+  "href": "/collections/electronics-appliances",
+  "groups": [
+   {
+    "name": "Audio & Video",
+    "href": "/collections/audio-video",
+    "items": [
+     "TVs",
+     "Speakers",
+     "Headphones",
+     "Record Players",
+     "Video Projectors"
+    ]
+   },
+   {
+    "name": "Filters",
+    "href": "/collections/filters",
+    "items": [
+     "Air Treatment",
+     "Water Filters"
+    ]
+   },
+   {
+    "name": "Kitchen Appliances",
+    "href": "/collections/kitchen-appliances",
+    "items": [
+     "Microwave Ovens",
+     "Cookers",
+     "Refrigerators",
+     "Dishwashers",
+     "Electric Kettles",
+     "Coffee Machines",
+     "Airfryers",
+     "Blenders & Mixers",
+     "Sandwich Maker & Toaster Grill",
+     "Ice Makers",
+     "Juicers",
+     "Rice Cookers",
+     "Drinking Water Dispensers",
+     "Cooker Hoods"
+    ]
+   },
+   {
+    "name": "Heating & Cooling",
+    "href": "/collections/heating-cooling",
+    "items": [
+     "Fans",
+     "Air Conditioners",
+     "Water Heaters"
+    ]
+   },
+   {
+    "name": "Laundry Appliances",
+    "href": "/collections/laundry-appliances",
+    "items": [
+     "Washing Machines",
+     "Washer Dryers",
+     "Tumble Dryers",
+     "Irons",
+     "Vacuum Cleaners",
+     "Accessories for Vacuum Cleaners"
+    ]
+   },
+   {
+    "name": "Personal Care",
+    "href": "/collections/personal-care",
+    "items": [
+     "Hair Styling Tools",
+     "Electric Toothbrushes",
+     "Shaver & Trimmers",
+     "Bathroom Scale"
+    ]
+   },
+   {
+    "name": "Electrical Essentials",
+    "href": "/collections/electrical-essentials",
+    "items": [
+     "Plugs & Extensions",
+     "Batteries",
+     "Cable Management",
+     "Switches & Sockets"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Deals",
+  "href": "/collections/deals",
+  "groups": []
+ }
+]
