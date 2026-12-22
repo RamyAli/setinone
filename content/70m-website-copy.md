@@ -3,7 +3,7 @@
 Source: Figma file `70M Media (Copy)`, page **Ui Design V2**, section `4008:1499`.
 Pages in the section: Home, About, Services, Contact (desktop only).
 
-The copy is verbatim, including typos and inconsistencies. Those are listed under [To resolve](#to-resolve), not corrected here.
+The copy is verbatim, including typos and inconsistencies, except for the contact details decided below. Open issues are listed under [To resolve](#to-resolve), not corrected here.
 Line breaks inside headings are shown as ` / `. Layers hidden in Figma are listed separately.
 
 ## Shared
@@ -22,8 +22,7 @@ Line breaks inside headings are shown as ` / `. Layers hidden in Figma are liste
 - Social icons: X, Instagram, YouTube, LinkedIn
 - **Company:** About Us · Projects · Privacy Policy · Terms of Service
 - **Services:** Printing · Drone Shows · Signage · Exhibitions · Events Management
-- **Contact (About, Services, Contact pages):** admin@70m.global · 011-2135560 · Damascus, Syria
-- **Contact (Home page):** hello@7xmedia.com · +963 XX XXX XXXX · Damascus, Syria
+- **Contact (all pages):** admin@70m.global · 011-2135560 · Damascus, Syria
 - Legal: © 2026 70M. All rights reserved.
 
 ### Inquiry form (Home and Contact)
@@ -297,13 +296,16 @@ Every service block uses the labels **Delivery Model**, **Ideal For**, **Service
 
 **Needs a decision**
 
-1. Contact details: the Home footer has `hello@7xmedia.com` and `+963 XX XXX XXXX`; the other three pages have `admin@70m.global` and `011-2135560`.
-2. Reach: Home and About say "worldwide" / "global markets"; the Services hero says "brands across Syria"; the vision says "the region".
-3. Form: the visible "Prototype" note says it sends nothing. A live form needs a destination, and the note, the Contact form intro and the FAQ answer on starting a project need rewording to match.
-4. Service Details is in the nav on three pages but has no page in this section, and is missing from the Home nav.
-5. Projects, Privacy Policy and Terms of Service are linked in the footer but have no page here.
-6. Gallery: "Maison Retail Rollout" appears twice with different images, and one image has no caption. The project names look like placeholders and need confirming.
-7. Stats (80+, 120+, 1,000+, 52+, 80+, 32+, 24/7) need confirming before launch.
+1. Reach: Home and About say "worldwide" / "global markets"; the Services hero says "brands across Syria"; the vision says "the region".
+2. Form: the visible "Prototype" note says it sends nothing. A live form needs a destination, and the note, the Contact form intro and the FAQ answer on starting a project need rewording to match.
+3. Service Details is in the nav on three pages but has no page in this section, and is missing from the Home nav.
+4. Projects, Privacy Policy and Terms of Service are linked in the footer but have no page here.
+5. Gallery: "Maison Retail Rollout" appears twice with different images, and one image has no caption. The project names look like placeholders and need confirming.
+6. Stats (80+, 120+, 1,000+, 52+, 80+, 32+, 24/7) need confirming before launch.
+
+**Decided**
+
+- Contact details: use `admin@70m.global` and `011-2135560` everywhere. The old Home footer in Figma had `hello@7xmedia.com` and `+963 XX XXX XXXX`; do not use those.
 
 **Suggested text fixes**
 
