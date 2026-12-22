@@ -158,22 +158,24 @@ pages = [('Home', ['Live H1 and one-line promise in the hero', 'App banner after
 slide('Plan by page', 'What changes on each page', '<div class="grid4">' + ''.join(f'<div class="pcol"><h3>{e(t)}</h3><ul>{"".join(f"<li>{e(x)}</li>" for x in xs)}</ul><div class="meas">Measure<b>{e(m)}</b></div></div>' for t, xs, m in pages) + '</div>')
 
 # 16 timeline
-days = [('Mon', '21'), ('Tue', '22'), ('Wed', '23'), ('Thu', '24'), ('Fri', '25'), ('Sat', '26'), ('Sun', '27'), ('Mon', '28')]
-tl = [('Audit and plan', [(0, 1, 'Audit done · sign-off', 'done')]),
+days = [('Mon', '21'), ('Tue', '22'), ('Wed', '23'), ('Thu', '24'), ('Fri', '25'), ('Sat', '26'), ('Sun', '27'), ('Mon', '28'), ('Tue', '29'), ('Wed', '30')]
+ND = len(days)
+tl = [('Audit and plan', [(0, 1, 'Audit done', 'done')]),
       ('Quick wins: a11y', [(1, 1, 'Ship fixes', 'build')]),
       ('Home', [(1, 1, 'Design', 'design'), (2, 2, 'Build', 'build')]),
       ('Search', [(1, 2, 'Design', 'design'), (3, 2, 'Build', 'build')]),
       ('Product details', [(2, 1, 'Design', 'design'), (3, 2, 'Build', 'build')]),
       ('Cart', [(2, 1, 'Design', 'design'), (4, 1, 'Build', 'build'), (5, 2, 'Buffer', 'buffer')]),
-      ('QA and launch', [(5, 2, 'Buffer · device QA', 'buffer'), (7, 1, 'QA · review · go live', 'launch')])]
+      ('Testing and QA', [(5, 2, 'Buffer · device QA', 'buffer'), (7, 1, 'Final fixes', 'build'), (8, 2, 'Testing and QA', 'qa')]),
+      ('Go live', [(9, 1, 'Go live', 'launch')])]
 grid = '<div class="tl"><div class="tlh"><span></span>' + ''.join(f'<span class="{"we" if d[0] in ("Sat", "Sun") else ""}">{d[0]}<b>{d[1]} Dec</b></span>' for d in days) + '</div>'
 for name, segs in tl:
     cells = ''.join(f'<span class="cell{" we" if d[0] in ("Sat", "Sun") else ""}"></span>' for d in days)
-    bars_ = ''.join(f'<i class="seg {k}" style="left:calc({s} * 100% / 8 + 4px);width:calc({w} * 100% / 8 - 8px)">{e(t)}</i>' for s, w, t, k in segs)
+    bars_ = ''.join(f'<i class="seg {k}" style="left:calc({s} * 100% / {ND} + 4px);width:calc({w} * 100% / {ND} - 8px)">{e(t)}</i>' for s, w, t, k in segs)
     grid += f'<div class="tlr"><span class="tln">{e(name)}</span><div class="tlc">{cells}{bars_}</div></div>'
-ms = [(0, 'Audit sign-off'), (2, 'Designs approved'), (4, 'Code complete on staging'), (7, 'Go live')]
-grid += '<div class="tlr ms"><span class="tln">Milestones</span><div class="tlc">' + ''.join(f'<span class="cell"></span>' for _ in days) + ''.join(f'<i class="mile" style="left:calc({d} * 100% / 8 + 6px)"><em></em>{e(t)}</i>' for d, t in ms) + '</div></div></div>'
-slide('Timeline', 'One-week plan: live by Monday 28 December', grid + '<div class="leg"><span><i class="seg done"></i>Done</span><span><i class="seg design"></i>Design</span><span><i class="seg build"></i>Build</span><span><i class="seg buffer"></i>Buffer</span><span><i class="seg launch"></i>Launch</span><span class="note" style="margin:0">Build happens on a duplicate (unpublished) Shopify theme; publish on Mon 28 after QA.</span></div>')
+ms = [(0, 'Audit sign-off'), (2, 'Designs approved'), (7, 'Code complete on staging'), (9, 'Go live')]
+grid += '<div class="tlr ms"><span class="tln">Milestones</span><div class="tlc">' + ''.join(f'<span class="cell"></span>' for _ in days) + ''.join(f'<i class="mile" style="left:calc({d} * 100% / {ND} + 6px)"><em></em>{e(t)}</i>' for d, t in ms) + '</div></div></div>'
+slide('Timeline', 'Plan: tested on 29–30 December, live on Wednesday 30', grid + '<div class="leg"><span><i class="seg done"></i>Done</span><span><i class="seg design"></i>Design</span><span><i class="seg build"></i>Build</span><span><i class="seg buffer"></i>Buffer</span><span><i class="seg qa"></i>Testing</span><span><i class="seg launch"></i>Go live</span><span class="note" style="margin:0">Build happens on a duplicate (unpublished) Shopify theme; publish on Wed 30 after testing.</span></div>')
 
 # 17 risks and measure
 slide('Risks and measurement', 'What could slow us down, and how we’ll know it worked', f'''<div class="grid3">
@@ -241,12 +243,12 @@ td.was{{color:{MUT};text-decoration:line-through;text-decoration-color:{R}}}td.n
 .meas{{margin-top:auto;background:#fff;border-radius:14px;padding:14px 16px;font-size:14px;color:{MUT}}}.meas b{{display:block;font-size:19px;color:{G};margin-top:2px}}
 .tl{{border:1px solid {LINE};border-radius:20px;overflow:hidden}}
 .tlh,.tlr{{display:grid;grid-template-columns:240px 1fr}}
-.tlh{{grid-template-columns:240px repeat(8,1fr);background:{TILE};font-size:15px;color:{MUT}}}.tlh span{{padding:12px 10px;text-align:center}}.tlh b{{display:block;font-size:19px;color:{INK}}}.tlh .we{{background:#e8ebe8}}
+.tlh{{grid-template-columns:240px repeat(10,1fr);background:{TILE};font-size:15px;color:{MUT}}}.tlh span{{padding:12px 10px;text-align:center}}.tlh b{{display:block;font-size:19px;color:{INK}}}.tlh .we{{background:#e8ebe8}}
 .tln{{padding:0 18px;display:flex;align-items:center;font-weight:700;font-size:19px;border-top:1px solid {LINE}}}
-.tlc{{position:relative;display:grid;grid-template-columns:repeat(8,1fr);height:78px;border-top:1px solid {LINE}}}
+.tlc{{position:relative;display:grid;grid-template-columns:repeat(10,1fr);height:70px;border-top:1px solid {LINE}}}
 .cell{{border-left:1px solid {LINE}}}.cell.we{{background:repeating-linear-gradient(135deg,#f3f4f1 0 8px,#eceee9 8px 16px)}}
 .seg{{position:absolute;top:16px;height:46px;border-radius:12px;display:flex;align-items:center;padding:0 14px;font-style:normal;font-size:15px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden}}
-.seg.done{{background:#64748b}}.seg.design{{background:#3b6f61}}.seg.build{{background:{G}}}.seg.buffer{{background:#fff;color:{MUT};border:2px dashed #9aa59f}}.seg.launch{{background:{R}}}
+.seg.done{{background:#64748b}}.seg.design{{background:#3b6f61}}.seg.build{{background:{G}}}.seg.buffer{{background:#fff;color:{MUT};border:2px dashed #9aa59f}}.seg.launch{{background:{R}}}.seg.qa{{background:#2f6f8f}}
 .ms .tlc{{height:70px}}
 .mile{{position:absolute;top:14px;display:flex;align-items:center;gap:8px;font-style:normal;font-size:14px;font-weight:700;white-space:nowrap}}
 .mile em{{width:18px;height:18px;transform:rotate(45deg);background:{R};display:inline-block}}
