@@ -320,5 +320,7 @@ Every service block uses the labels **Delivery Model**, **Ideal For**, **Service
 
 ## Visual reference (old design)
 
+The [brand guideline](../brand/README.md) takes priority over these values.
+
 - Fonts: Space Grotesk (display headings), Inter (text and UI)
 - Main colours: navy `#0C2F64`, deep navy `#051937`, light blue `#7BB7FF`, near-black `#1A1A1A`, slate `#526073`, off-white `#F9FAFB`, pale panel `#EBEFF5`

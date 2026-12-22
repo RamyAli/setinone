@@ -2,6 +2,7 @@
 
 Template: <https://sterling.framer.media/> (Framer template by Flux)
 Copy source: [70m-website-copy.md](70m-website-copy.md)
+Brand rules and logo files: [brand/README.md](../brand/README.md)
 
 - 70M wording is used as written. Text marked **[new]** is not in the old design and needs approval.
 - **Hide** means 70M has no content for the section. Do not leave the template's sample text, people, logos or numbers in place.
@@ -10,7 +11,7 @@ Copy source: [70m-website-copy.md](70m-website-copy.md)
 
 | Sterling element | 70M content |
 |---|---|
-| Logo | 70M logo |
+| Logo | 70M logo from `brand/logo/`: soft gray on dark, navy on light |
 | Nav: Services, Case Studies, Pricing, About, Blog | Services, Projects, About (hide Pricing and Blog) |
 | Nav button: Get in touch | Start a Project → Contact |
 | "Trusted by 210+ businesses" with faces | Hide |
@@ -122,7 +123,7 @@ Pricing and Blog: 70M has no content for either.
 
 ## Needed from 70M
 
-1. Logo file and social links
+1. Social links
 2. Real project names, details and photos
 3. Confirmed stats
 4. Market: worldwide or Syria
