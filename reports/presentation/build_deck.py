@@ -37,8 +37,8 @@ slides_cover = pic(f'{S}/cap/desktop-fold.png', w=1300)
 slide('Cover', '', f'''<div class="cover"><div class="cl">
 <span class="logo">SETIN<i>ONE</i></span>
 <h1>Website UI/UX audit and enhancement plan</h1>
-<p>From the study to heatmaps, focus maps and user flows, to a one-week plan for the Home, Search, Product and Cart pages.</p>
-<div class="meta"><span>Audit date<b>Mon 21 Dec 2026</b></span><span>Go-live target<b>Mon 28 Dec 2026</b></span><span>Scope<b>Desktop and mobile</b></span></div>
+<p>From the study to heatmaps, focus maps and user flows, to a plan live by 30 December for the Home, Search, Product and Cart pages.</p>
+<div class="meta"><span>Audit date<b>Mon 21 Dec 2026</b></span><span>Go-live target<b>Wed 30 Dec 2026</b></span><span>Scope<b>Desktop and mobile</b></span></div>
 </div><div class="cr"><img src="{slides_cover}" alt=""></div></div>''', dark=True)
 
 # 2 summary
@@ -55,7 +55,7 @@ slide('Summary', 'The catalogue is strong. The path to purchase is not.', f'''
 <li>Consistent photography, one typeface, clear category tiles</li>
 <li>88% of text passes WCAG AA; every first-screen item passes</li>
 <li>Search is the first thing desktop visitors look at</li></ul></div>
-<div><h3>What we fix by Mon 28 Dec</h3><ul>
+<div><h3>What we fix by Wed 30 Dec</h3><ul>
 <li><b>Home:</b> a real headline and promise, no overlay over search, a hero visitors can pause</li>
 <li><b>Search:</b> results as you type, with filters that stay in reach</li>
 <li><b>Product:</b> price, Tabby and Add to bag always visible on mobile</li>
@@ -181,7 +181,7 @@ slide('Timeline', 'Plan: tested on 29–30 December, live on Wednesday 30', grid
 slide('Risks and measurement', 'What could slow us down, and how we’ll know it worked', f'''<div class="grid3">
 <div class="card"><b>Needs from Setinone</b><ul><li>Theme and app admin access by Tue 22</li><li>Wording for the 48h badge and the delivery promise</li><li>Search app settings for results as you type</li><li>Tabby and Tamara widget on the product page</li></ul></div>
 <div class="card"><b>Risks</b><ul><li>Christmas week: confirm who works on Thu 24 and Fri 25</li><li>Checkout layout changes depend on the Shopify plan; express buttons do not</li><li>Third-party apps can slow pages and override styles</li></ul></div>
-<div class="card"><b>How we measure</b><ul><li>Re-run this audit on Mon 28: clarity, contrast, heatmap</li><li>Real heatmaps with Microsoft Clarity or Hotjar</li><li>Compare one week before and after: mobile add-to-cart, cart to checkout, search exits</li></ul></div></div>''')
+<div class="card"><b>How we measure</b><ul><li>Re-run this audit on Wed 30: clarity, contrast, heatmap</li><li>Real heatmaps with Microsoft Clarity or Hotjar</li><li>Compare one week before and after: mobile add-to-cart, cart to checkout, search exits</li></ul></div></div>''')
 
 css = f"""
 @font-face{{font-family:'Inter';font-weight:100 900;src:url(data:font/woff2;base64,{base64.b64encode(open(F+'/inter.woff2','rb').read()).decode()}) format('woff2')}}
