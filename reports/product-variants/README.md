@@ -24,3 +24,9 @@ Figma page "Product page · variants · 24 Dec 2026" (file 6Hyz9y8UoixIYjJHqIn0d
 2. 4 Seater: add a photo per colour.
 3. Add depth and height for both sizes.
 4. Link the two products into one Size picker (Shopify combined listings, or a shared "size group" field).
+
+## Update: sections open (24 Dec)
+V1, V2, V3 and MV1 now show Description, Specifications, Material and Dimensions open, using the team's all-open design
+(frames 263:8042 desktop, 263:8551 mobile). Values follow the chosen variant: colour, size and width (260 / 360 cm),
+fabric close-up cropped from Soto's own photo in that colour, front view of the chosen size. Missing data (filling,
+seat feel, cushions, depth, height) is marked "To add" in amber. 3D downloads are hidden.
