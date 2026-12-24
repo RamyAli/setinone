@@ -43,8 +43,8 @@ def field(label, value='', hint='', w='', pre='', sel=False, ph=False):
     v = f'<span class="{ "ph" if ph else ""}">{value}</span>'
     return f'<div class="fld" style="{w}"><label>{label}</label><div class="inp">{pre}{v}{I("chevd",18,MUT) if sel else ""}</div>{f"<small>{hint}</small>" if hint else ""}</div>'
 
-ITEMS = [dict(img=SOFA, brand='Conceptual', name='Moors Modular Sofa', meta='Tan leather · One piece', price='7,150 AED', old='', q=1),
-         dict(img=SIDE, brand='Homelves', name='Arco Sideboard - Green', meta='Green', price='4,199 AED', old='5,327 AED', q=1)]
+ITEMS = [dict(img=SOFA, brand='Conceptual', name='Moors Modular Sofa', meta='Colour: Tan leather · Size: One piece', price='7,150 AED', old='', q=1),
+         dict(img=SIDE, brand='Homelves', name='Arco Sideboard - Green', meta='Colour: Green', price='4,199 AED', old='5,327 AED', q=1)]
 
 def line(it, delivery=True, note='', qn=None):
     q = qn if qn is not None else it['q']
@@ -52,7 +52,7 @@ def line(it, delivery=True, note='', qn=None):
     dl = f'<div class="dl">{I("truck",16,G)}<span>Delivery in 48 hours, assembly included</span></div>' if delivery else ''
     return f'''<div class="li"><img src="{it['img']}" alt="{it['name']}"><div class="lb">
 <div class="lt"><div><small>{it['brand']}</small><b>{it['name']}</b><span class="meta">{it['meta']}</span></div><div class="pr"><b>{it['price']}</b>{old}</div></div>
-{dl}{note}<div class="lc">{qty(q, True)}<span class="lk">{I("heart",16,MUT)}Save</span><span class="lk">Remove</span></div></div></div>'''
+{dl}{note}<div class="lc">{qty(q, True)}<span class="lk">{I("heart",16,MUT)}Save</span><span class="lk">Edit</span><span class="lk">Remove</span></div></div></div>'''
 
 def drawer_head(title):
     return f'<div class="dh"><h3>{title}</h3><span class="ib">{I("x",22)}</span></div>'

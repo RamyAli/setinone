@@ -25,7 +25,7 @@ def item(it, mobile=False, save=''):
 <div class="ct"><div class="cn"><small>{it['brand']}</small><b>{it['name']}</b><span class="meta">{it['meta']}</span>
 <span class="stock">{I("check",15,"#1f7a4f",2.6)}In stock · delivery in 48 hours, assembly included</span></div>
 {'' if mobile else f'<div class="cp"><b>{it["price"]}</b>{old}</div>'}</div>
-<div class="ca">{B.qty(it['q'])}{f'<div class="cp m"><b>{it["price"]}</b>{old}</div>' if mobile else ''}<span class="acts"><span class="lk">{I("heart",16,MUT)}Save for later</span><span class="lk">{I("x",16,MUT)}Remove</span></span></div></div></div>'''
+<div class="ca">{B.qty(it['q'])}{f'<div class="cp m"><b>{it["price"]}</b>{old}</div>' if mobile else ''}<span class="acts"><span class="lk">{I("heart",16,MUT)}Save for later</span><span class="lk">Edit options</span><span class="lk">{I("x",16,MUT)}Remove</span></span></div></div></div>'''
 
 ITEMS = B.ITEMS
 def upsell(mobile=False):

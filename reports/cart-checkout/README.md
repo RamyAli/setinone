@@ -20,3 +20,9 @@ Names, order number and code are placeholders.
 - `cart-and-checkout.html`: all 11 screens as HTML (the Figma import source).
 - `img/`: renders (`s01`–`s11`).
 - `src/build_cart.py`: builds the HTML.
+
+## Update: options in the bag (24 Dec)
+Every bag, cart and checkout line names its options ("Colour: Tan leather · Size: One piece"), and bag and cart lines
+have **Edit** / **Edit options**. New states in Figma: **2c** (drawer, line expanded with size cards and fabric swatches,
+shown with Soto Sofa 4 Seater · Oyster, totals 12,689 AED), **M2b** (mobile edit sheet over the bag) and **6c** (cart-page
+line expanded in place). They use the Option card and Color swatch components from the product-variants page.
