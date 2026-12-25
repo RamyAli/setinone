@@ -1,0 +1,13 @@
+# User flow: search (25 Dec 2026)
+
+Figma page "User flow · Search · 25 Dec 2026". Seven stages (start a search, typing, results found?, results page,
+refine, act on a result, next step), 27 steps, 30 paths. Coverage is checked against the team's Search section
+(Website UI page, 243:18319): results for "sofa" on desktop (option B, all filters open) and mobile, mobile filters
+(closed and all open), the mobile search card and filter-option components.
+
+19 scenarios: 8 designed (search and results, desktop filters, mobile filters, category chips, colour on card,
+add to cart from results, open a product, landing from Google), 4 partly (sort menu, applied filters and count,
+wishlist, photo search), 7 not designed (suggestions while typing, recent and trending, no results / spelling,
+0 results after filters, load more and back, quick add for products with options, Arabic search).
+
+Note: "Suggestions while typing" sits on the main path but is not designed yet.

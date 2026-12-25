@@ -13,3 +13,6 @@ order), 6 not designed (guest checkout, sign in, address problems, 3-D Secure / 
 last step, mobile).
 
 - `user-flow-cart-to-order.html` (Figma import source), `.jpg` render, `src/build_userflow.py`.
+
+Saved for later (25 Dec): design the 6 missing scenarios: guest checkout, sign in during checkout, address problems,
+3-D Secure and declined payment, sold out or price change at the last step, and mobile versions.
