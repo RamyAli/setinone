@@ -16,3 +16,5 @@ last step, mobile).
 
 Saved for later (25 Dec): design the 6 missing scenarios: guest checkout, sign in during checkout, address problems,
 3-D Secure and declined payment, sold out or price change at the last step, and mobile versions.
+
+Restyled 25 Dec (src/flowkit.py): dot-grid canvas, stage columns with designed counts, cards with status badges and a Frame / Has / Status row, curved connectors with ports, pill labels, Yes/No decision cards, scenarios grouped in three columns.

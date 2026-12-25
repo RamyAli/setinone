@@ -1,0 +1,159 @@
+"""Modern renderer for the cart and search user-flow boards (dot grid, stage columns, cards with badges,
+curved connectors with ports, pill labels, decision cards, scenario columns). Reads the node/edge data and
+routes from build_userflow.py (cart) and build_searchflow.py (search)."""
+import base64, io, re, sys
+from PIL import Image, ImageDraw
+S = '/tmp/claude-0/s/893947392972/scratchpad'
+sys.path.insert(0, f'{S}/userflow')
+F = f'{S}/figma/fonts'
+G, INK, MUT, RUST, AMB, BLUE, OK = '#13322b', '#0f1f1b', '#5c6661', '#c0492b', '#9a5b00', '#2e5aa8', '#1f8a5b'
+CARD_H, Q_H = 128, 112
+
+def dots(w, h):
+    im = Image.new('RGB', (w, h), '#f3f5f4'); d = ImageDraw.Draw(im)
+    for y in range(12, h, 24):
+        for x in range(12, w, 24): d.ellipse((x - 1.3, y - 1.3, x + 1.3, y + 1.3), fill='#d5dbd8')
+    b = io.BytesIO(); im.save(b, 'PNG', optimize=True); return 'data:image/png;base64,' + base64.b64encode(b.getvalue()).decode()
+
+def parse(d):
+    t = re.findall(r'[MHV]|-?\d+(?:\.\d+)?', d); pts = []; i = 0; x = y = 0
+    while i < len(t):
+        c = t[i]
+        if c == 'M': x, y = float(t[i + 1]), float(t[i + 2]); pts.append((x, y)); i += 3
+        elif c == 'H': x = float(t[i + 1]); pts.append((x, y)); i += 2
+        elif c == 'V': y = float(t[i + 1]); pts.append((x, y)); i += 2
+        else: i += 1
+    out = [pts[0]]
+    for p in pts[1:]:
+        if abs(p[0] - out[-1][0]) > .5 or abs(p[1] - out[-1][1]) > .5: out.append(p)
+    return out
+
+def rounded(pts, r=14):
+    if len(pts) == 2: return f'M{pts[0][0]} {pts[0][1]} L{pts[1][0]} {pts[1][1]}'
+    d = f'M{pts[0][0]} {pts[0][1]}'
+    for i in range(1, len(pts) - 1):
+        (x0, y0), (x1, y1), (x2, y2) = pts[i - 1], pts[i], pts[i + 1]
+        l1 = max(abs(x1 - x0), abs(y1 - y0)); l2 = max(abs(x2 - x1), abs(y2 - y1)); rr = min(r, l1 / 2, l2 / 2)
+        ax = x1 - (x1 - x0) / l1 * rr if l1 else x1; ay = y1 - (y1 - y0) / l1 * rr if l1 else y1
+        bx = x1 + (x2 - x1) / l2 * rr if l2 else x1; by = y1 + (y2 - y1) / l2 * rr if l2 else y1
+        d += f' L{ax:.1f} {ay:.1f} Q{x1} {y1} {bx:.1f} {by:.1f}'
+    return d + f' L{pts[-1][0]} {pts[-1][1]}'
+
+def curve(p1, p2):
+    (x1, y1), (x2, y2) = p1, p2
+    if abs(x1 - x2) < .5 or abs(y1 - y2) < .5: return f'M{x1} {y1} L{x2} {y2}', ((x1 + x2) / 2, (y1 + y2) / 2)
+    dx = max(36, abs(x2 - x1) / 2)
+    return f'M{x1} {y1} C{x1 + dx} {y1} {x2 - dx} {y2} {x2} {y2}', ((x1 + x2) / 2, (y1 + y2) / 2)
+
+def mid_of(pts):
+    best, bl = None, -1
+    for a, b in zip(pts, pts[1:]):
+        l = abs(b[0] - a[0]) + abs(b[1] - a[1])
+        if l > bl: bl, best = l, ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
+    return best
+
+def render(cfg):
+    m = cfg['mod']; N, E, MAIN, STAGES, COLX, NW = m.N, m.E, m.MAIN, m.STAGES, m.COLX, m.NW
+    m.NH = CARD_H
+    box = m.box
+    def bx(k):
+        x, y, w, h = box(k); return x, y, w, (Q_H if N[k][2] == 'q' else CARD_H)
+    route = cfg['route']
+    W, H = cfg['W'], cfg['H']
+    STY = {'main': (G, 3), 'cov': (OK, 2.2), 'br': ('#9aa5a0', 1.6), 'back': (RUST, 2), 'exp': (BLUE, 2), 'yes': (OK, 2.4), 'no': (RUST, 2.2)}
+    svg, labels = [], []
+    for a, b, st, lab, r in E:
+        if N[a][2] == 'q' and st == 'main': st2 = 'main'
+        elif N[a][2] == 'q' and lab.lower().startswith('no'): st2 = 'no'
+        else: st2 = st
+        col, w = STY[st2]
+        d0, end, dr = route(a, b, r)
+        pts = parse(d0)
+        simple = r in (None, 'h', 'hv') and len(pts) <= 4 and N[b][0] - N[a][0] == 1
+        if simple: d, lm = curve(pts[0], pts[-1])
+        else: d, lm = rounded(pts), mid_of(pts)
+        dash = ' stroke-dasharray="7 6"' if st2 in ('back', 'exp') else ''
+        svg.append(f'<path d="{d}" fill="none" stroke="{col}" stroke-width="{w}" stroke-linecap="round"{dash}/>')
+        for (px, py) in (pts[0], pts[-1]):
+            svg.append(f'<circle cx="{px}" cy="{py}" r="4.6" fill="#fff" stroke="{col}" stroke-width="2"/>')
+        if st2 in ('back', 'exp'):
+            x, y = pts[-1]; s = 6; ax = {'right': f'{x-10},{y} {x-10-2*s},{y-s} {x-10-2*s},{y+s}', 'left': f'{x+10},{y} {x+10+2*s},{y-s} {x+10+2*s},{y+s}', 'up': f'{x},{y+10} {x-s},{y+10+2*s} {x+s},{y+10+2*s}', 'down': f'{x},{y-10} {x-s},{y-10-2*s} {x+s},{y-10-2*s}'}[dr]
+            svg.append(f'<polygon points="{ax}" fill="{col}"/>')
+        if lab and not (N[a][2] == 'q'):
+            lx, ly = cfg.get('label_at', {}).get((a, b), lm)
+            labels.append(f'<div class="pl {st2}" style="left:{lx}px;top:{ly}px"><span>{lab}</span></div>')
+    nodes = []
+    for k, (c, y, kind, t, sub, tag) in N.items():
+        x, y, w, h = bx(k)
+        if kind == 'q':
+            outs = [(lab or ('Yes' if st == 'main' else ''), N[b][3]) for a, b, st, lab, r in E if a == k]
+            rows = ''.join(f'<div class="qr {"y" if o.lower().startswith("yes") else "n"}"><span>{(o.split(":")[0] or "→")[:1].upper() + (o.split(":")[0] or "→")[1:]}</span><b>{tt}</b></div>' for o, tt in outs[:3])
+            nodes.append(f'<div class="nd q" style="left:{x}px;top:{y}px;width:{w}px"><div class="qh"><i class="qi">?</i>{t}</div>{rows}</div>')
+            continue
+        badge = {'d': ('Designed', 'd'), 'p': ('Partly', 'p'), 'n': ('Not designed', 'n'), 'x': ('Outside screen', 'x')}[kind]
+        foot = {'d': ('Frame', tag), 'p': ('Has', tag), 'n': ('Status', 'To design'), 'x': ('Screen', tag)}[kind]
+        on = ' on' if k in MAIN else ''
+        nodes.append(f'''<div class="nd {kind}{on}" style="left:{x}px;top:{y}px;width:{w}px;min-height:{h}px"><em class="bd {badge[1]}"><i></i>{badge[0]}</em>
+<div class="nt"><span class="dot {kind}"></span><b>{t}</b></div><p>{sub}</p><div class="kv"><small>{foot[0]}</small><span>{foot[1]}</span></div></div>''')
+    # stage columns
+    cols = []
+    for i, s in enumerate(STAGES):
+        ks = [k for k, v in N.items() if v[0] == i and v[2] != 'q']; dn = sum(1 for k in ks if N[k][2] == 'd')
+        cnt = f'<span class="sc">{dn}/{len(ks)} designed</span>' if ks else '<span class="sc">decision</span>'
+        cols.append(f'<div class="col" style="left:{COLX[i] - 18}px;width:{NW + 36}px;height:{H - 30}px"><div class="ch"><i>{i + 1}</i><b>{s}</b>{cnt}</div></div>')
+    legend = ''.join(f'<span class="lg"><em class="bd {c}"><i></i>{t}</em></span>' for t, c in [('Designed', 'd'), ('Partly', 'p'), ('Not designed', 'n'), ('Outside screen', 'x')] if c != 'x' or cfg.get('has_x'))
+    legend += f'<span class="lg"><svg width="40" height="10"><path d="M2 5 L38 5" stroke="{G}" stroke-width="3" stroke-linecap="round"/></svg>Main flow</span><span class="lg"><svg width="40" height="10"><path d="M2 5 L38 5" stroke="#9aa5a0" stroke-width="1.6"/></svg>Other path</span><span class="lg"><svg width="40" height="10"><path d="M2 5 L38 5" stroke="{OK}" stroke-width="2.4"/></svg>Yes</span><span class="lg"><svg width="40" height="10"><path d="M2 5 L38 5" stroke="{RUST}" stroke-width="2.2"/></svg>No</span><span class="lg"><svg width="40" height="10"><path d="M2 5 L38 5" stroke="{RUST}" stroke-width="2" stroke-dasharray="7 6"/></svg>Back / retry</span>'
+    if cfg.get('has_exp'): legend += f'<span class="lg"><svg width="40" height="10"><path d="M2 5 L38 5" stroke="{BLUE}" stroke-width="2" stroke-dasharray="7 6"/></svg>Express pay</span>'
+    steps = [v for v in N.values() if v[2] != 'q']; sd = sum(1 for v in steps if v[2] == 'd')
+    SC = m.SC; groups = {'d': [], 'p': [], 'n': []}
+    for sid, t, path, k in SC: groups[k].append((sid, t, path))
+    scol = ''.join(f'''<div class="sg {k}"><div class="sgh"><em class="bd {k}"><i></i>{name}</em><b>{len(groups[k])}</b></div>{''.join(f'<div class="scard"><small>{sid}</small><b>{t}</b><span>{p}</span></div>' for sid, t, p in groups[k])}</div>''' for k, name in [('d', 'Designed'), ('p', 'Partly designed'), ('n', 'Not designed yet')])
+    html = f'''<div class="screen" style="width:{W}px">
+<div class="hd"><div><h1>{cfg['title']}</h1><p>{cfg['sub']}</p></div><div class="stats"><div><b>{sd}/{len(steps)}</b><span>steps designed</span></div><div><b>{len(groups['d'])}/{len(SC)}</b><span>scenarios designed</span></div></div></div>
+<div class="legend">{legend}</div>
+<div class="canvas" style="height:{H}px;background-image:url({dots(W, H)})">{''.join(cols)}<svg class="edges" width="{W}" height="{H}" viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg">{''.join(svg)}</svg>{''.join(nodes)}{''.join(labels)}</div>
+<div class="scn"><h2>Scenarios</h2><div class="sgs">{scol}</div></div></div>'''
+    css = f"""
+@font-face{{font-family:'Inter';font-weight:100 900;src:url(data:font/woff2;base64,{base64.b64encode(open(F+'/inter.woff2','rb').read()).decode()}) format('woff2')}}
+*{{box-sizing:border-box}}body{{margin:0;background:#e9ecea;font-family:Inter,sans-serif;color:{INK}}}
+.screen{{background:#fff}}
+.hd{{display:flex;justify-content:space-between;align-items:flex-end;padding:64px 64px 20px}}.hd h1{{margin:0;font-size:52px;letter-spacing:-0.02em}}.hd p{{margin:10px 0 0;font-size:19px;color:{MUT};max-width:1300px;line-height:1.45}}
+.stats{{display:flex;gap:16px}}.stats div{{background:#f3f5f4;border:1px solid #e3e7e5;border-radius:16px;padding:14px 20px;display:flex;flex-direction:column;min-width:170px}}.stats b{{font-size:30px}}.stats span{{font-size:14px;color:{MUT}}}
+.legend{{display:flex;flex-wrap:wrap;gap:20px;align-items:center;padding:0 64px 24px;font-size:14px;color:{MUT}}}.lg{{display:inline-flex;align-items:center;gap:8px}}
+.canvas{{position:relative;border-top:1px solid #e3e7e5;border-bottom:1px solid #e3e7e5}}
+.col{{position:absolute;top:14px;background:rgba(232,237,234,.72);border-radius:22px}}
+.ch{{display:flex;align-items:center;gap:10px;padding:18px 18px}}.ch i{{font-style:normal;width:26px;height:26px;border-radius:13px;background:{G};color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}}.ch b{{font-size:17px;flex:1}}.sc{{font-size:12px;color:{MUT};background:#fff;border-radius:999px;padding:3px 9px}}
+.edges{{position:absolute;left:0;top:0}}
+.nd{{position:absolute;background:#fff;border:1px solid #e1e6e3;border-radius:16px;padding:16px 16px 14px;box-shadow:0 6px 18px rgba(15,31,27,.07);display:flex;flex-direction:column;gap:6px}}
+.nd.on{{border:2px solid {G};box-shadow:0 8px 22px rgba(19,50,43,.14)}}.nd.n{{background:#fbfcfb;border:1.5px dashed #b3bcb7;box-shadow:none}}.nd.n.on{{border:2px dashed {G}}}
+.nt{{display:flex;align-items:flex-start;gap:8px}}.nt b{{font-size:15px;line-height:1.3}}
+.dot{{width:8px;height:8px;border-radius:4px;margin-top:5px;flex:none}}.dot.d{{background:{OK}}}.dot.p{{background:#e0a100}}.dot.n{{background:#a3aca8}}.dot.x{{background:{BLUE}}}
+.nd p{{margin:0;font-size:12.5px;color:{MUT};line-height:1.4}}
+.kv{{margin-top:auto;display:flex;gap:10px;align-items:baseline;background:#f3f5f4;border-radius:9px;padding:6px 9px;font-size:12px}}.kv small{{color:#7a837f;font-size:12px;flex:none}}.kv span{{font-weight:600;color:#2b3532;line-height:1.35}}
+.nd.n .kv{{background:#eef1ef}}
+.bd{{font-style:normal;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px 3px 8px;white-space:nowrap}}.bd i{{width:7px;height:7px;border-radius:4px}}
+.nd .bd{{position:absolute;top:-12px;right:14px}}
+.bd.d{{background:#dff1e7;color:#1d6b46}}.bd.d i{{background:{OK}}}.bd.p{{background:#fff0cf;color:{AMB}}}.bd.p i{{background:#e0a100}}.bd.n{{background:#eceeed;color:#55605b}}.bd.n i{{background:#a3aca8}}.bd.x{{background:#e4ecfa;color:{BLUE}}}.bd.x i{{background:{BLUE}}}
+.nd.q{{border:1.5px solid #e6c84a;background:#fffdf0;padding:12px 14px;gap:6px}}.qh{{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700}}.qi{{font-style:normal;width:22px;height:22px;border-radius:7px;background:#f4d34b;color:#4b3b00;font-size:13px;display:flex;align-items:center;justify-content:center}}
+.qr{{display:flex;justify-content:space-between;gap:8px;font-size:12px;background:#fff;border-radius:8px;padding:5px 8px}}.qr span{{font-weight:700}}.qr.y span{{color:{OK}}}.qr.n span{{color:{RUST}}}.qr b{{font-weight:500;color:{MUT};text-align:right}}
+.pl{{position:absolute;transform:translate(-50%,-50%)}}.pl span{{display:inline-block;font-size:12px;font-weight:600;color:#fff;background:#24302c;border-radius:999px;padding:4px 10px;white-space:nowrap}}
+.pl.main span{{background:{G}}}.pl.cov span{{background:{OK}}}.pl.back span,.pl.no span{{background:{RUST}}}.pl.exp span{{background:{BLUE}}}.pl.br span{{background:#55605b}}
+.scn{{padding:48px 64px 80px}}.scn h2{{margin:0 0 20px;font-size:32px}}.sgs{{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:start}}
+.sg{{background:#f3f5f4;border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:12px}}.sgh{{display:flex;justify-content:space-between;align-items:center}}.sgh b{{font-size:22px}}
+.scard{{background:#fff;border:1px solid #e1e6e3;border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:3px;box-shadow:0 3px 10px rgba(15,31,27,.05)}}.scard small{{font-size:12px;font-weight:700;color:#7a837f}}.scard b{{font-size:15px}}.scard span{{font-size:13px;color:{MUT};line-height:1.4}}
+"""
+    return f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>{cfg["title"]}</title><style>{css}</style></head><body>{html}</body></html>'
+
+if __name__ == '__main__':
+    import build_searchflow as SF
+    import build_userflow as CF
+    SF.NH = CART = None
+    out = {}
+    SF.NH = CARD_H
+    out['search'] = render({'mod': SF, 'route': SF.route, 'W': SF.W, 'H': SF.H + 40, 'title': 'User flow · Search', 'sub': 'From starting a search to opening a product or adding to the bag. Each card shows whether the step is designed and in which Figma frame (Search section).', 'has_x': False,
+                            'label_at': {('T3', 'R1'): (SF.COLX[2] + 200, SF.M + 160), ('R0', 'T2'): (SF.COLX[2] - 26, SF.M + 150), ('E3', 'R1'): (SF.COLX[1] - 30, SF.M + 160), ('R2', 'N3'): (SF.COLX[5] + 140, SF.M - 254), ('A5', 'N1'): (SF.COLX[6] - 30, SF.M + 400), ('P2', 'A1'): (SF.COLX[4] + 145, 96)}})
+    CF.NH = CARD_H
+    out['cart'] = render({'mod': CF, 'route': CF.path, 'W': CF.W, 'H': CF.H + 60, 'title': 'User flow · Cart → order complete', 'sub': 'Every path from adding to the bag to after the order. Each card shows whether the step is designed and in which Figma frame (Cart-Bag section).', 'has_x': True, 'has_exp': True,
+                          'label_at': {('D1', 'S1'): (CF.COLX[3] - 100, CF.MAIN_Y - 218), ('K2', 'K3'): (CF.COLX[2] + 80, CF.MAIN_Y - 206), ('Y1', 'Y4'): (CF.COLX[6] + CF.NW / 2 + 60, CF.MAIN_Y + 360), ('D4', 'O1'): (CF.COLX[5] + 150, CF.MAIN_Y + 600), ('E2', 'K1'): (CF.COLX[5] + 150, CF.MAIN_Y + 560), ('E1', 'Y1'): (CF.COLX[7] - 26, CF.MAIN_Y - 100)}})
+    for k, v in out.items(): open(f'{S}/userflow/{k}-modern.html', 'w').write(v)
+    print({k: len(v) for k, v in out.items()})

@@ -11,3 +11,5 @@ wishlist, photo search), 7 not designed (suggestions while typing, recent and tr
 0 results after filters, load more and back, quick add for products with options, Arabic search).
 
 Note: "Suggestions while typing" sits on the main path but is not designed yet.
+
+Restyled 25 Dec (src/flowkit.py): dot-grid canvas, stage columns with designed counts, cards with status badges and a Frame / Has / Status row, curved connectors with ports, pill labels, Yes/No decision cards, scenarios grouped in three columns.
