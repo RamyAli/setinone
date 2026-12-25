@@ -14,3 +14,5 @@ Gap to fix: "Complete the set" on the Soto pages still shows the Moors sofa's te
 "Buy 2 together for 14,300 AED").
 
 Built with `src/flowkit.py` (same style as the search and cart flows).
+
+Neutral palette (25 Dec): off-white dot grid, white cards with grey borders, black main flow, light-grey other paths; colour only for meaning (green yes / designed, red no / back, amber partly, blue outside screen); white label pills. No brand colours.

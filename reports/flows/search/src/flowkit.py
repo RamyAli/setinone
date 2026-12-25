@@ -6,13 +6,13 @@ from PIL import Image, ImageDraw
 S = '/tmp/claude-0/s/893947392972/scratchpad'
 sys.path.insert(0, f'{S}/userflow')
 F = f'{S}/figma/fonts'
-G, INK, MUT, RUST, AMB, BLUE, OK = '#13322b', '#0f1f1b', '#5c6661', '#c0492b', '#9a5b00', '#2e5aa8', '#1f8a5b'
+G, INK, MUT, RUST, AMB, BLUE, OK = '#18181b', '#09090b', '#71717a', '#ef4444', '#b45309', '#3b82f6', '#22c55e'
 CARD_H, Q_H = 128, 112
 
 def dots(w, h):
-    im = Image.new('RGB', (w, h), '#f3f5f4'); d = ImageDraw.Draw(im)
+    im = Image.new('RGB', (w, h), '#fafafa'); d = ImageDraw.Draw(im)
     for y in range(12, h, 24):
-        for x in range(12, w, 24): d.ellipse((x - 1.3, y - 1.3, x + 1.3, y + 1.3), fill='#d5dbd8')
+        for x in range(12, w, 24): d.ellipse((x - 1.3, y - 1.3, x + 1.3, y + 1.3), fill='#e1e1e4')
     b = io.BytesIO(); im.save(b, 'PNG', optimize=True); return 'data:image/png;base64,' + base64.b64encode(b.getvalue()).decode()
 
 def parse(d):
@@ -60,7 +60,7 @@ def render(cfg):
         x, y, w, h = box(k); return x, y, w, (Q_H if N[k][2] == 'q' else CARD_H)
     route = cfg['route']
     W, H = cfg['W'], cfg['H']
-    STY = {'main': (G, 3), 'cov': (OK, 2.2), 'br': ('#9aa5a0', 1.6), 'back': (RUST, 2), 'exp': (BLUE, 2), 'yes': (OK, 2.4), 'no': (RUST, 2.2)}
+    STY = {'main': (G, 2.6), 'cov': ('#52525b', 1.8), 'br': ('#c4c4c8', 1.6), 'back': (RUST, 1.8), 'exp': (BLUE, 1.8), 'yes': (OK, 2.2), 'no': (RUST, 2.2)}
     svg, labels = [], []
     for a, b, st, lab, r in E:
         if N[a][2] == 'q' and st == 'main': st2 = 'main'
@@ -75,7 +75,7 @@ def render(cfg):
         dash = ' stroke-dasharray="7 6"' if st2 in ('back', 'exp') else ''
         svg.append(f'<path d="{d}" fill="none" stroke="{col}" stroke-width="{w}" stroke-linecap="round"{dash}/>')
         for (px, py) in (pts[0], pts[-1]):
-            svg.append(f'<circle cx="{px}" cy="{py}" r="4.6" fill="#fff" stroke="{col}" stroke-width="2"/>')
+            svg.append(f'<circle cx="{px}" cy="{py}" r="4.2" fill="#fff" stroke="{col}" stroke-width="2"/>')
         if st2 in ('back', 'exp'):
             x, y = pts[-1]; s = 6; ax = {'right': f'{x-10},{y} {x-10-2*s},{y-s} {x-10-2*s},{y+s}', 'left': f'{x+10},{y} {x+10+2*s},{y-s} {x+10+2*s},{y+s}', 'up': f'{x},{y+10} {x-s},{y+10+2*s} {x+s},{y+10+2*s}', 'down': f'{x},{y-10} {x-s},{y-10-2*s} {x+s},{y-10-2*s}'}[dr]
             svg.append(f'<polygon points="{ax}" fill="{col}"/>')
@@ -102,7 +102,7 @@ def render(cfg):
         cnt = f'<span class="sc">{dn}/{len(ks)} designed</span>' if ks else '<span class="sc">decision</span>'
         cols.append(f'<div class="col" style="left:{COLX[i] - 18}px;width:{NW + 36}px;height:{H - 30}px"><div class="ch"><i>{i + 1}</i><b>{s}</b>{cnt}</div></div>')
     legend = ''.join(f'<span class="lg"><em class="bd {c}"><i></i>{t}</em></span>' for t, c in [('Designed', 'd'), ('Partly', 'p'), ('Not designed', 'n'), ('Outside screen', 'x')] if c != 'x' or cfg.get('has_x'))
-    legend += f'<span class="lg"><svg width="40" height="10"><path d="M2 5 L38 5" stroke="{G}" stroke-width="3" stroke-linecap="round"/></svg>Main flow</span><span class="lg"><svg width="40" height="10"><path d="M2 5 L38 5" stroke="#9aa5a0" stroke-width="1.6"/></svg>Other path</span><span class="lg"><svg width="40" height="10"><path d="M2 5 L38 5" stroke="{OK}" stroke-width="2.4"/></svg>Yes</span><span class="lg"><svg width="40" height="10"><path d="M2 5 L38 5" stroke="{RUST}" stroke-width="2.2"/></svg>No</span><span class="lg"><svg width="40" height="10"><path d="M2 5 L38 5" stroke="{RUST}" stroke-width="2" stroke-dasharray="7 6"/></svg>Back / retry</span>'
+    legend += f'<span class="lg"><svg width="40" height="10"><path d="M2 5 L38 5" stroke="{G}" stroke-width="3" stroke-linecap="round"/></svg>Main flow</span><span class="lg"><svg width="40" height="10"><path d="M2 5 L38 5" stroke="#c4c4c8" stroke-width="1.6"/></svg>Other path</span><span class="lg"><svg width="40" height="10"><path d="M2 5 L38 5" stroke="{OK}" stroke-width="2.4"/></svg>Yes</span><span class="lg"><svg width="40" height="10"><path d="M2 5 L38 5" stroke="{RUST}" stroke-width="2.2"/></svg>No</span><span class="lg"><svg width="40" height="10"><path d="M2 5 L38 5" stroke="{RUST}" stroke-width="2" stroke-dasharray="7 6"/></svg>Back / retry</span>'
     if cfg.get('has_exp'): legend += f'<span class="lg"><svg width="40" height="10"><path d="M2 5 L38 5" stroke="{BLUE}" stroke-width="2" stroke-dasharray="7 6"/></svg>Express pay</span>'
     steps = [v for v in N.values() if v[2] != 'q']; sd = sum(1 for v in steps if v[2] == 'd')
     SC = m.SC; groups = {'d': [], 'p': [], 'n': []}
@@ -115,32 +115,31 @@ def render(cfg):
 <div class="scn"><h2>Scenarios</h2><div class="sgs">{scol}</div></div></div>'''
     css = f"""
 @font-face{{font-family:'Inter';font-weight:100 900;src:url(data:font/woff2;base64,{base64.b64encode(open(F+'/inter.woff2','rb').read()).decode()}) format('woff2')}}
-*{{box-sizing:border-box}}body{{margin:0;background:#e9ecea;font-family:Inter,sans-serif;color:{INK}}}
+*{{box-sizing:border-box}}body{{margin:0;background:#ececee;font-family:Inter,sans-serif;color:{INK}}}
 .screen{{background:#fff}}
 .hd{{display:flex;justify-content:space-between;align-items:flex-end;padding:64px 64px 20px}}.hd h1{{margin:0;font-size:52px;letter-spacing:-0.02em}}.hd p{{margin:10px 0 0;font-size:19px;color:{MUT};max-width:1300px;line-height:1.45}}
-.stats{{display:flex;gap:16px}}.stats div{{background:#f3f5f4;border:1px solid #e3e7e5;border-radius:16px;padding:14px 20px;display:flex;flex-direction:column;min-width:170px}}.stats b{{font-size:30px}}.stats span{{font-size:14px;color:{MUT}}}
+.stats{{display:flex;gap:16px}}.stats div{{background:#f4f4f5;border:1px solid #e4e4e7;border-radius:16px;padding:14px 20px;display:flex;flex-direction:column;min-width:170px}}.stats b{{font-size:30px}}.stats span{{font-size:14px;color:{MUT}}}
 .legend{{display:flex;flex-wrap:wrap;gap:20px;align-items:center;padding:0 64px 24px;font-size:14px;color:{MUT}}}.lg{{display:inline-flex;align-items:center;gap:8px}}
-.canvas{{position:relative;border-top:1px solid #e3e7e5;border-bottom:1px solid #e3e7e5}}
-.col{{position:absolute;top:14px;background:rgba(232,237,234,.72);border-radius:22px}}
+.canvas{{position:relative;border-top:1px solid #e4e4e7;border-bottom:1px solid #e4e4e7}}
+.col{{position:absolute;top:14px;background:rgba(244,244,245,.55);border-radius:22px}}
 .ch{{display:flex;align-items:center;gap:10px;padding:18px 18px}}.ch i{{font-style:normal;width:26px;height:26px;border-radius:13px;background:{G};color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}}.ch b{{font-size:17px;flex:1}}.sc{{font-size:12px;color:{MUT};background:#fff;border-radius:999px;padding:3px 9px}}
 .edges{{position:absolute;left:0;top:0}}
-.nd{{position:absolute;background:#fff;border:1px solid #e1e6e3;border-radius:16px;padding:16px 16px 14px;box-shadow:0 6px 18px rgba(15,31,27,.07);display:flex;flex-direction:column;gap:6px}}
-.nd.on{{border:2px solid {G};box-shadow:0 8px 22px rgba(19,50,43,.14)}}.nd.n{{background:#fbfcfb;border:1.5px dashed #b3bcb7;box-shadow:none}}.nd.n.on{{border:2px dashed {G}}}
+.nd{{position:absolute;background:#fff;border:1px solid #e4e4e7;border-radius:16px;padding:16px 16px 14px;box-shadow:0 6px 18px rgba(9,9,11,.06);display:flex;flex-direction:column;gap:6px}}
+.nd.on{{border:1.5px solid #18181b;box-shadow:0 8px 22px rgba(9,9,11,.10)}}.nd.n{{background:#fafafa;border:1.5px dashed #d4d4d8;box-shadow:none}}.nd.n.on{{border:1.5px dashed #18181b}}
 .nt{{display:flex;align-items:flex-start;gap:8px}}.nt b{{font-size:15px;line-height:1.3}}
-.dot{{width:8px;height:8px;border-radius:4px;margin-top:5px;flex:none}}.dot.d{{background:{OK}}}.dot.p{{background:#e0a100}}.dot.n{{background:#a3aca8}}.dot.x{{background:{BLUE}}}
+.dot{{width:8px;height:8px;border-radius:4px;margin-top:5px;flex:none}}.dot.d{{background:#22c55e}}.dot.p{{background:#f59e0b}}.dot.n{{background:#a1a1aa}}.dot.x{{background:{BLUE}}}
 .nd p{{margin:0;font-size:12.5px;color:{MUT};line-height:1.4}}
-.kv{{margin-top:auto;display:flex;gap:10px;align-items:baseline;background:#f3f5f4;border-radius:9px;padding:6px 9px;font-size:12px}}.kv small{{color:#7a837f;font-size:12px;flex:none}}.kv span{{font-weight:600;color:#2b3532;line-height:1.35}}
-.nd.n .kv{{background:#eef1ef}}
+.kv{{margin-top:auto;display:flex;gap:10px;align-items:baseline;background:#f4f4f5;border-radius:9px;padding:6px 9px;font-size:12px}}.kv small{{color:#a1a1aa;font-size:12px;flex:none}}.kv span{{font-weight:600;color:#27272a;line-height:1.35}}
+.nd.n .kv{{background:#f4f4f5}}
 .bd{{font-style:normal;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px 3px 8px;white-space:nowrap}}.bd i{{width:7px;height:7px;border-radius:4px}}
 .nd .bd{{position:absolute;top:-12px;right:14px}}
-.bd.d{{background:#dff1e7;color:#1d6b46}}.bd.d i{{background:{OK}}}.bd.p{{background:#fff0cf;color:{AMB}}}.bd.p i{{background:#e0a100}}.bd.n{{background:#eceeed;color:#55605b}}.bd.n i{{background:#a3aca8}}.bd.x{{background:#e4ecfa;color:{BLUE}}}.bd.x i{{background:{BLUE}}}
-.nd.q{{border:1.5px solid #e6c84a;background:#fffdf0;padding:12px 14px;gap:6px}}.qh{{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700}}.qi{{font-style:normal;width:22px;height:22px;border-radius:7px;background:#f4d34b;color:#4b3b00;font-size:13px;display:flex;align-items:center;justify-content:center}}
-.qr{{display:flex;justify-content:space-between;gap:8px;font-size:12px;background:#fff;border-radius:8px;padding:5px 8px}}.qr span{{font-weight:700}}.qr.y span{{color:{OK}}}.qr.n span{{color:{RUST}}}.qr b{{font-weight:500;color:{MUT};text-align:right}}
-.pl{{position:absolute;transform:translate(-50%,-50%)}}.pl span{{display:inline-block;font-size:12px;font-weight:600;color:#fff;background:#24302c;border-radius:999px;padding:4px 10px;white-space:nowrap}}
-.pl.main span{{background:{G}}}.pl.cov span{{background:{OK}}}.pl.back span,.pl.no span{{background:{RUST}}}.pl.exp span{{background:{BLUE}}}.pl.br span{{background:#55605b}}
+.bd.d{{background:#f0fdf4;color:#15803d}}.bd.d i{{background:#22c55e}}.bd.p{{background:#fffbeb;color:{AMB}}}.bd.p i{{background:#f59e0b}}.bd.n{{background:#f4f4f5;color:#52525b}}.bd.n i{{background:#a1a1aa}}.bd.x{{background:#eff6ff;color:{BLUE}}}.bd.x i{{background:{BLUE}}}
+.nd.q{{border:1.5px solid #e4e4e7;background:#ffffff;padding:12px 14px;gap:6px}}.qh{{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700}}.qi{{font-style:normal;width:22px;height:22px;border-radius:7px;background:#fef3c7;color:#92400e;font-size:13px;display:flex;align-items:center;justify-content:center}}
+.qr{{display:flex;justify-content:space-between;gap:8px;font-size:12px;background:#fff;border-radius:8px;padding:5px 8px}}.qr span{{font-weight:700}}.qr.y span{{color:#16a34a}}.qr.n span{{color:#dc2626}}.qr b{{font-weight:500;color:{MUT};text-align:right}}
+.pl{{position:absolute;transform:translate(-50%,-50%)}}.pl span{{display:inline-block;font-size:12px;font-weight:600;color:#27272a;background:#fff;border:1px solid #e4e4e7;border-radius:999px;padding:4px 10px;white-space:nowrap;box-shadow:0 1px 3px rgba(9,9,11,.08)}}.pl.main span{{color:#09090b;border-color:#d4d4d8}}.pl.cov span{{color:#3f3f46}}.pl.back span,.pl.no span{{color:#dc2626;border-color:#fecaca}}.pl.exp span{{color:#2563eb;border-color:#bfdbfe}}.pl.br span{{color:#52525b}}
 .scn{{padding:48px 64px 80px}}.scn h2{{margin:0 0 20px;font-size:32px}}.sgs{{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:start}}
-.sg{{background:#f3f5f4;border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:12px}}.sgh{{display:flex;justify-content:space-between;align-items:center}}.sgh b{{font-size:22px}}
-.scard{{background:#fff;border:1px solid #e1e6e3;border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:3px;box-shadow:0 3px 10px rgba(15,31,27,.05)}}.scard small{{font-size:12px;font-weight:700;color:#7a837f}}.scard b{{font-size:15px}}.scard span{{font-size:13px;color:{MUT};line-height:1.4}}
+.sg{{background:#f4f4f5;border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:12px}}.sgh{{display:flex;justify-content:space-between;align-items:center}}.sgh b{{font-size:22px}}
+.scard{{background:#fff;border:1px solid #e4e4e7;border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:3px;box-shadow:0 3px 10px rgba(9,9,11,.04)}}.scard small{{font-size:12px;font-weight:700;color:#a1a1aa}}.scard b{{font-size:15px}}.scard span{{font-size:13px;color:{MUT};line-height:1.4}}
 """
     return f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>{cfg["title"]}</title><style>{css}</style></head><body>{html}</body></html>'
 
