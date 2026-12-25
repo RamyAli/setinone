@@ -1,0 +1,15 @@
+# User flow: cart → order complete (25 Dec 2026)
+
+Figma page "User flow · Cart → order complete · 25 Dec 2026". Ten stages (product page, bag drawer, cart page, account,
+address, delivery slot, payment, final checks, order confirmed, after the order), 31 steps and 37 paths.
+
+Colour code: green = designed (the box names the Figma frame in the Cart-Bag section), amber = partly designed,
+grey dashed = not designed, blue dashed = outside screen (Apple Pay sheet, Tabby/Tamara, bank), yellow = decision.
+The thick green line is the main flow.
+
+18 scenarios: 7 designed (main flow, checkout from drawer, edit options, quantity/remove/stock limit, empty bag,
+sold-out option, new address), 5 partly (discount code, Apple Pay express, Tabby/Tamara, no delivery slot, after the
+order), 6 not designed (guest checkout, sign in, address problems, 3-D Secure / declined, sold out or price change at the
+last step, mobile).
+
+- `user-flow-cart-to-order.html` (Figma import source), `.jpg` render, `src/build_userflow.py`.
