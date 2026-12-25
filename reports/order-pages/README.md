@@ -12,6 +12,6 @@ Order list (from the team's cart 429:17171): Linden Lounge Chair 2,450 · Alder 
 Reed Sideboard 3 × 3,290 = 9,870 · Dune Bench 1,150. Total 16,100 (VAT 5% included: 766.67), delivery free.
 
 Placeholders to replace: customer name and contact, order number #SET-10482, invoice INV-10482, dates, Visa ending 4242.
-The order list's prices are taken from 429:17171, whose order summary still shows an older total (18,572).
+The team's cart 429:17171 now matches: subtotal and total 16,100 (5 items, 7 pieces), no savings row, instalments 4,025, Reed Sideboard line 9,870 (3,290 each).
 
 - `empty-bag-and-order-confirmed.html` (Figma import source; "§" marks prices that get the dirham symbol in Figma); `img/` renders; `src/` builder.
