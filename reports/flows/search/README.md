@@ -15,3 +15,5 @@ Note: "Suggestions while typing" sits on the main path but is not designed yet.
 Restyled 25 Dec (src/flowkit.py): dot-grid canvas, stage columns with designed counts, cards with status badges and a Frame / Has / Status row, curved connectors with ports, pill labels, Yes/No decision cards, scenarios grouped in three columns.
 
 Neutral palette (25 Dec): off-white dot grid, white cards with grey borders, black main flow, light-grey other paths; colour only for meaning (green yes / designed, red no / back, amber partly, blue outside screen); white label pills. No brand colours.
+
+Update 28 Dec: line colour = status of the step it leads to (green designed, red needs design, black partly, blue leaves our screens, grey continues in another flow, grey dashed back/retry/errors; main path thicker). Coverage updated for the new product-page scenarios and the mobile cart/checkout/order frames. Boards are on the User Flow page of the "Setinone.ae – Website" file.

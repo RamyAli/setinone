@@ -16,3 +16,5 @@ Gap to fix: "Complete the set" on the Soto pages still shows the Moors sofa's te
 Built with `src/flowkit.py` (same style as the search and cart flows).
 
 Neutral palette (25 Dec): off-white dot grid, white cards with grey borders, black main flow, light-grey other paths; colour only for meaning (green yes / designed, red no / back, amber partly, blue outside screen); white label pills. No brand colours.
+
+Update 28 Dec: line colour = status of the step it leads to (green designed, red needs design, black partly, blue leaves our screens, grey continues in another flow, grey dashed back/retry/errors; main path thicker). Coverage updated for the new product-page scenarios and the mobile cart/checkout/order frames. Boards are on the User Flow page of the "Setinone.ae – Website" file.

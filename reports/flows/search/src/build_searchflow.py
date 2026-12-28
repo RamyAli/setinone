@@ -32,8 +32,8 @@ N = {
  'A4': (5, M + 440, 'p', 'Save to wishlist', 'Icon on the card; saved message and wishlist page missing', 'Icon only'),
  'A5': (5, M + 660, 'n', 'Quick add needs options', 'Ask for size or colour before adding', ''),
  'N3': (6, M - 200, 'p', 'Category page', 'Opened from a category chip', 'Not in the Search section'),
- 'N1': (6, M, 'd', 'Product page', 'Choose options, Add to cart', '1 · Product page; Product page · variants'),
- 'N2': (6, M + 220, 'd', 'Bag drawer', 'Continues in the cart → order flow', 'Cart-Bag · bag drawer'),
+ 'N1': (6, M, 'd', 'Product page', 'Choose options, Add to cart', 'Soto / Moors product pages'),
+ 'N2': (6, M + 220, 'd', 'Bag drawer', 'Continues in the cart → order flow', 'Bag drawer · desktop + mobile'),
  'N4': (6, M + 440, 'n', 'Wishlist', 'Saved items page', ''),
 }
 MAIN = ['E1', 'T2', 'Q1', 'R1', 'A1', 'N1']
