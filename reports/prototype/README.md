@@ -1,5 +1,7 @@
 # Setinone.ae – clickable prototype (Framer)
 
+Live prototype: https://setinone.framer.ai
+
 Framer project: https://framer.com/projects/KnIgkDz2zyifBOj1VBc1 ("Setinone.ae – Prototype")
 
 The Home page holds one code component, `SetinonePrototype.tsx` (a copy is in this folder).
