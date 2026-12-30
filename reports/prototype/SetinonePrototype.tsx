@@ -4,15 +4,15 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react"
 // Images exported from the Figma designs (Setinone.ae – Website)
 const IMG: Record<string, string> = {
     dHome: "https://framerusercontent.com/images/HZQEvKXnw0ICDrZQr6MxEvSZKQ.jpg",
-    dSoto: "https://framerusercontent.com/images/mQy5YW9oPvOMYm7Km3CTKVQmA.jpg",
-    dMoors: "https://framerusercontent.com/images/yltnF8ZMs7cKbi82b4xtzzQwAA.jpg",
+    dSoto: "https://framerusercontent.com/images/sBNMB4xjfGhZo6M1u0Usnr5PKg8.jpg",
+    dMoors: "https://framerusercontent.com/images/mbUz2CBHykg9Q7ihx3bBmtpDzE.jpg",
     dCheckout: "https://framerusercontent.com/images/1XjfDDWVRYUHAw07oSWLFBJjSdU.jpg",
     dOrder: "https://framerusercontent.com/images/hjRXPr9Lsp2kHTEQg9jgbFpZLYs.jpg",
     dHeader: "https://framerusercontent.com/images/DSkY2nxZWOQtTVKKA6x6NXdkU.jpg",
     dFooter: "https://framerusercontent.com/images/6HAAACzSGD8WkR37vFxMW576Fk.jpg",
     mHome: "https://framerusercontent.com/images/JGChRX8uDKKtUV4j795g9Xb4.jpg",
-    mSoto: "https://framerusercontent.com/images/7mZHD0NleusUeGh7T3HScbeoxRI.jpg",
-    mMoors: "https://framerusercontent.com/images/i2ev2tzJM6H5hrvuCuy0c5frCPQ.jpg",
+    mSoto: "https://framerusercontent.com/images/jZLWwRNudqBIBBHciieLSuha80E.jpg",
+    mMoors: "https://framerusercontent.com/images/ZdCb9W5B5fiR74sPj56ILlfrOI.jpg",
     mCheckout: "https://framerusercontent.com/images/p22aBpleed8abFyjzaHIZhsBsxY.jpg",
     mOrder: "https://framerusercontent.com/images/Nn2RPOj4A3LJgIKTNdOeTVhw.jpg",
     mHeader: "https://framerusercontent.com/images/fGTrCqtilcyRh4rIcvio7Eff7M.jpg",
@@ -70,8 +70,8 @@ for (const base of Object.keys(OPTIONS)) for (const o of OPTIONS[base].list) if 
 type Box = [number, number, number, number]
 // Product page images: size, the main Add to cart box and the footer height (design pixels)
 const PDP_GEOM: Record<string, Record<"d" | "m", { w: number; h: number; add: Box; foot: number }>> = {
-    soto: { d: { w: 1440, h: 6390, add: [911, 749, 450, 54], foot: 1265 }, m: { w: 390, h: 7675, add: [178, 1249, 196, 54], foot: 1520 } },
-    moors: { d: { w: 1440, h: 6694, add: [911, 496, 450, 54], foot: 1265 }, m: { w: 390, h: 7886, add: [178, 973, 196, 54], foot: 1520 } },
+    soto: { d: { w: 1440, h: 7743, add: [911, 699, 450, 54], foot: 1265 }, m: { w: 390, h: 9382, add: [178, 1217, 196, 54], foot: 1516 } },
+    moors: { d: { w: 1440, h: 7955, add: [911, 458, 450, 54], foot: 1265 }, m: { w: 390, h: 9507, add: [178, 949, 196, 54], foot: 1516 } },
 }
 type CardSpot = { pid: string; box: Box; add: Box }
 // Desktop home (1440 wide): visible product cards and their Add to cart buttons
@@ -388,13 +388,13 @@ export default function SetinonePrototype(props: { style?: React.CSSProperties }
         )
     } else if (page === "soto" || page === "moors") {
         const d = page === "soto"
-            ? (mobile ? { img: IMG.mSoto, w: 390, h: 7675, add: [178, 1249, 196, 54] as Box } : { img: IMG.dSoto, w: 1440, h: 6390, add: [911, 749, 450, 54] as Box })
-            : (mobile ? { img: IMG.mMoors, w: 390, h: 7886, add: [178, 973, 196, 54] as Box } : { img: IMG.dMoors, w: 1440, h: 6694, add: [911, 496, 450, 54] as Box })
+            ? (mobile ? { img: IMG.mSoto, w: 390, h: 9382, add: [178, 1217, 196, 54] as Box } : { img: IMG.dSoto, w: 1440, h: 7743, add: [911, 699, 450, 54] as Box })
+            : (mobile ? { img: IMG.mMoors, w: 390, h: 9507, add: [178, 949, 196, 54] as Box } : { img: IMG.dMoors, w: 1440, h: 7955, add: [911, 458, 450, 54] as Box })
         body = (
             <ImagePage img={d.img} w={d.w} h={d.h} vw={S}>
-                {mobile ? <Hot b={[100, 40, 190, 50]} label="Home" onClick={() => go("home")} /> : <Hot b={[640, 48, 200, 56]} label="Home" onClick={() => go("home")} />}
-                {mobile ? <Hot b={[334, 38, 52, 52]} label="Bag" onClick={openBag} /> : <Hot b={[1300, 48, 110, 56]} label="Bag" onClick={openBag} />}
-                {mobile ? <Badge x={364} y={44} n={count} /> : <Badge x={1315} y={58} n={count} size={15} />}
+                {mobile ? <Hot b={[100, 40, 190, 50]} label="Home" onClick={() => go("home")} /> : <Hot b={[60, 44, 230, 64]} label="Home" onClick={() => go("home")} />}
+                {mobile ? <Hot b={[334, 38, 52, 52]} label="Bag" onClick={openBag} /> : <Hot b={[1290, 48, 120, 56]} label="Bag" onClick={openBag} />}
+                {mobile ? <Badge x={364} y={44} n={count} /> : <Badge x={1316} y={58} n={count} size={15} />}
                 {!mobile && <Hot b={[70, 185, 60, 40]} label="Home" onClick={() => go("home")} />}
                 <Hot b={d.add} label="Add to cart" onClick={() => add(page)} />
             </ImagePage>
