@@ -50,7 +50,29 @@ const RAW: Array<[string, string, string, number, number, boolean]> = [
 const PRODUCTS: Record<string, Product> = {}
 RAW.forEach((r, i) => { PRODUCTS[r[0]] = { id: r[0], name: r[1], brand: r[2], price: r[3], old: r[4], i, fast: r[5] } })
 
+// Options shown in the floating add to cart on the two product pages
+type Opt = { id: string; label: string; price: number; soldOut?: boolean }
+const OPTIONS: Record<string, { label: string; list: Opt[] }> = {
+    soto: { label: "Size and colour", list: [
+        { id: "soto", label: "4 Seater · Oyster", price: 8490 },
+        { id: "soto-4-oat", label: "4 Seater · Oat", price: 8490 },
+        { id: "soto-4-steel", label: "4 Seater · Steel", price: 8490 },
+        { id: "soto-3", label: "3 Seater · Oyster", price: 5900 },
+        { id: "soto-2", label: "2 Seater · Oyster", price: 0, soldOut: true },
+    ] },
+    moors: { label: "Pieces", list: [
+        { id: "moors", label: "One piece · Tan leather", price: 7150 },
+        { id: "moors-pair", label: "A pair, 210 cm · Tan leather", price: 14300 },
+    ] },
+}
+for (const base of Object.keys(OPTIONS)) for (const o of OPTIONS[base].list) if (!o.soldOut && !(o.id in PRODUCTS)) { const b = PRODUCTS[base]; PRODUCTS[o.id] = { ...b, id: o.id, name: b.name.split(" · ")[0] + " · " + o.label, price: o.price } }
+
 type Box = [number, number, number, number]
+// Product page images: size, the main Add to cart box and the footer height (design pixels)
+const PDP_GEOM: Record<string, Record<"d" | "m", { w: number; h: number; add: Box; foot: number }>> = {
+    soto: { d: { w: 1440, h: 6390, add: [911, 749, 450, 54], foot: 1265 }, m: { w: 390, h: 7675, add: [178, 1249, 196, 54], foot: 1520 } },
+    moors: { d: { w: 1440, h: 6694, add: [911, 496, 450, 54], foot: 1265 }, m: { w: 390, h: 7886, add: [178, 973, 196, 54], foot: 1520 } },
+}
 type CardSpot = { pid: string; box: Box; add: Box }
 // Desktop home (1440 wide): visible product cards and their Add to cart buttons
 const D_CARDS: CardSpot[] = [
@@ -208,6 +230,60 @@ function Summary({ count, subtotal, mobile, onContinue }: { count: number; subto
     )
 }
 
+function FloatingBar({ base, mobile, visible, pid, qty, onPick, onAdd, onInc, onDec }: { base: string; mobile: boolean; visible: boolean; pid: string; qty: number; onPick: (id: string) => void; onAdd: () => void; onInc: () => void; onDec: () => void }) {
+    const [open, setOpen] = useState(false)
+    useEffect(() => { if (!visible) setOpen(false) }, [visible])
+    const meta = OPTIONS[base]
+    const chosen = meta.list.find((o) => o.id === pid) || meta.list[0]
+    const p = PRODUCTS[pid]
+    const select = (
+        <div style={{ position: "relative", flex: mobile ? 1 : "none", width: mobile ? "auto" : 280, minWidth: 0 }}>
+            {open && (
+                <div role="listbox" style={{ position: "absolute", bottom: 56, left: 0, width: mobile ? "100%" : 300, minWidth: 260, background: C.white, border: "1px solid " + C.line, borderRadius: 12, padding: 4, boxShadow: "0 12px 32px rgba(15,31,27,.16)", boxSizing: "border-box" }}>
+                    {meta.list.map((o) => {
+                        const sel = o.id === chosen.id
+                        return (
+                            <button key={o.id} role="option" aria-selected={sel} disabled={o.soldOut} onClick={() => { onPick(o.id); setOpen(false) }} style={{ width: "100%", display: "flex", alignItems: "center", gap: 8, padding: "12px", border: 0, borderRadius: 8, background: sel ? C.mint : "transparent", cursor: o.soldOut ? "not-allowed" : "pointer", fontFamily: FONT, textAlign: "left" }}>
+                                <span style={{ flex: 1, fontSize: 14, fontWeight: sel ? 600 : 400, color: o.soldOut ? C.muted : C.ink, textDecoration: o.soldOut ? "line-through" : "none" }}>{o.label}</span>
+                                {o.soldOut ? <span style={{ fontSize: 13, color: C.rust }}>Sold out</span> : <span style={{ fontSize: 13, color: C.muted }}>{fmt(o.price)}</span>}
+                                {sel && Icon.check(C.ink, 16)}
+                            </button>
+                        )
+                    })}
+                </div>
+            )}
+            <button aria-haspopup="listbox" aria-expanded={open} onClick={() => setOpen(!open)} style={{ width: "100%", height: 48, display: "flex", alignItems: "center", gap: 8, padding: "0 14px 0 16px", borderRadius: 24, border: open ? "1.5px solid " + C.ink : "1px solid #b9c2bd", background: C.white, cursor: "pointer", fontFamily: FONT, textAlign: "left", boxSizing: "border-box" }}>
+                <span style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column" }}>
+                    <span style={{ fontSize: 11, color: C.muted, lineHeight: "14px" }}>{meta.label}</span>
+                    <span style={{ fontSize: 14, color: C.ink, lineHeight: "18px", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{chosen.label}</span>
+                </span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={C.ink} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{ transform: open ? "rotate(180deg)" : "none", transition: "transform .18s" }}><path d="M6 9l6 6 6-6" /></svg>
+            </button>
+        </div>
+    )
+    const button = qty > 0
+        ? <div style={{ width: mobile ? 128 : 210, flex: "none" }}><Stepper qty={qty} onInc={onInc} onDec={onDec} dark width="100%" height={48} /></div>
+        : <button onClick={onAdd} style={{ width: mobile ? 128 : 210, flex: "none", height: 48, borderRadius: 24, border: 0, background: C.ink, color: C.white, fontSize: 13, fontWeight: 600, letterSpacing: ".04em", cursor: "pointer", fontFamily: FONT }}>ADD TO CART</button>
+    const info = (
+        <div style={{ display: "flex", alignItems: "center", gap: 12, flex: 1, minWidth: 0 }}>
+            <Thumb pid={pid} size={mobile ? 52 : 64} />
+            <div style={{ display: "flex", flexDirection: "column", gap: 2, minWidth: 0 }}>
+                <span style={{ fontSize: 12, color: C.muted }}>{p.brand}</span>
+                <span style={{ fontSize: 15, fontWeight: 600, color: C.ink, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{p.name.split(" · ")[0]}</span>
+                <Price value={p.price} size={15} />
+            </div>
+        </div>
+    )
+    return (
+        <div aria-hidden={!visible} style={{ position: "fixed", left: "50%", bottom: 24, zIndex: 900, width: mobile ? "calc(100% - 32px)" : "min(880px, calc(100% - 48px))", transform: "translateX(-50%) translateY(" + (visible ? 0 : 16) + "px)", opacity: visible ? 1 : 0, pointerEvents: visible ? "auto" : "none", transition: "opacity .2s ease, transform .2s ease", fontFamily: FONT }}>
+            <div style={{ background: C.white, border: "1px solid #e6e9e6", borderRadius: 12, padding: 12, boxShadow: "0 12px 32px rgba(15,31,27,.16)", display: "flex", flexDirection: mobile ? "column" : "row", alignItems: mobile ? "stretch" : "center", gap: mobile ? 12 : 16, boxSizing: "border-box" }}>
+                {info}
+                {mobile ? <div style={{ display: "flex", gap: 8, alignItems: "center" }}>{select}{button}</div> : <>{select}{button}</>}
+            </div>
+        </div>
+    )
+}
+
 /**
  * Clickable prototype of Setinone.ae built from the Figma designs.
  * Product cards open one of the two product pages; Add to cart updates the bag drawer, header count and cart page.
@@ -222,6 +298,8 @@ export default function SetinonePrototype(props: { style?: React.CSSProperties }
     const [cart, setCart] = useState<Line[]>([])
     const [drawer, setDrawer] = useState(false)
     const [added, setAdded] = useState<string | null>(null)
+    const [optSel, setOptSel] = useState<Record<string, string>>({})
+    const [barOn, setBarOn] = useState(false)
 
     useLayoutEffect(() => {
         const el = ref.current
@@ -241,6 +319,24 @@ export default function SetinonePrototype(props: { style?: React.CSSProperties }
     }, [cart])
 
     const mobile = vw < 810
+    useEffect(() => {
+        if (page !== "soto" && page !== "moors") { setBarOn(false); return }
+        const g = PDP_GEOM[page][mobile ? "m" : "d"]
+        const check = () => {
+            const el = ref.current
+            if (!el || typeof window === "undefined") return
+            const s = el.getBoundingClientRect().width / g.w
+            const top = el.getBoundingClientRect().top + window.scrollY
+            const addBottom = top + (g.add[1] + g.add[3]) * s
+            const footTop = top + (g.h - g.foot) * s
+            const y = window.scrollY, vh = window.innerHeight
+            setBarOn(y > addBottom && y + vh < footTop + 80)
+        }
+        check()
+        window.addEventListener("scroll", check, { passive: true })
+        window.addEventListener("resize", check)
+        return () => { window.removeEventListener("scroll", check); window.removeEventListener("resize", check) }
+    }, [page, mobile, vw])
     const count = cart.reduce((s, l) => s + l.qty, 0)
     const subtotal = cart.reduce((s, l) => s + l.qty * PRODUCTS[l.pid].price, 0)
     const qtyOf = (pid: string) => (cart.find((l) => l.pid === pid) || { qty: 0 }).qty
@@ -374,6 +470,11 @@ export default function SetinonePrototype(props: { style?: React.CSSProperties }
     return (
         <div ref={ref} style={{ ...props.style, position: "relative", width: "100%", background: C.white, fontFamily: FONT }}>
             {body}
+            {(page === "soto" || page === "moors") && (
+                <FloatingBar base={page} mobile={mobile} visible={barOn && !drawer} pid={optSel[page] || page} qty={qtyOf(optSel[page] || page)}
+                    onPick={(id) => setOptSel((o) => ({ ...o, [page]: id }))}
+                    onAdd={() => add(optSel[page] || page)} onInc={() => inc(optSel[page] || page)} onDec={() => dec(optSel[page] || page)} />
+            )}
             {drawer && (
                 <div style={{ position: "fixed", inset: 0, zIndex: 1000, fontFamily: FONT }}>
                     <div onClick={() => setDrawer(false)} style={{ position: "absolute", inset: 0, background: "rgba(15,31,27,.5)" }} />

@@ -14,6 +14,7 @@ It shows the pages designed in Figma (file "Setinone.ae – Website") and adds l
 | Home, any product card | Click the card | Opens one of the two product pages (Soto sofa or Moors sofa), mixed per product |
 | Home, any product card | Add to cart | Bag drawer opens; the card button turns into a − 1 + stepper; header count updates |
 | Product page | Add to cart | Adds Soto (8,490) or Moors (7,150) and opens the bag drawer |
+| Product page, after scrolling past Add to cart | Floating add to cart appears at the bottom centre | Pick an option (price updates), Add to cart adds that option and opens the bag drawer; hides near the footer |
 | Bag drawer / cart page | +, −, trash, Remove | Quantities, line totals, subtotal, instalments and header count update; last item removed shows the empty bag |
 | Bag drawer | Checkout / View bag | Checkout page / live cart page |
 | Header | Logo / Bag | Home / bag drawer (cart page on checkout and order pages) |
