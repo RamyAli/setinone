@@ -1,7 +1,7 @@
 # Reading and answering the product list page
 
 Artifact slug: `3a87eabd-26da-4991-b563-ac44e877775a`. Tools: `db_query`, `db_write`, `list_assets`, `read_asset` of the artifacts server.
-If the page no longer exists, publish `assets/intake.html` again, declare `db`, `downloads`, `assets`,
+If the page no longer exists, publish `assets/intake.html` (as index.html) with `hi.mp4` and `hi.jpg` again, declare `db`, `downloads`, `assets`,
 `sample` with images, `comments`, and `mcp` with server `Composio MCP`, tool `COMPOSIO_MULTI_EXECUTE_TOOL` (the page uses it only for
 `FIRECRAWL_SCRAPE`, about $0.002 a product). The page cannot see photos behind a link, so sizes drawn in a picture stay missing
 until the user adds that picture; look at the photo links yourself before asking for sizes. Then update the link here and in SKILL.md.
@@ -27,5 +27,7 @@ user's own request. Reply in that thread with `reply_comment` when you start and
 | `guess` | a size read from text; confirm it before the final build |
 
 3. The page's 3D shape is only a quick draft by type. Model the real shape from the photos.
-4. After delivery, `db_write` a `merge` on `products/<id>` with `status: "built"` and `viewer: "<https link>"`, using the
+4. Run `scripts/thumbs.py models/<slug> <out>` and `upload_asset` the three pictures to the page: they peek out of the product's
+   glass folder on the home page. Keep the returned ids, main picture first, for `thumbs` below.
+5. After delivery, `db_write` a `merge` on `products/<id>` with `status: "built"` and `viewer: "<https link>"`, `thumbs: [ids]`, using the
    document's current version as `ifVersion`. Read it again first: the user may have edited the product meanwhile. If something is missing, set `status: "draft"` and tell the user what.
