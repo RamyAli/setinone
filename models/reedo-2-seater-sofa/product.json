@@ -1,0 +1,26 @@
+{
+ "slug": "reedo-2-seater-sofa",
+ "name": "Reedo 2 Seater Sofa",
+ "brand": "Pan Home",
+ "surface": "weave",
+ "texture_strength": 0.55,
+ "default_colour": "Beige",
+ "colours": [{"name": "Beige", "rgb": [190, 180, 171]}],
+ "materials": [
+  {"name": "Fabric", "where": "Seat, backs and arms", "rgb": [190, 180, 171]},
+  {"name": "Dark metal", "where": "Legs", "rgb": [44, 40, 38]}
+ ],
+ "sizes": [{"id": "171", "label": "2 seater", "w": 171, "d": 105, "h": 90, "extra": [{"label": "Seat", "view": "front", "cm": 46}, {"label": "Arm", "view": "side", "cm": 60}]}],
+ "outline_note": "Seat and arm heights are estimates.",
+ "review": {
+  "title": "How the model was measured",
+  "text": "Width, depth and height are the 171 × 105 × 90 cm in Pan Home's own dimension drawing. The front and back shapes follow the two photos in that drawing.",
+  "images": [{"src": "photo.jpg", "caption": "Shop photo"}, {"src": "image-front.jpg", "caption": "3D model"}],
+  "check": [
+   "Seat height (46 cm) and arm height (60 cm), measured from the photo.",
+   "The leg material. The page only says tapered legs, so dark metal is what the photos show.",
+   "The backs are adjustable. The model shows them pushed back, the wide seat position, and they don't move.",
+   "The two loose cushions in the room photos are left out."
+  ]
+ }
+}

@@ -104,10 +104,11 @@ class Kit:
         bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=5e-5); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(me); bm.free()
         return self._link(name, me, mat)
 
-    def roll(self, name, path, a, z0, z1, rtop=.12, rbot=.06, ends=(.03, .03), span=None, puff=.010, slot=None, mat=None):
+    def roll(self, name, path, a, z0, z1, rtop=.12, rbot=.06, ends=(.03, .03), span=None, puff=.010, slot=None, radii=None, mat=None):
         """Padded roll that follows a path seen from above: arms that curve into a back, tub chairs, curved sofas.
         path: (x, y) points along the centre line; a: half width, z0/z1: bottom/top. Each of these is one number or a list of
         (distance along the path, value). span: (from, to) distances, to cut one roll into panels that meet at a seam.
+        radii: four corner radii instead of rtop/rbot: bottom-left, bottom-right, top-right, top-left, looking along the path.
         slot: dict(width, depth, z0, z1) presses a vertical groove into the start end, for a wood or metal inlay."""
         self.seed += 1; seed = self.seed; pa = np.array(path, float); cum = np.r_[0, np.cumsum(np.linalg.norm(np.diff(pa, axis=0), axis=1))]; A = 10; M = 4*(A+1)+4*13
         val = lambda q, t: float(q) if np.isscalar(q) else float(np.interp(t, *zip(*q))); at = lambda t: np.array([np.interp(t, cum, pa[:, i]) for i in (0, 1)])
@@ -115,7 +116,7 @@ class Kit:
         def ring(t, d, f=1., lift=0.):
             t_ = min(max(t, 0), cum[-1]); h = (at(min(t_+.02, cum[-1]))-at(max(t_-.02, 0))); h /= np.linalg.norm(h); c = at(t_)+h*(t-t_); n = np.array([h[1], -h[0]]); w, b0, b1 = val(a, t_), val(z0, t_), val(z1, t_)
             u0, u1, v0, v1 = -w+d, w-d, b0+d, b1-d; pts, arcs = [], []
-            for (cu, cz, su, sz, g), r in zip([(u0, v0, 1, 1, 180), (u1, v0, -1, 1, 270), (u1, v1, -1, -1, 0), (u0, v1, 1, -1, 90)], (rbot, rbot, rtop, rtop)):
+            for (cu, cz, su, sz, g), r in zip([(u0, v0, 1, 1, 180), (u1, v0, -1, 1, 270), (u1, v1, -1, -1, 0), (u0, v1, 1, -1, 90)], radii or (rbot, rbot, rtop, rtop)):
                 r = max(min(r, w-.004)-d, .002); arcs.append([(cu+su*r+r*math.cos(math.radians(g+90*i/A)), cz+sz*r+r*math.sin(math.radians(g+90*i/A))) for i in range(A+1)])
             for q in range(4): p, q2 = np.array(arcs[q][-1]), np.array(arcs[(q+1) % 4][0]); pts += arcs[q]+[tuple(p+(q2-p)*i/14) for i in range(1, 14)]
             pts = np.array(pts); m = np.array([0, (v0+v1)/2]); nr = np.roll(pts, -1, 0)-np.roll(pts, 1, 0); nr = np.stack([nr[:, 1], -nr[:, 0]], 1); nr /= np.maximum(np.linalg.norm(nr, axis=1, keepdims=True), 1e-9)
@@ -147,7 +148,7 @@ class Kit:
         for a, b, c in zip(pts, pts[1:], pts[2:]):
             u, v = (a-b)/np.linalg.norm(a-b), (c-b)/np.linalg.norm(c-b); half = math.acos(np.clip(u@v, -1, 1))/2; t = min(bend/math.tan(half), .49*np.linalg.norm(a-b), .49*np.linalg.norm(c-b))
             path += [(1-s)**2*(b+u*t)+2*s*(1-s)*(b*.62+(b+(u+v)*t/2)*.38)+s*s*(b+v*t) for s in np.linspace(0, 1, 9)]
-        path = np.array(path+[pts[-1]]); T = np.gradient(path, axis=0); T /= np.linalg.norm(T, axis=1, keepdims=True); N = np.cross(T[0], [0, 0, 1.] if abs(T[0][2]) < .9 else [1., 0, 0]); V, F = [], []
+        path = np.array(path+[pts[-1]]); path = path[np.r_[True, np.linalg.norm(np.diff(path, axis=0), axis=1) > 1e-5]]; T = np.gradient(path, axis=0); T /= np.linalg.norm(T, axis=1, keepdims=True); N = np.cross(T[0], [0, 0, 1.] if abs(T[0][2]) < .9 else [1., 0, 0]); V, F = [], []
         for p, t in zip(path, T):
             N = N-(N@t)*t; N /= np.linalg.norm(N); B = np.cross(t, N); V += [tuple(p+r*(math.cos(a)*N+math.sin(a)*B)) for a in np.linspace(0, 2*math.pi, seg, endpoint=False)]
         n = len(path)
@@ -161,16 +162,17 @@ class Kit:
         bpy.ops.object.select_all(action='DESELECT'); ob.select_set(True); bpy.context.view_layer.objects.active = ob
         bpy.ops.object.shade_smooth_by_angle(angle=.7); return self.add(ob, mat)
 
-    def cushion(self, name, x0, x1, y0, y1, z0, z1, radii=(.03, .03, .08, .08), ends=(.05, .05), puff=.008, bulge=.004, crease=.0025, mat=None):
+    def cushion(self, name, x0, x1, y0, y1, z0, z1, radii=(.03, .03, .08, .08), ends=(.05, .05), puff=.008, bulge=.004, crease=.0025, div=10, mat=None):
         """Upholstered block: a side profile swept along X. radii = front-bottom, back-bottom, back-top, front-top
-        corner radii; ends = rounding at the x0 and x1 ends; puff = how much the faces swell."""
-        A = 10; M = 4*(A+1)+36; rl, rr = ends; self.seed += 1; seed = self.seed
+        corner radii; ends = rounding at the x0 and x1 ends; puff = how much the faces swell;
+        div = points along each straight side, raise to about 40 before using dent()."""
+        A = 10; M = 4*(A+1)+4*(div-1); rl, rr = ends; self.seed += 1; seed = self.seed
         def loop(d=0.):
             a0, a1, b0, b1 = y0+d, y1-d, z0+d, z1-d; pts = []; arcs = []
             for (cy, cz, sy, sz, g), r in zip([(a0, b0, 1, 1, 180), (a1, b0, -1, 1, 270), (a1, b1, -1, -1, 0), (a0, b1, 1, -1, 90)], radii):
                 r = max(r-d, .002); arcs.append([(cy+sy*r+r*math.cos(math.radians(g+90*i/A)), cz+sz*r+r*math.sin(math.radians(g+90*i/A))) for i in range(A+1)])
             for q in range(4):
-                pts += arcs[q]; a, b = np.array(arcs[q][-1]), np.array(arcs[(q+1) % 4][0]); pts += [tuple(a+(b-a)*i/10) for i in range(1, 10)]
+                pts += arcs[q]; a, b = np.array(arcs[q][-1]), np.array(arcs[(q+1) % 4][0]); pts += [tuple(a+(b-a)*i/div) for i in range(1, div)]
             return np.array(pts)
         base = loop(); cen = np.array([(y0+y1)/2, (z0+z1)/2])
         arc = np.r_[0, np.cumsum(np.linalg.norm(np.roll(base, -1, 0)-base, axis=1))]; rings = []
@@ -200,6 +202,20 @@ class Kit:
         me.polygons.foreach_set('use_smooth', [True]*len(me.polygons)); bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(me); bm.free()
         ob = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(ob); ob['loop'] = M
         return self.add(ob, mat, uv=False)
+
+    def dent(self, ob, marks, radius=.05, depth=.02, direction=(0, 0, -1)):
+        """Press buttons and stitched lines into a finished part. marks: points (x, y, z), or pairs of points for a line."""
+        d = np.array(direction, float); d /= np.linalg.norm(d); me = ob.data; P = np.array([v.co for v in me.vertices]); h = np.zeros(len(P))
+        for m in marks:
+            a, b = (np.array(m[0], float), np.array(m[1], float)) if np.ndim(m) == 2 else (np.array(m, float),)*2; ab = b-a
+            t = np.clip((P-a)@ab/max(ab@ab, 1e-12), 0, 1); h = np.maximum(h, np.exp(-(np.linalg.norm(P-a-t[:, None]*ab, axis=1)/radius)**2))
+        me.vertices.foreach_set('co', (P+np.outer(h*depth, d)).astype('f4').ravel()); me.update(); return ob
+
+    def tilt(self, ob, y, z, degrees):
+        """Lean a finished part backwards round the line at (y, z), for reclined backs."""
+        a = math.radians(degrees); me = ob.data
+        for v in me.vertices: dy, dz = v.co.y-y, v.co.z-z; v.co.y, v.co.z = y+dy*math.cos(a)+dz*math.sin(a), z+dz*math.cos(a)-dy*math.sin(a)
+        me.update(); return ob
 
     def pillow(self, name, c, U, V, a, b, t, fill=(4, 4), ear=.03, channels=None, wrinkle=.004, floor=None, tuck=0., n=(72, 44), mat=None):
         """Soft two-sided cushion with a seam all round and pointed corners. c: centre; U, V: directions of its long and short

@@ -20,6 +20,8 @@ def build(k, size):
 | `k.lathe(name, [(radius, z), ...], x, y)` | Vases, lamp shades, pedestals, bowls: anything turned. List points bottom to top |
 | `k.material(name, rgb, rough, metal)` | Legs, metal, stone. Pass as `mat=`; without it a part takes the changing colour |
 | `k.roll(name, path, a, z0, z1, rtop, ends, span, slot)` | Padding that follows a curve seen from above: arms that turn into the back, tub chairs, curved sofas. Heights and widths may change along the way. See `models/neospace-2-seater-sofa` |
+| `k.dent(part, marks, radius, depth, direction)` | Buttons and stitched lines pressed into a cushion (make it with `div=40`). See `models/reedo-2-seater-sofa` |
+| `k.tilt(part, y, z, degrees)` | Leans a finished part back |
 | `k.tube(name, points, r, bend)` | Bent metal tube: side frames, sled legs, handles. Drawn as a line in the outline. See `models/cove-lounge-chair` |
 | `k.leather(name, rgb, rough, grain)` | Leather with a visible grain. Pass as `mat=` |
 | `k.add(obj, mat)` | Any mesh made with Blender itself (curves converted to mesh, an imported brand file) |
