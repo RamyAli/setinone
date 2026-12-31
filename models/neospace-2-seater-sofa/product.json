@@ -1,0 +1,26 @@
+{
+ "slug": "neospace-2-seater-sofa",
+ "name": "Neospace 2 Seater Sofa",
+ "brand": "Pan Home",
+ "surface": "weave",
+ "texture_strength": 0.8,
+ "default_colour": "Beige",
+ "colours": [{"name": "Beige", "rgb": [190, 183, 175]}],
+ "materials": [
+  {"name": "Fabric", "where": "Seat, back and arms", "rgb": [190, 183, 175]},
+  {"name": "Wood", "where": "Arm inlays and front feet", "rgb": [106, 59, 35]}
+ ],
+ "sizes": [{"id": "188", "label": "2 seater", "w": 188, "d": 100, "h": 78, "extra": [{"label": "Seat", "view": "front", "cm": 45}, {"label": "Arm", "view": "side", "cm": 58}]}],
+ "outline_note": "Seat and arm heights are estimates.",
+ "review": {
+  "title": "How the model was measured",
+  "text": "Width, depth and height are the listed 188 × 100 × 78 cm. Everything else is measured from the front photo: the arms are about 58 cm high at the front and rise to the back.",
+  "images": [{"src": "photo.jpg", "caption": "Shop photo"}, {"src": "image-front.jpg", "caption": "3D model"}],
+  "check": [
+   "The back of the sofa. No photo shows it, so it is modelled plain.",
+   "Seat height (45 cm) and front arm height (58 cm), measured from the photo.",
+   "The material names. The product page does not list any, so fabric and wood are what the photos show.",
+   "Whether the two patterned cushions are included. The model leaves them out."
+  ]
+ }
+}

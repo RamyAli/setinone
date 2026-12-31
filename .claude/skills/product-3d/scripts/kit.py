@@ -104,6 +104,43 @@ class Kit:
         bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=5e-5); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(me); bm.free()
         return self._link(name, me, mat)
 
+    def roll(self, name, path, a, z0, z1, rtop=.12, rbot=.06, ends=(.03, .03), span=None, puff=.010, slot=None, mat=None):
+        """Padded roll that follows a path seen from above: arms that curve into a back, tub chairs, curved sofas.
+        path: (x, y) points along the centre line; a: half width, z0/z1: bottom/top. Each of these is one number or a list of
+        (distance along the path, value). span: (from, to) distances, to cut one roll into panels that meet at a seam.
+        slot: dict(width, depth, z0, z1) presses a vertical groove into the start end, for a wood or metal inlay."""
+        self.seed += 1; seed = self.seed; pa = np.array(path, float); cum = np.r_[0, np.cumsum(np.linalg.norm(np.diff(pa, axis=0), axis=1))]; A = 10; M = 4*(A+1)+4*13
+        val = lambda q, t: float(q) if np.isscalar(q) else float(np.interp(t, *zip(*q))); at = lambda t: np.array([np.interp(t, cum, pa[:, i]) for i in (0, 1)])
+        s0, s1 = span or (0, cum[-1]); rs, re = ends
+        def ring(t, d, f=1., lift=0.):
+            t_ = min(max(t, 0), cum[-1]); h = (at(min(t_+.02, cum[-1]))-at(max(t_-.02, 0))); h /= np.linalg.norm(h); c = at(t_)+h*(t-t_); n = np.array([h[1], -h[0]]); w, b0, b1 = val(a, t_), val(z0, t_), val(z1, t_)
+            u0, u1, v0, v1 = -w+d, w-d, b0+d, b1-d; pts, arcs = [], []
+            for (cu, cz, su, sz, g), r in zip([(u0, v0, 1, 1, 180), (u1, v0, -1, 1, 270), (u1, v1, -1, -1, 0), (u0, v1, 1, -1, 90)], (rbot, rbot, rtop, rtop)):
+                r = max(min(r, w-.004)-d, .002); arcs.append([(cu+su*r+r*math.cos(math.radians(g+90*i/A)), cz+sz*r+r*math.sin(math.radians(g+90*i/A))) for i in range(A+1)])
+            for q in range(4): p, q2 = np.array(arcs[q][-1]), np.array(arcs[(q+1) % 4][0]); pts += arcs[q]+[tuple(p+(q2-p)*i/14) for i in range(1, 14)]
+            pts = np.array(pts); m = np.array([0, (v0+v1)/2]); nr = np.roll(pts, -1, 0)-np.roll(pts, 1, 0); nr = np.stack([nr[:, 1], -nr[:, 0]], 1); nr /= np.maximum(np.linalg.norm(nr, axis=1, keepdims=True), 1e-9)
+            pts = m+(pts+nr*lift*np.where(pts[:, 1] < v0+.02, 0, 1)[:, None]-m)*f; return np.c_[c[0]+n[0]*pts[:, 0], c[1]+n[1]*pts[:, 0], pts[:, 1]], pts, h
+        fs = np.linspace(.05, .95, 15); st = [math.radians(x) for x in (0, 7, 16, 28, 42, 56, 70, 82)]; R = []
+        for f in fs: R.append((*ring(s0, rs, f), 0, True))
+        body = [(s0+rs-rs*math.cos(t), rs-rs*math.sin(t)) for t in st]+[(t, 0) for t in np.linspace(s0+rs, s1-re, max(8, int((s1-s0)/.028)))]+[(s1-re+re*math.cos(t), re-re*math.sin(t)) for t in st][::-1]
+        for t, d in body: q = (t-s0)/(s1-s0); R.append((*ring(t, d, 1, puff*(1-(2*q-1)**4)), t, False))
+        for f in fs[::-1]: R.append((*ring(s1, re, f), s1, True))
+        off = Vector((seed*2.3, seed*1.7, 0)); V, F, UV = [], [], []
+        for i, (P, uz, h, t, cap) in enumerate(R):
+            if slot and i < len(fs)+9:                # push the start end inwards along the groove, deepest in the middle
+                k = slot['depth']*np.exp(-(uz[:, 0]/slot['width'])**2)*np.clip((uz[:, 1]-slot['z0']+.03)/.05, .28, 1)*np.clip((slot['z1']+.03-uz[:, 1])/.05, 0, 1); P = P+np.c_[np.outer(k, h), np.zeros(len(k))]
+            for p in P: v = Vector(p); V.append(v+(noise.noise_vector(v*4.5+off)*.0035+noise.noise_vector(v*11+off)*.0010)*min(1, max(0, (v.z-.03)/.08)))
+        L = np.r_[0, np.cumsum(np.linalg.norm(np.roll(R[len(R)//2][1], -1, 0)-R[len(R)//2][1], axis=1))]; n = len(R); side = [np.hypot(0, 0)]
+        for (P, *_), (Q, *_) in zip(R, R[1:]): side.append(side[-1]+float(np.median(np.linalg.norm(Q-P, axis=1))))
+        for i in range(n-1):
+            cap = R[i][4] and R[i+1][4]
+            for j in range(M):
+                j2 = (j+1) % M; F.append((i*M+j, i*M+j2, (i+1)*M+j2, (i+1)*M+j))
+                UV += [tuple(R[x][1][y]/TILE) for x, y in ((i, j), (i, j2), (i+1, j2), (i+1, j))] if cap else [(side[i]/TILE+seed*.37, L[j]/TILE), (side[i]/TILE+seed*.37, L[j+1]/TILE), (side[i+1]/TILE+seed*.37, L[j+1]/TILE), (side[i+1]/TILE+seed*.37, L[j]/TILE)]
+        for i, rev in ((0, 1), (n-1, 0)): q = [i*M+j for j in range(M)]; q = q[::-1] if rev else q; F.append(q); UV += [tuple(R[i][1][x % M]/TILE) for x in q]
+        me = bpy.data.meshes.new(name); me.from_pydata(V, [], F); me.uv_layers.new(name='UVMap').data.foreach_set('uv', np.array(UV, 'f4').ravel()); me.polygons.foreach_set('use_smooth', [True]*len(me.polygons))
+        bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(me); bm.free(); ob = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(ob); return self.add(ob, mat, uv=False)
+
     def tube(self, name, pts, r, bend=.04, mat=None, seg=14):
         """Bent metal tube through pts, with rounded corners of radius bend: frames, handles, sled legs."""
         pts = [np.array(p, float) for p in pts]; path = [pts[0]]
