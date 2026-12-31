@@ -26,7 +26,7 @@ uv venv -q -p 3.13 /tmp/b3d && uv pip install -q -p /tmp/b3d/bin/python bpy==5.3
 
 ## The product list page
 
-The user fills in products (typed or from Excel) on a private page, source `assets/intake.html`:
+The user fills in products (from links, Excel, PDF, Word or photos) on a private page, source `assets/intake.html`:
 https://claude.ai/artifact/8ECouBtEzRz1sZXnJPHKh3 When they say "Build my 3D product list", read `references/intake-page.md` first.
 
 ## Steps for each product
