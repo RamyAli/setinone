@@ -14,7 +14,8 @@ models/<slug>/model.py       the shape
 models/<slug>/viewer/        output: a complete folder to upload or publish
 ```
 
-`models/soto-sofa` is the approved reference. Read its two files before writing new ones.
+Approved references: `models/soto-sofa` for blocky modular shapes and several colours, `models/dune-harmony-sofa` for soft,
+plump shapes with two materials. Read the closer one's two files before writing new ones.
 
 ## Setup (once per session)
 
