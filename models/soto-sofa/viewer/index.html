@@ -7,14 +7,31 @@
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0d1f1b);--ink:light-dark(#13322b,#eef3f0);--stage:light-dark(#e6e3de,#c9c6c0);--line:light-dark(#cfd6d2,#35504a);--on:light-dark(#13322b,#eef3f0);--onink:light-dark(#fff,#13322b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif;overflow-x:clip}
 .w{max-width:1240px;margin:auto;padding-inline:20px}
-.app{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
-header{padding:14px 20px 12px}
-.stage{flex:1 1 300px;min-height:260px}
-.ctl{display:grid;gap:12px;padding:14px 20px 18px;align-content:start}
+.app{position:relative;height:100vh;height:100dvh;min-height:620px;max-height:1000px;overflow:hidden;color:#10251f;
+background:radial-gradient(60% 55% at 88% 18%,#f7dcc0 0,#f7dcc000 70%),radial-gradient(50% 60% at 98% 78%,#a9c4bb 0,#a9c4bb00 72%),radial-gradient(60% 70% at 12% 0,#fff 0,#fff0 70%),linear-gradient(#e9e5df,#d6d0c7)}
+.scene{position:absolute;inset:calc(-1*var(--q,0px)) 0 0 calc(-1*var(--p,0px))}
+header{position:absolute;z-index:1;top:0;left:0;padding:22px 24px;pointer-events:none}
+.glass{color:#10251f;background:linear-gradient(145deg,#ffffffa8,#ffffff8f 45%,#ffffffa1);-webkit-backdrop-filter:blur(22px) saturate(1.8) brightness(1.05);backdrop-filter:blur(22px) saturate(1.8) brightness(1.05);border:1px solid #ffffff80;
+box-shadow:inset 1.5px 1.5px 1px -1px #fff,inset -1.5px -1.5px 1px -1px #ffffffd9,inset 0 0 14px #ffffff59,0 1px 2px #10251f1a,0 18px 48px #10251f33}
+.ctl{position:absolute;z-index:2;right:20px;top:50%;transform:translateY(-50%);width:328px;max-height:calc(100% - 32px);overflow:auto;scrollbar-width:none;display:grid;gap:16px;padding:20px;border-radius:36px}
+.seg{display:flex;padding:3px;border-radius:99px;background:#10251f17;box-shadow:inset 0 1px 2px #10251f1f}
+.seg button{flex:1;justify-content:center;border:0;padding:0 6px;font-size:14px;border-radius:99px;min-height:40px;white-space:nowrap;transition:background .25s,box-shadow .25s}
+.seg button[aria-pressed=true]{background:#ffffffd9;color:#10251f;box-shadow:inset 0 1px 1px #fff,0 2px 8px #10251f33}
+#colour{display:flex;justify-content:space-between;gap:0}
+#colour button{width:44px;padding:0;border:0;background:none;justify-content:center;border-radius:50%}
+#colour i{width:34px;height:34px;border:0;box-shadow:inset 0 2px 3px #ffffff8c,inset 0 -2px 4px #0003,0 1px 4px #0003;transition:transform .2s}
+#colour button[aria-pressed=true] i{transform:scale(.82);outline:2.5px solid #10251f;outline-offset:4px}
+.last{display:grid;gap:12px}
+#dims{border:0;background:none;padding:0;justify-content:space-between;color:inherit;font-size:16px}
+#dims::after{content:'';width:62px;height:28px;border-radius:99px;background:radial-gradient(circle 0,#0000 0,#0000 0),#10251f33;box-shadow:inset 0 1px 3px #10251f40;transition:background .25s}
+#dims{position:relative}#dims::before{content:'';position:absolute;z-index:1;right:23px;width:36px;height:22px;border-radius:99px;background:#fff;box-shadow:0 1px 5px #0004;transition:right .25s}
+#dims[aria-pressed=true]::after{background:#1f7a5c}#dims[aria-pressed=true]::before{right:3px}
+#get,#go{justify-content:center;min-height:50px;border-radius:99px;font-size:16px;font-weight:600;color:#fff;border:1px solid #ffffff59;background:linear-gradient(#13322be0,#13322bf5);box-shadow:inset 0 1.5px 1px -.5px #ffffff99,inset 0 -8px 14px -8px #ffffff40,0 6px 18px #13322b4d}
+#note{position:absolute;z-index:2;left:20px;bottom:20px;min-height:44px;display:flex;align-items:center;padding:0 18px;border-radius:99px;text-decoration:none;font-weight:500;font-size:15px}
+#note:focus-visible{outline:3px solid #d98a4e;outline-offset:2px}
 h1{font-size:32px;line-height:1.05;font-weight:600;margin:0 0 4px}h2{font-size:26px;line-height:1.15;font-weight:600;margin:0 0 10px}p{margin:0;max-width:68ch}
-.stage{position:relative;background:var(--stage)}
 model-viewer{position:absolute;inset:0;width:100%;height:100%;--poster-color:transparent;display:block}
 #msg{position:absolute;inset:auto 0 12px;text-align:center;color:#13322b;font-size:14px;pointer-events:none}
 .pt{width:0;height:0}
@@ -31,32 +48,33 @@ section{padding-block:36px;border-top:1px solid var(--line)}
 figure{margin:0}img{width:100%;display:block;border-radius:4px}figcaption{font-size:14px;padding-top:6px}
 li{margin-bottom:8px;max-width:68ch}ol{padding-inline-start:22px;margin:0}
 @media(max-width:640px){.g{grid-template-columns:minmax(0,1fr)}}
-#get{background:var(--on);color:var(--onink);border-color:var(--on);justify-content:center}
-@media(min-width:861px){.app{display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) 340px;height:100vh;height:100dvh;min-height:640px;max-height:960px}header{grid-column:1/3}.stage{min-height:0}.ctl{gap:18px;overflow:auto}#colour{display:grid;grid-template-columns:1fr 1fr}.last{display:grid}.last button{justify-content:center}#view button{flex:1;justify-content:center;padding:0 4px}}
-@media(max-width:860px){.last{display:flex;gap:8px}.last button{flex:1;justify-content:center}}
-@media(max-width:560px){header p{font-size:14px}.ctl{gap:9px}legend{margin-bottom:3px}#view button{flex:1;justify-content:center;padding:0 4px}#colour button{width:48px;padding:0;justify-content:center;font-size:0;gap:0}#colour i{width:26px;height:26px}#height button,#size button{flex:1;justify-content:center}}
-dialog{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;border:0;border-radius:10px;padding:22px;background:var(--bg);color:var(--ink)}dialog::backdrop{background:#0009}
+@media(max-width:860px){.ctl{right:10px;left:10px;width:auto;top:auto;bottom:10px;transform:none;gap:10px;padding:14px 16px 16px;border-radius:32px;max-height:62%}.last{grid-template-columns:1fr 1fr;align-items:center}#dims{font-size:15px}#note{display:none}header{padding:16px 18px}legend{margin-bottom:3px}}
+@media(max-width:560px){header p{font-size:14px}#colour{justify-content:space-between}}
+@media(prefers-reduced-transparency:reduce){.glass{background:#f6f5f2;-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+dialog{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;border-radius:36px;padding:24px}dialog::backdrop{background:#10251f40}#dl.glass{background:linear-gradient(145deg,#ffffffd1,#ffffffa8 45%,#ffffffc4)}
 dialog h2{margin-bottom:4px}.use{display:grid;gap:8px;margin:16px 0}
-.use label{display:grid;grid-template-columns:22px 1fr;gap:2px 10px;align-items:center;padding:11px 12px;border:1px solid var(--line);border-radius:8px;cursor:pointer}
-.use label:has(:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}.use label:focus-within{outline:3px solid #d98a4e;outline-offset:2px}
-.use input{width:18px;height:18px;margin:0;accent-color:var(--on)}.use b{font-weight:600}.use span{grid-column:2;font-size:14px}
-.foot{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}#go{background:var(--on);color:var(--onink)}#go:disabled{opacity:.5;cursor:default}#say{font-size:14px;min-height:1.5em}
+.use label{display:grid;grid-template-columns:22px 1fr;gap:2px 10px;align-items:center;padding:11px 12px;border:1px solid #ffffff80;background:#ffffff66;border-radius:20px;cursor:pointer}
+.use label:has(:checked){background:#ffffffd9;border-color:#13322b;box-shadow:inset 0 0 0 1px #13322b}.use label:focus-within{outline:3px solid #d98a4e;outline-offset:2px}
+.use input{width:18px;height:18px;margin:0;accent-color:#13322b}.use b{font-weight:600}.use span{grid-column:2;font-size:14px}
+.foot{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}#go{flex:1}#shut{border-radius:99px;min-height:50px;padding:0 22px;border-color:#10251f33;background:#ffffff66}#go:disabled{opacity:.5;cursor:default}#say{font-size:14px;min-height:1.5em}
 </style></head><body>
 <div class="app">
-<header><h1>Soto Sofa in 3D</h1><p>Pilot model for review. Drag to rotate, scroll or pinch to zoom.</p></header>
-<div class="stage"><model-viewer id="mv" alt="3D model of the Soto Sofa" camera-controls touch-action="pan-y" interaction-prompt="none" shadow-intensity="1" shadow-softness=".8" exposure=".8" tone-mapping="neutral" camera-orbit="-32deg 76deg auto" min-camera-orbit="auto auto 35%" max-camera-orbit="auto 92deg 160%">
+<header><h1>Soto Sofa in 3D</h1><p>Drag to rotate, scroll or pinch to zoom.</p></header>
+<div class="scene"><model-viewer id="mv" alt="3D model of the Soto Sofa" camera-controls touch-action="pan-y" interaction-prompt="none" shadow-intensity="1" shadow-softness=".8" exposure=".8" tone-mapping="neutral" camera-orbit="-32deg 76deg auto" min-camera-orbit="auto auto 35%" max-camera-orbit="auto 92deg 160%">
 </model-viewer><div id="over" class="hide"><svg id="lines" aria-hidden="true"></svg></div><div id="msg" role="status">Loading the 3D model…</div></div>
-<div class="ctl">
-<fieldset><legend>Size</legend><div class="r" id="size"></div></fieldset>
-<fieldset><legend>Height</legend><div class="r" id="height"></div></fieldset>
-<fieldset><legend>View</legend><div class="r" id="view"></div></fieldset>
-<fieldset><legend>Colour: <span id="cname">Oyster</span></legend><div class="r" id="colour"></div></fieldset>
-<div class="last r"><button id="dims" aria-pressed="false">Show dimensions</button><button id="get">Download 3D files</button></div>
+<a id="note" class="glass" href="#review">Review notes</a>
+<div class="ctl glass" id="panel">
+<fieldset><legend>Size</legend><div class="seg" id="size"></div></fieldset>
+<fieldset><legend>Height</legend><div class="seg" id="height"></div></fieldset>
+<fieldset><legend>View</legend><div class="seg" id="view"></div></fieldset>
+<fieldset><legend>Colour: <span id="cname">Oyster</span></legend><div id="colour"></div></fieldset>
+<div class="last"><button id="dims" aria-pressed="false">Dimensions</button><button id="get">Download</button></div>
 </div></div>
-<dialog id="dl" aria-labelledby="dlh"><h2 id="dlh">Where will you use it?</h2><p id="what"></p>
+<dialog id="dl" class="glass" aria-labelledby="dlh"><h2 id="dlh">Where will you use it?</h2><p id="what"></p>
 <div class="use" id="use" role="radiogroup" aria-labelledby="dlh"></div>
 <p id="say" role="status"></p><div class="foot"><button id="go">Download</button><button id="shut">Close</button></div></dialog>
-<section class="w"><h2>The real sofa looks about 70 cm high, not 90</h2><p>The product page lists 90 cm. Rendered from the same camera position as the shop photo, the model only lines up at about 70 cm. Please measure one or ask the brand before this goes live.</p>
+<section class="w" id="review"><h2>The real sofa looks about 70 cm high, not 90</h2><p>The product page lists 90 cm. Rendered from the same camera position as the shop photo, the model only lines up at about 70 cm. Please measure one or ask the brand before this goes live.</p>
 <div class="g"><figure><img src="photo.jpg" alt="Shop photo of the 3 seater"><figcaption>Shop photo, 3 seater in Pearl River</figcaption></figure><figure><img src="match.jpg" alt="3D render of the 3 seater from the same angle"><figcaption>3D model at 70 cm, same camera</figcaption></figure></div></section>
 <section class="w"><h2>Studio renders</h2><div class="g" id="shots"></div></section>
 <section class="w"><h2>Please check</h2><ol>
@@ -70,11 +88,14 @@ dialog h2{margin-bottom:4px}.use{display:grid;gap:8px;margin:16px 0}
 <script>{
 const $=i=>document.getElementById(i),mv=$('mv'),msg=$('msg');
 const s={size:'4',height:'70',colour:'Oyster',view:'Angle'};
-const O={size:[['4','4 seater'],['3','3 seater']],height:[['70','70 cm, from photos'],['90','90 cm, as listed']],
+const O={size:[['4','4 seater'],['3','3 seater']],height:[['70','70 cm, photos'],['90','90 cm, listed']],
 view:[['Angle'],['Front'],['Side'],['Back'],['Top']],
 colour:[['Pearl River','#c4bcb5'],['Oyster','#99938e'],['Oat','#8c857c'],['Steel','#757372'],['Coffee','#59534e'],['Sage Grey','#9b9d9a']]};
 const orbit={Angle:'-32deg 76deg auto',Front:'0deg 82deg auto',Side:'-90deg 84deg auto',Back:'148deg 74deg auto',Top:'0deg 0deg auto'};
-const look=()=>{const r=(s.view==='Side'?(mv.clientWidth<600?72:60):mv.clientWidth/mv.clientHeight>1.4?68:100)*($('over').classList.contains('hide')?1:mv.clientWidth<600?1.2:1.18);mv.cameraOrbit=orbit[s.view].replace('auto',r+'%')};
+let P=0,Q=0; // space the glass panel takes: right side on wide screens, bottom on narrow ones
+const fit=()=>{const n=$('panel'),wide=innerWidth>860,a=document.querySelector('.app').style;P=wide?n.offsetWidth+20:0;Q=wide?0:Math.max(0,n.offsetHeight-50);a.setProperty('--p',P+'px');a.setProperty('--q',Q+'px')};
+const look=()=>{fit();const free=mv.clientWidth-2*P,on=!$('over').classList.contains('hide');
+ const r=(P?(s.view==='Side'?60:68)*Math.max(1,mv.clientHeight*1.7/free):s.view==='Side'?72:100)*(on?1.18:1);mv.cameraOrbit=orbit[s.view].replace('auto',r+'%')};
 addEventListener('resize',look);
 const load=()=>{msg.textContent='Loading the 3D model…';mv.src=`soto-sofa-${s.size}-seater-h${s.height}.glb`;
  place()};
@@ -99,16 +120,16 @@ function draw(){if($('over').classList.contains('hide')||!mv.loaded)return;
   const u=-Y/L*7,v=X/L*7;
   out+=`<path class="ext" d="M${a.x} ${a.y}L${c.x} ${c.y}M${b.x} ${b.y}L${d.x} ${d.y}"/><path d="M${c.x} ${c.y}L${d.x} ${d.y}M${c.x-u} ${c.y-v}l${2*u} ${2*v}M${d.x-u} ${d.y-v}l${2*u} ${2*v}"/>`;
   // width sits on its line; depth and height sit just outside theirs
-  const l=lab[k],W=mv.clientWidth,hw=l.offsetWidth/2,hh=l.offsetHeight/2,mx=(c.x+d.x)/2,my=(c.y+d.y)/2;
+  const l=lab[k],W=mv.clientWidth-P,hw=l.offsetWidth/2,hh=l.offsetHeight/2,mx=(c.x+d.x)/2,my=(c.y+d.y)/2;
   let ox=mx-(a.x+b.x)/2,oy=my-(a.y+b.y)/2;const m=Math.hypot(ox,oy)||1;ox/=m;oy/=m;
   const o=k==='w'?0:Math.min(hw/Math.max(Math.abs(ox),.01),hh/Math.max(Math.abs(oy),.01))+10;
   let px=mx+ox*o,py=my+oy*o;
-  if(W<600&&k!=='w'){px=k==='h'?d.x:mx;py=k==='h'||flat<.4?Math.min(c.y,d.y)-hh-10:Math.max(c.y,d.y)+hh+12} // phone: above or below the line
-  const q=Math.min(W-hw-4,Math.max(hw+4,px));
+  if(W-P<600&&k!=='w'){px=k==='h'?d.x:mx;py=k==='h'||flat<.4?Math.min(c.y,d.y)-hh-10:Math.max(c.y,d.y)+hh+12} // phone: above or below the line
+  const q=Math.min(W-hw-4,Math.max(P+hw+4,px));
   l.style.transform=`translate(${q}px,${py}px) translate(-50%,-50%)`}
  $('lines').innerHTML=out}
 const tick=()=>{draw();if(!$('over').classList.contains('hide'))requestAnimationFrame(tick)};
-for(const k in O){$(k).innerHTML=O[k].map(([v,l])=>`<button data-v="${v}"${k==='colour'?` aria-label="${v}"`:''} aria-pressed="${s[k]===v}">${k==='colour'?`<i style="background:${l}"></i>${v}`:l||v}</button>`).join('');
+for(const k in O){$(k).innerHTML=O[k].map(([v,l])=>`<button data-v="${v}"${k==='colour'?` aria-label="${v}"`:''} aria-pressed="${s[k]===v}">${k==='colour'?`<i style="background:${l}"></i>`:l||v}</button>`).join('');
  $(k).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;s[k]=b.dataset.v;
   for(const x of $(k).children)x.setAttribute('aria-pressed',x===b);
   if(k==='colour'){mv.variantName=s.colour;$('cname').textContent=s.colour}else if(k==='view')look();else load()})}
