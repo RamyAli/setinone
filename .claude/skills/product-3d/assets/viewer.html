@@ -99,7 +99,7 @@ const look=()=>{fit();const {w,d,h}=Z(),on=!$('over').classList.contains('hide')
 addEventListener('resize',look);
 // Outline drawing of the selected size, in centimetres, scaled to fit the card
 function outline(){const {w,d,h,outline:o,extra=[],label}=Z(),k=Math.min(340/w,230/h),ks=Math.min(k,130/d,230/h),kt=Math.min(190/w,130/d);
- const art=(v,x,y,z)=>`<g transform="translate(${x} ${y}) scale(${z})" fill="#fff" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">${o[v].map(([c,p])=>`<path d="${p}" vector-effect="non-scaling-stroke"${c?' fill="#d5dad7"':''}/>`).join('')}</g>`;
+ const art=(v,x,y,z)=>`<g transform="translate(${x} ${y}) scale(${z})" fill="#fff" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">${o[v].map(([c,p])=>`<path d="${p}" vector-effect="non-scaling-stroke"${c===2?' fill="none"':c?' fill="#d5dad7"':''}/>`).join('')}</g>`;
  const H=(x,y,l,t)=>`<path d="M${x} ${y}h${l}M${x} ${y-6}v12M${x+l} ${y-6}v12" stroke="currentColor" stroke-width="1.6"/><text x="${x+l/2}" y="${y+24}" text-anchor="middle">${t}</text>`;
  const U=(x,y,l,t,left)=>`<path d="M${x} ${y}v${l}M${x-6} ${y}h12M${x-6} ${y+l}h12" stroke="currentColor" stroke-width="1.6"/><text x="${x+(left?-12:12)}" y="${y+l/2+7}" text-anchor="${left?'end':'start'}">${t}</text>`;
  const X=112,fw=w*k,fh=h*k,fx=X+(340-fw)/2,sw=d*ks,sh=h*ks,tw=190,td=d*kt,tx=310+(190-w*kt)/2,row=Math.max(sh,td),all=24+fh+94+row+74,vb=Math.max(570,all),y1=24+(vb-all)/3,y2=y1+fh+94+(vb-all)/3;

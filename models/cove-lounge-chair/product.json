@@ -1,0 +1,30 @@
+{
+ "slug": "cove-lounge-chair",
+ "name": "Cove Lounge Chair",
+ "brand": "Conceptual",
+ "surface": "weave",
+ "default_colour": "Beige",
+ "colours": [
+  {"name": "Beige", "rgb": [160, 151, 143]},
+  {"name": "Light Brown", "rgb": [160, 140, 123]}
+ ],
+ "materials": [
+  {"name": "Fabric", "where": "Seat, back, arms and cushion", "rgb": [160, 151, 143]},
+  {"name": "Bronze metal", "where": "Tube frame on each arm", "rgb": [112, 69, 43]}
+ ],
+ "sizes": [{"id": "99", "label": "99 cm", "w": 99, "d": 83, "h": 70, "extra": [{"label": "Seat", "view": "front", "cm": 43}]}],
+ "extra_images": [{"size": "99", "colour": "Light Brown", "view": "angle", "caption": "Light Brown"}],
+ "outline_note": "The seat height is an estimate.",
+ "listed_image": {"src": "sketch.jpg", "caption": "Sketch from the product page: 99 × 83 × 70 cm", "alt": "Pencil sketch of the chair marked 99 cm wide, 83 cm deep and 70 cm high"},
+ "review": {
+  "title": "How the model was measured",
+  "text": "Width, depth and height come from the sketch among the product photos, because the Dimensions text on the page is empty. In the front photo the arms measure about 71 cm high, which agrees with the 70 cm in the sketch.",
+  "images": [{"src": "photo.jpg", "caption": "Shop photo, Beige"}, {"src": "image-front.jpg", "caption": "3D model, Beige"}],
+  "check": [
+   "The back of the chair. No photo shows it, so it is modelled plain.",
+   "The seat height (43 cm), measured from the front photo.",
+   "The bronze shade and the two fabric shades, which are taken from the photos.",
+   "Whether the small cushion is included. The model includes it because every photo shows it."
+  ]
+ }
+}

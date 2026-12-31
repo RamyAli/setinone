@@ -104,6 +104,21 @@ class Kit:
         bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=5e-5); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(me); bm.free()
         return self._link(name, me, mat)
 
+    def tube(self, name, pts, r, bend=.04, mat=None, seg=14):
+        """Bent metal tube through pts, with rounded corners of radius bend: frames, handles, sled legs."""
+        pts = [np.array(p, float) for p in pts]; path = [pts[0]]
+        for a, b, c in zip(pts, pts[1:], pts[2:]):
+            u, v = (a-b)/np.linalg.norm(a-b), (c-b)/np.linalg.norm(c-b); half = math.acos(np.clip(u@v, -1, 1))/2; t = min(bend/math.tan(half), .49*np.linalg.norm(a-b), .49*np.linalg.norm(c-b))
+            path += [(1-s)**2*(b+u*t)+2*s*(1-s)*(b*.62+(b+(u+v)*t/2)*.38)+s*s*(b+v*t) for s in np.linspace(0, 1, 9)]
+        path = np.array(path+[pts[-1]]); T = np.gradient(path, axis=0); T /= np.linalg.norm(T, axis=1, keepdims=True); N = np.cross(T[0], [0, 0, 1.] if abs(T[0][2]) < .9 else [1., 0, 0]); V, F = [], []
+        for p, t in zip(path, T):
+            N = N-(N@t)*t; N /= np.linalg.norm(N); B = np.cross(t, N); V += [tuple(p+r*(math.cos(a)*N+math.sin(a)*B)) for a in np.linspace(0, 2*math.pi, seg, endpoint=False)]
+        n = len(path)
+        for i in range(n-1):
+            for j in range(seg): q = (j+1) % seg; F.append((i*seg+j, i*seg+q, (i+1)*seg+q, (i+1)*seg+j))
+        F += [tuple(range(seg))[::-1], tuple((n-1)*seg+j for j in range(seg))]; me = bpy.data.meshes.new(name); me.from_pydata(V, [], F)
+        bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(me); bm.free(); ob = self._link(name, me, mat); ob['path'] = [float(x) for x in path.ravel()]; return ob
+
     def _link(self, name, me, mat):
         ob = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(ob)
         bpy.ops.object.select_all(action='DESELECT'); ob.select_set(True); bpy.context.view_layer.objects.active = ob

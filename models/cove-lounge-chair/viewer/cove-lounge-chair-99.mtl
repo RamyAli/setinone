@@ -1,0 +1,33 @@
+# Blender 5.3.1 MTL File: 'None'
+# www.blender.org
+
+newmtl Base
+Ns 39.999996
+Ka 1.000000 1.000000 1.000000
+Kd 0.010330 0.009721 0.009721
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+
+newmtl Beige
+Ns 2.500001
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd cove-lounge-chair-texture-beige.jpg
+map_Bump -bm 1.000000 cove-lounge-chair-texture-normal.jpg
+
+newmtl Bronze
+Ns 518.400024
+Ka 0.950000 0.950000 0.950000
+Kd 0.230740 0.084376 0.031896
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 3

@@ -90,11 +90,13 @@ def outline():
             return h[:-1]
         return half(Q)+half(Q[::-1])
     out = {}; cm = [p*100+[S['w']/2, S['d']/2, 0] for p in P]
+    line = {i: ((np.array(o['path']).reshape(-1, 3)-lo)/(hi-lo)*[W, D, H])*100 for i, o in enumerate(parts) if 'path' in o}       # tubes are drawn as a line, not filled
     # painter's order: far parts first. key = how close the part comes to the viewer
     for v, f, key in (('front', lambda p: np.c_[p[:, 0], S['h']-p[:, 2]], lambda p: -p[:, 1].min()),
                       ('side', lambda p: np.c_[p[:, 1], S['h']-p[:, 2]], lambda p: -p[:, 0].min()),
                       ('top', lambda p: np.c_[p[:, 0], S['d']-p[:, 1]], lambda p: p[:, 2].max())):
-        out[v] = [[0 if parts[i].data.materials[0] == mat else 1, ''.join(('M' if q == 0 else 'L')+f'{x:g} {y:g}' for q, (x, y) in enumerate(hull(f(cm[i]))))+'Z'] for i in sorted(range(len(cm)), key=lambda i: round(key(cm[i]), 1))]
+        svg = lambda pts, end: ''.join(('M' if q == 0 else 'L')+f'{x:g} {y:g}' for q, (x, y) in enumerate(pts))+end
+        out[v] = [[2, svg(np.round(f(line[i]), 1).tolist(), '')] if i in line else [0 if parts[i].data.materials[0] == mat else 1, svg(hull(f(cm[i])), 'Z')] for i in sorted(range(len(cm)), key=lambda i: round(key(cm[i]), 1))]
     return out
 
 if job == 'files':
@@ -138,7 +140,7 @@ if job == 'files':
     tn.image = image(C['slug']+'-texture-normal', nrm, False, OUT)
     for o in parts: o.data.color_attributes.remove(o.data.color_attributes['AO'])
     for c in [c for c in COL if c != DEF]+[DEF]:      # default last: FBX and OBJ carry it
-        paint(c, OUT); bpy.ops.wm.usd_export(filepath=f'{BASE}-{slug(c)}.usdz', root_prim_path='/Product', export_animation=False, export_lights=False, export_cameras=False, convert_world_material=False,
+        paint(c, OUT); bpy.ops.wm.usd_export(filepath=f'{BASE}-{slug(c)}.usdz', root_prim_path='/Product', export_animation=False, export_lights=False, export_cameras=False, export_custom_properties=False, convert_world_material=False,
             export_normals=True, export_uvmaps=True, convert_orientation=True, export_global_forward_selection='NEGATIVE_Z', export_global_up_selection='Y')
     for im in [i for i in bpy.data.images if i.users == 0]: bpy.data.images.remove(im)
     bpy.ops.export_scene.fbx(filepath=BASE+'.fbx', path_mode='COPY', embed_textures=True, bake_anim=False, object_types={'EMPTY', 'MESH'}, mesh_smooth_type='FACE')

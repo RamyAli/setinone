@@ -19,6 +19,7 @@ def build(k, size):
 | `k.cylinder(name, x, y, z0, z1, r0, r1, top)` | Legs, poles, round bases. `r1` tapers, `top` leans |
 | `k.lathe(name, [(radius, z), ...], x, y)` | Vases, lamp shades, pedestals, bowls: anything turned. List points bottom to top |
 | `k.material(name, rgb, rough, metal)` | Legs, metal, stone. Pass as `mat=`; without it a part takes the changing colour |
+| `k.tube(name, points, r, bend)` | Bent metal tube: side frames, sled legs, handles. Drawn as a line in the outline. See `models/cove-lounge-chair` |
 | `k.leather(name, rgb, rough, grain)` | Leather with a visible grain. Pass as `mat=` |
 | `k.add(obj, mat)` | Any mesh made with Blender itself (curves converted to mesh, an imported brand file) |
 
