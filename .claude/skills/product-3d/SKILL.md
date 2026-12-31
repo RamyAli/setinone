@@ -14,8 +14,12 @@ models/<slug>/model.py       the shape
 models/<slug>/viewer/        output: a complete folder to upload or publish
 ```
 
-Approved references: `models/soto-sofa` for blocky modular shapes and several colours, `models/dune-harmony-sofa` for soft,
-plump shapes with two materials. Read the closer one's two files before writing new ones.
+Approved references. Read the closest one's two files before writing new ones:
+
+- `models/soto-sofa`: blocky modular shape, several sizes and colours
+- `models/dune-harmony-sofa`: soft, plump cushions, fabric and leather
+- `models/cove-lounge-chair`: armchair with thick rounded arms and a bent metal tube
+- `models/neospace-2-seater-sofa`: padded roll that curves from arm to back, with wood inlays
 
 ## Setup (once per session)
 
