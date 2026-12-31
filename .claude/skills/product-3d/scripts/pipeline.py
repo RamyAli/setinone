@@ -123,6 +123,9 @@ if job == 'files':
         m = g['materials'][i]; pb = m['pbrMetallicRoughness']; m['normalTexture']['scale'] = .3 if smooth(c) else 1
         pb['baseColorFactor'] = [*(lin(COL[c]['rgb']) if smooth(c) else [min(1, v/MEAN) for v in lin(COL[c]['rgb'])]), 1]
         if smooth(c): pb.pop('baseColorTexture', None)
+    for i, m in enumerate(g['materials']):            # web viewers light evenly, so leather and lacquer look wetter than in the studio
+        pb = m['pbrMetallicRoughness']
+        if i not in ids.values() and pb.get('metallicFactor', 1) < .5: pb['roughnessFactor'] = min(1, pb.get('roughnessFactor', 1)+.28)
     X = 'KHR_materials_variants'; g.setdefault('extensions', {})[X] = {'variants': [{'name': c} for c in COL]}; g['extensionsUsed'] = sorted(set(g.get('extensionsUsed', []))|{X})
     for me in g['meshes']:
         for p in me['primitives']:
