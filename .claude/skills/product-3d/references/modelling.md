@@ -14,10 +14,12 @@ def build(k, size):
 | Kit part | For |
 |---|---|
 | `k.cushion(name, x0, x1, y0, y1, z0, z1, radii, ends, puff)` | Seats, backs, arms, mattresses, headboards. `radii`: front-bottom, back-bottom, back-top, front-top |
+| `k.pillow(name, c, U, V, a, b, t, fill, ear, channels, floor, tuck)` | Soft, plump cushions with pointed corners, a seam all round and stitched channels. See `models/dune-harmony-sofa`: seats lie flat (U, V horizontal), backs and arms stand upright (V close to vertical, `tuck` rounds the feet) |
 | `k.block(name, x0, x1, y0, y1, z0, z1, r)` | Table tops, panels, frames, drawers. `r` rounds the edges |
 | `k.cylinder(name, x, y, z0, z1, r0, r1, top)` | Legs, poles, round bases. `r1` tapers, `top` leans |
 | `k.lathe(name, [(radius, z), ...], x, y)` | Vases, lamp shades, pedestals, bowls: anything turned. List points bottom to top |
 | `k.material(name, rgb, rough, metal)` | Legs, metal, stone. Pass as `mat=`; without it a part takes the changing colour |
+| `k.leather(name, rgb, rough, grain)` | Leather with a visible grain. Pass as `mat=` |
 | `k.add(obj, mat)` | Any mesh made with Blender itself (curves converted to mesh, an imported brand file) |
 
 What made Soto look right:
@@ -29,6 +31,9 @@ What made Soto look right:
 - `puff` of 5-15 mm gives a filled look. More looks inflated.
 - Build to the listed size. The pipeline makes the last small correction and warns above 5%.
 - Outlines use each part's outer hull, so split an L-shape or a ring into several simple parts.
+
+With two materials, let the textured cloth be the main material and pass the leather or metal as `mat=`: only the main
+material has a texture, so the exports stay simple. If the page offers one colour, the colour control hides itself.
 
 For a brand's own 3D file: import it inside `build`, turn it so the front faces -Y, scale to metres, and pass each mesh to
 `k.add`. Keep it under about 150,000 triangles so phones stay smooth.

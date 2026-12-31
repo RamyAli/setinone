@@ -36,8 +36,17 @@ def surface_maps(kind, n=1024):
     nz = 1/np.sqrt(dx*dx+dy*dy+1)
     return np.clip(alb, .3, 1), np.stack([-dx*nz*.5+.5, -dy*nz*.5+.5, nz*.5+.5], -1)
 
+def leather_grain(n=1024, cells=84):
+    """Tileable pebbled leather as a normal map: small soft cells with fine creases between them."""
+    rng = np.random.default_rng(11); J = rng.random((cells, cells, 2)); y, x = np.mgrid[0:n, 0:n]/n*cells
+    x = x+.35*tile_noise(rng, n, 30); y = y+.35*tile_noise(rng, n, 30); ix, iy = np.floor(x).astype(int), np.floor(y).astype(int)
+    d = np.sort(np.stack([np.hypot(ix+a+J[(iy+b) % cells, (ix+a) % cells, 0]-x, iy+b+J[(iy+b) % cells, (ix+a) % cells, 1]-y) for a in (-1, 0, 1) for b in (-1, 0, 1)]), 0)
+    h = np.clip((d[1]-d[0])*2.2, 0, 1)**.6+.12*tile_noise(rng, n, 220); k = 3.
+    dx = (np.roll(h, -1, 1)-np.roll(h, 1, 1))*k/2; dy = (np.roll(h, -1, 0)-np.roll(h, 1, 0))*k/2; nz = 1/np.sqrt(dx*dx+dy*dy+1)
+    return np.stack([-dx*nz*.5+.5, -dy*nz*.5+.5, nz*.5+.5], -1)
+
 class Kit:
-    def __init__(self, main): self.main = main; self.parts = []; self.mats = {}; self.seed = 0
+    def __init__(self, main, save=None): self.main = main; self.save = save; self.parts = []; self.mats = {}; self.seed = 0
 
     def material(self, name, rgb, rough=.4, metal=0.):
         """A fixed secondary material (legs, metal, glass-look, stone). rgb is sRGB 0-255."""
@@ -47,6 +56,13 @@ class Kit:
             b.inputs['Base Color'].default_value = (*lin(rgb), 1); b.inputs['Roughness'].default_value = rough
             b.inputs['Metallic'].default_value = metal; self.mats[name] = m
         return self.mats[name]
+
+    def leather(self, name, rgb, rough=.5, grain=.45):
+        """Leather with a visible grain, as a second material beside the main cloth."""
+        if name in self.mats: return self.mats[name]
+        m = self.material(name, rgb, rough); N, L = m.node_tree.nodes, m.node_tree.links; b = next(n for n in N if n.type == 'BSDF_PRINCIPLED')
+        t, nm = N.new('ShaderNodeTexImage'), N.new('ShaderNodeNormalMap'); t.image = self.save('leather-normal', leather_grain()); nm.inputs[0].default_value = grain
+        L.new(t.outputs[0], nm.inputs[1]); L.new(nm.outputs[0], b.inputs['Normal']); return m
 
     def add(self, ob, mat=None, uv=True):
         """Register any Blender mesh object. mat=None uses the main (colour-changing) material."""
@@ -132,3 +148,38 @@ class Kit:
         me.polygons.foreach_set('use_smooth', [True]*len(me.polygons)); bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(me); bm.free()
         ob = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(ob); ob['loop'] = M
         return self.add(ob, mat, uv=False)
+
+    def pillow(self, name, c, U, V, a, b, t, fill=(4, 4), ear=.03, channels=None, wrinkle=.004, floor=None, tuck=0., n=(72, 44), mat=None):
+        """Soft two-sided cushion with a seam all round and pointed corners. c: centre; U, V: directions of its long and short
+        side; a, b: half sizes along them; t: (front, back) thickness each side of the seam plane, front being U x V;
+        fill: higher is boxier; tuck: rounds the two corners at the V- end inwards, for upright cushions; ear: how far the edges pull in between corners; floor: flatten below this height;
+        channels: dict(count, depth, width, start, end) of stitched lines along V, full at v=start and gone at v=end (-1..1)."""
+        self.seed += 1; seed = self.seed; c = np.array(c, float); U = np.array(U, float); V = np.array(V, float)
+        U /= np.linalg.norm(U); V /= np.linalg.norm(V); Nn = np.cross(U, V); nu, nv = n
+        su, sv = np.linspace(-1, 1, nu+1), np.linspace(-1, 1, nv+1); u, v = np.meshgrid(np.sin(su*np.pi/2), np.sin(sv*np.pi/2), indexing='ij')
+        if channels: u = np.meshgrid(.35*np.sin(su*np.pi/2)+.65*su, sv, indexing='ij')[0]     # even columns, so every line is resolved
+        X, Y = a*u*(1-ear*(1-v*v)*u*u), b*v*(1-ear*(1-u*u)*v*v); base = np.sqrt(np.clip(1-np.abs(u)**fill[0], 0, 1)*np.clip(1-np.abs(v)**fill[1], 0, 1))
+        X = X*(1-tuck*np.clip(-v, 0, 1)**4*u*u)
+        P, F, UV = [], [], []; off = Vector((seed*2.7, seed*1.9, 0))
+        for side, th in ((1, t[0]), (-1, t[1])):
+            h = th*base
+            for cu in (-1, 1):                        # gathers running into each corner
+                for cv in (-1, 1):
+                    r = np.hypot((u-cu)*a, (v-cv)*b)/min(a, b); g = np.arctan2((v-cv)*b*-cv, (u-cu)*a*-cu); h = h+wrinkle*np.exp(-(r/.55)**2)*np.sin(g*15+seed)*np.minimum(1, r*3)*(base > 0)
+            if channels:
+                ch = channels; m = np.clip((v-ch['end'])/(ch['start']-ch['end']), 0, 1); m = m*m*(3-2*m)
+                for q in np.linspace(-1, 1, ch['count']+2)[1:-1]: h = h-ch['depth']*m*np.exp(-((u-q*.94)*a/ch['width'])**2)*np.minimum(1, base*2.5)
+            Q = c+X[..., None]*U+Y[..., None]*V+side*h[..., None]*Nn; o = len(P)
+            for i in range(nu+1):
+                for j in range(nv+1):
+                    p = Vector(Q[i, j]); k = min(1., float(base[i, j])*1.6); p += (noise.noise_vector(p*4+off)*.006+noise.noise_vector(p*10+off)*.0018)*k
+                    if floor is not None and p.z < floor+.03: p.z = floor+.03*math.exp((p.z-floor-.03)/.03)     # sits flat and soft on its base
+                    P.append(p)
+            lu = np.r_[0, np.cumsum(np.hypot(np.diff(X[:, nv//2]), np.diff(h[:, nv//2])))]; lv = np.r_[0, np.cumsum(np.hypot(np.diff(Y[nu//2]), np.diff(h[nu//2])))]
+            for i in range(nu):
+                for j in range(nv):
+                    q = [(i, j), (i+1, j), (i+1, j+1), (i, j+1)]; q = q if side > 0 else q[::-1]
+                    F.append([o+x*(nv+1)+y for x, y in q]); UV += [(lu[x]/TILE+seed*.37, lv[y]/TILE+(side < 0)*.5) for x, y in q]
+        me = bpy.data.meshes.new(name); me.from_pydata(P, [], F); me.uv_layers.new(name='UVMap').data.foreach_set('uv', np.array(UV, 'f4').ravel())
+        me.polygons.foreach_set('use_smooth', [True]*len(me.polygons)); bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=2e-4); bm.to_mesh(me); bm.free()
+        ob = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(ob); return self.add(ob, mat, uv=False)

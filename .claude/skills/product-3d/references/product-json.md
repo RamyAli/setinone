@@ -14,6 +14,8 @@
  "image_size": "4-seater",       optional; which size the main images show (default: first)
  "extra_images": [{"size": "3-seater", "colour": "Steel", "view": "angle", "caption": "3 seater in Steel"}],
  "file_note": "...",             optional; one line in the READ-ME of every download
+ "texture_strength": 0.6,         optional; lower makes the weave or wood pattern quieter (default 1)
+ "materials": [{"name": "Leather", "where": "Back and right seat", "rgb": [141, 121, 101]}],   optional; named in the menu
  "outline_note": "...",          optional; shown under the outline
  "listed_image": {"src": "dimensions.png", "caption": "..."},      optional; put the file in viewer/
  "review": {"title": "...", "text": "...", "images": [{"src": "photo.jpg", "caption": "..."}], "check": ["..."]}

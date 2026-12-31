@@ -14,7 +14,8 @@ models/<slug>/model.py       the shape
 models/<slug>/viewer/        output: a complete folder to upload or publish
 ```
 
-`models/soto-sofa` is the approved reference. Read its two files before writing new ones.
+Approved references: `models/soto-sofa` for blocky modular shapes and several colours, `models/dune-harmony-sofa` for soft,
+plump shapes with two materials. Read the closer one's two files before writing new ones.
 
 ## Setup (once per session)
 
@@ -23,6 +24,11 @@ Blender comes as a Python package (about 430 MB) and needs Python 3.13.
 ```bash
 uv venv -q -p 3.13 /tmp/b3d && uv pip install -q -p /tmp/b3d/bin/python bpy==5.3.1 ezdxf==1.4.5 pillow
 ```
+
+## The product list page
+
+The user fills in products (from links, Excel, PDF, Word or photos) on a private page, source `assets/intake.html`:
+https://claude.ai/artifact/8ECouBtEzRz1sZXnJPHKh3 When they say "Build my 3D product list", read `references/intake-page.md` first.
 
 ## Steps for each product
 

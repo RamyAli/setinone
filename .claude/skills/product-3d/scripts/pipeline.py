@@ -20,6 +20,7 @@ def page():
     for f in sorted(os.listdir(OUT)):
         if f.startswith(C['slug']) and not f.endswith('.png'):
             b = open(f'{OUT}/{f}', 'rb').read(); D['bytes'][f] = [len(b), len(zlib.compress(b, 6))]
+    D['extra_textures'] = [f for f in D['bytes'] if f.endswith('-texture-leather-normal.jpg')]
     im = []
     for v in VIEWS: im.append({'src': f'image-{v}.jpg', 'caption': v.capitalize() if v != 'detail' else 'Close-up'})
     for i, e in enumerate(C.get('extra_images', [])): im.append({'src': f'image-extra-{i+1}.jpg', 'caption': e['caption']})
@@ -46,7 +47,7 @@ sid, job = A.worker; S = next(s for s in C['sizes'] if s['id'] == sid); BASE = f
 extra = C['extra_images'][int(job[6:])] if job.startswith('extra') else None
 COL = {c['name']: c for c in C['colours']}; DEF = extra['colour'] if extra else C['default_colour']
 bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene
-alb, nrm = surface_maps(C.get('surface', 'weave')); alin = ((alb+.055)/1.055)**2.4; MEAN = float(alin.mean())
+alb, nrm = surface_maps(C.get('surface', 'weave')); alb = alb.mean()+(alb-alb.mean())*C.get('texture_strength', 1); alin = ((alb+.055)/1.055)**2.4; MEAN = float(alin.mean())
 smooth = lambda n: COL[n].get('smooth', False) or C.get('surface') == 'plain'
 
 def image(name, arr, colour, folder):
@@ -68,7 +69,8 @@ def paint(n, folder):
     tex.image = image(f"{C['slug']}-texture-{slug(n)}", tinted(n), True, folder); mat.name = n; nm.inputs[0].default_value = .3 if smooth(n) else 1
 
 spec = importlib.util.spec_from_file_location('model', ROOT+'/model.py'); mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
-k = Kit(mat); mod.build(k, S); parts = k.parts; W, D, H = S['w']/100, S['d']/100, S['h']/100
+own = OUT if job == 'files' else f'{TMP}/render'; os.makedirs(own, exist_ok=True)
+k = Kit(mat, lambda n, arr: image(f"{C['slug']}-texture-{n}", arr, False, own)); mod.build(k, S); parts = k.parts; W, D, H = S['w']/100, S['d']/100, S['h']/100
 P = [np.array([v.co for v in o.data.vertices]) for o in parts]; lo = np.min([p.min(0) for p in P], 0); hi = np.max([p.max(0) for p in P], 0)
 got = (hi-lo)*100; want = np.array([S['w'], S['d'], S['h']]); drift = np.abs(got/want-1).max()
 if drift > .05: print(f'WARNING {sid}: model.py built {got.round(1)} cm but product.json says {want}; stretching {drift:.0%} distorts the shape, so fix model.py')
@@ -123,6 +125,9 @@ if job == 'files':
         m = g['materials'][i]; pb = m['pbrMetallicRoughness']; m['normalTexture']['scale'] = .3 if smooth(c) else 1
         pb['baseColorFactor'] = [*(lin(COL[c]['rgb']) if smooth(c) else [min(1, v/MEAN) for v in lin(COL[c]['rgb'])]), 1]
         if smooth(c): pb.pop('baseColorTexture', None)
+    for i, m in enumerate(g['materials']):            # web viewers light evenly, so leather and lacquer look wetter than in the studio
+        pb = m['pbrMetallicRoughness']
+        if i not in ids.values() and pb.get('metallicFactor', 1) < .5: pb['roughnessFactor'] = min(1, pb.get('roughnessFactor', 1)+.28)
     X = 'KHR_materials_variants'; g.setdefault('extensions', {})[X] = {'variants': [{'name': c} for c in COL]}; g['extensionsUsed'] = sorted(set(g.get('extensionsUsed', []))|{X})
     for me in g['meshes']:
         for p in me['primitives']:
