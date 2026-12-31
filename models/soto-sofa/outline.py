@@ -11,7 +11,7 @@ def hull(P):
     return half(P)+half(P[::-1])
 out = {}
 for n in '34':
-    for h in ('70', '90'):
+    for h in ('70',):
         bpy.ops.wm.read_factory_settings(use_empty=True)
         bpy.ops.import_scene.gltf(filepath=f'{sys.argv[1]}/soto-sofa-{n}-seater-h{h}.glb'); bpy.context.view_layer.update()
         G = {'Leg': [], 'Arm': [], 'Sea': [], 'Bac': []}; w = 180 if n == '4' else 130
