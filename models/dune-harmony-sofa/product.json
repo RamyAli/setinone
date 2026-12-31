@@ -4,7 +4,12 @@
  "brand": "Conceptual",
  "surface": "weave",
  "default_colour": "Beige",
- "colours": [{"name": "Beige", "rgb": [161, 154, 145], "smooth": true}],
+ "colours": [{"name": "Beige", "rgb": [174, 168, 159]}],
+ "texture_strength": 0.6,
+ "materials": [
+  {"name": "Fabric", "where": "Left seat and left arm", "rgb": [174, 168, 159]},
+  {"name": "Leather", "where": "Back, right seat and right arm", "rgb": [141, 121, 101]}
+ ],
  "sizes": [{"id": "300", "label": "300 cm", "w": 300, "d": 103, "h": 93,
    "extra": [{"label": "Seat", "view": "front", "cm": 39}, {"label": "Arm", "view": "side", "cm": 57}]}],
  "outline_note": "Seat and arm heights are estimates.",

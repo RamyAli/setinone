@@ -23,6 +23,7 @@ box-shadow:inset 1.5px 1.5px 1px -1px #fff,inset -1.5px -1.5px 1px -1px #ffffffd
 #colour button{width:44px;padding:0;border:0;background:none;justify-content:center;border-radius:50%}
 #colour i{width:34px;height:34px;border:0;box-shadow:inset 0 2px 3px #ffffff8c,inset 0 -2px 4px #0003,0 1px 4px #0003;transition:transform .2s}
 #colour button[aria-pressed=true] i{transform:scale(.82);outline:2.5px solid #10251f;outline-offset:4px}
+#mats{list-style:none;margin:0;padding:0;display:grid;gap:8px}#mats li{display:grid;grid-template-columns:34px 1fr;gap:0 10px;align-items:center;margin:0;line-height:1.3}#mats i{width:34px;height:34px;border:0;grid-row:1/3;box-shadow:inset 0 2px 3px #ffffff8c,inset 0 -2px 4px #0003,0 1px 4px #0003}#mats b{font-weight:600;font-size:15px}#mats span{font-size:13px}#mats li:not(:has(span)) b{grid-row:1/3}
 .last{display:grid;gap:12px}
 #dims{border:0;background:none;padding:0;justify-content:space-between;color:inherit;font-size:16px}
 #dims::after{content:'';width:62px;height:28px;border-radius:99px;background:radial-gradient(circle 0,#0000 0,#0000 0),#10251f33;box-shadow:inset 0 1px 3px #10251f40;transition:background .25s}
@@ -48,7 +49,7 @@ section{padding-block:36px;border-top:1px solid var(--line)}
 figure{margin:0}.line{color:#13322b;font-size:20px;font-weight:500}.line text{fill:currentColor}.line .v{fill:#5f6b66;font-weight:400}.card{border:1px solid var(--line);border-radius:12px;background:#fff}svg.card{display:block;width:100%}img{width:100%;display:block;border-radius:4px}figcaption{font-size:14px;padding-top:6px}
 li{margin-bottom:8px;max-width:68ch}ol{padding-inline-start:22px;margin:0}
 @media(max-width:640px){.g{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:860px){.ctl{right:10px;left:10px;width:auto;top:auto;bottom:10px;transform:none;gap:10px;padding:14px 16px 16px;border-radius:32px;max-height:62%}.last{grid-template-columns:1fr 1fr;align-items:center}#dims{font-size:15px}#note{display:none}header{padding:16px 18px}legend{margin-bottom:3px}}
+@media(max-width:860px){.ctl{right:10px;left:10px;width:auto;top:auto;bottom:10px;transform:none;gap:10px;padding:14px 16px 16px;border-radius:32px;max-height:62%}#mats{grid-template-columns:1fr 1fr}.last{grid-template-columns:1fr 1fr;align-items:center}#dims{font-size:15px}#note{display:none}header{padding:16px 18px}legend{margin-bottom:3px}}
 @media(max-width:560px){header p{font-size:14px}}
 @media(prefers-reduced-transparency:reduce){.glass{background:#f6f5f2;-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -68,6 +69,7 @@ dialog h2{margin-bottom:4px}.use{display:grid;gap:8px;margin:16px 0}
 <fieldset id="fsize"><legend>Size</legend><div class="seg" id="size"></div></fieldset>
 <fieldset><legend>View</legend><div class="seg" id="view"></div></fieldset>
 <fieldset id="fcolour"><legend>Colour: <span id="cname"></span></legend><div id="colour"></div></fieldset>
+<fieldset id="fmat" hidden><legend>Materials</legend><ul id="mats"></ul></fieldset>
 <div class="last"><button id="dims" aria-pressed="false">Dimensions</button><button id="get">Download</button></div>
 </div></div>
 <dialog id="dl" class="glass" aria-labelledby="dlh"><h2 id="dlh">Where will you use it?</h2><p id="what"></p>
@@ -86,6 +88,7 @@ const slug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),ma
 const s={size:C.sizes[0].id,colour:C.default_colour,view:'Angle'},Z=()=>C.sizes.find(q=>q.id===s.size),base=()=>`${C.slug}-${s.size}`;
 const O={size:C.sizes.map(q=>[q.id,q.label]),view:[['Angle'],['Front'],['Side'],['Back'],['Top']],colour:C.colours.map(q=>[q.name,`rgb(${q.rgb})`])};
 $('fsize').hidden=C.sizes.length<2;$('fcolour').hidden=C.colours.length<2;$('colour').classList.toggle('many',C.colours.length>4);$('cname').textContent=s.colour;
+if(C.materials){$('fmat').hidden=false;$('mats').append(...C.materials.map(m=>{const l=document.createElement('li'),i=document.createElement('i'),b=document.createElement('b');i.style.background=`rgb(${m.rgb})`;b.textContent=m.name;l.append(i,b);if(m.where){const w=document.createElement('span');w.textContent=m.where;l.append(w)}return l}))}
 const orbit={Angle:'-32deg 76deg auto',Front:'0deg 82deg auto',Side:'-90deg 84deg auto',Back:'148deg 74deg auto',Top:'0deg 0deg auto'};
 let P=0,Q=0; // space the glass panel takes: right side on wide screens, bottom on narrow ones
 const fit=()=>{const n=$('panel'),wide=innerWidth>860,a=document.querySelector('.app').style;P=wide?n.offsetWidth+20:0;Q=wide?0:Math.max(0,n.offsetHeight-50);a.setProperty('--p',P+'px');a.setProperty('--q',Q+'px')};
@@ -162,7 +165,7 @@ let use=/Android/.test(navigator.userAgent)?'android':/iPhone|iPad/.test(navigat
 const own=!window.claude; // true on your own website: files download directly, with no ZIP for phones
 // Files in each download, and its size on screen: [raw bytes, zipped bytes] per file come from the build
 const tx=n=>`${C.slug}-texture-${slug(n)}.jpg`,has=n=>C.bytes[n];
-const files=u=>{const b=base(),c=slug(s.colour);return u==='ios'?[`${b}-${c}.usdz`]:u==='android'?[b+'.glb']:[b+'.fbx',b+'.obj',b+'.mtl',tx('normal'),...(u==='arch'?[b+'.dxf',tx(s.colour)]:[b+'.glb',...C.colours.map(q=>tx(q.name))])]};
+const files=u=>{const b=base(),c=slug(s.colour);return u==='ios'?[`${b}-${c}.usdz`]:u==='android'?[b+'.glb']:[b+'.fbx',b+'.obj',b+'.mtl',tx('normal'),...(C.extra_textures||[]),...(u==='arch'?[b+'.dxf',tx(s.colour)]:[b+'.glb',...C.colours.map(q=>tx(q.name))])]};
 const mb=n=>(n/1e6).toFixed(1)+' MB',weigh=u=>mb(files(u).reduce((t,f)=>t+(has(f)?.[own&&(u==='ios'||u==='android')?0:1]||0),0));
 $('use').innerHTML=USE.map(([v,t,d])=>`<label><input type="radio" name="use" id="use-${v}" value="${v}"${v===use?' checked':''}><b>${t} <em id="mb-${v}"></em></b><span>${d}</span></label>`).join('');
 $('use').addEventListener('change',e=>{use=e.target.value;$('say').textContent=''});
@@ -183,7 +186,7 @@ async function pack(){const c=slug(s.colour),def=C.default_colour,id=n=>n.replac
  if(!phone){const txt=n=>new TextDecoder().decode(f[n]); // point the OBJ at the chosen colour
   f[b+'.mtl']=txt(b+'.mtl').replace('newmtl '+id(def),'newmtl '+id(s.colour)).replace(tx(def),tx(s.colour));
   f[b+'.obj']=txt(b+'.obj').replaceAll('usemtl '+id(def)+'\n','usemtl '+id(s.colour)+'\n')}
- f['READ-ME.txt']=`${C.name}${C.brand?' by '+C.brand:''}, ${z.label}, ${s.colour}\nWidth ${z.w} cm, depth ${z.d} cm, height ${z.h} cm\n${C.file_note?C.file_note+'\n':''}\n`+
+ f['READ-ME.txt']=`${C.name}${C.brand?' by '+C.brand:''}, ${z.label}, ${s.colour}\nWidth ${z.w} cm, depth ${z.d} cm, height ${z.h} cm\n${C.materials?'Materials: '+C.materials.map(m=>m.name+(m.where?' ('+m.where.toLowerCase()+')':'')).join(', ')+'\n':''}${C.file_note?C.file_note+'\n':''}\n`+
  (use==='ios'?'Unzip in the Files app, then tap the .usdz file to view it in AR.\n':use==='android'?'Unzip, then open the .glb file in a 3D or AR viewer app.\n':
  `${use==='arch'?'DXF: light 3D mesh in millimetres, Z up, with layers PRODUCT_MAIN and PRODUCT_DETAIL.\n':`GLB: ${many(C.colours.length,'colour')}, in metres.\n`}OBJ: in metres, Y up. Set the import unit to metres.\nFBX: carries its own scale and is in ${def}. Swap in another texture image to change the colour.\nTextures repeat every ${C.tile_cm} cm.\n`);
  return {f,phone}}

@@ -1,7 +1,7 @@
 """Dune Harmony Sofa: soft asymmetric sofa. Quilted fabric on the left seat and arm, tan leather on the rest.
 Positions measured from the shop's front photo (cm from the centre line)."""
 def build(k, size):
-    tan = k.material('Leather', (141, 121, 101), .5); foot = k.material('Foot', (24, 24, 25), .5)
+    tan = k.leather('Leather', (141, 121, 101), .5); foot = k.material('Foot', (24, 24, 25), .5)
     fl = .03; X, Y = (1, 0, 0), (0, 1, 0)
     # seats: seam plane at about 19 cm, crown at about 39 cm
     k.pillow('Seat_quilted', (-.83, .455, .19), X, Y, .475, .455, (.195, .19), fill=(8, 6), ear=.02, floor=fl, n=(150, 48),

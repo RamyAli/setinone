@@ -36,8 +36,17 @@ def surface_maps(kind, n=1024):
     nz = 1/np.sqrt(dx*dx+dy*dy+1)
     return np.clip(alb, .3, 1), np.stack([-dx*nz*.5+.5, -dy*nz*.5+.5, nz*.5+.5], -1)
 
+def leather_grain(n=1024, cells=84):
+    """Tileable pebbled leather as a normal map: small soft cells with fine creases between them."""
+    rng = np.random.default_rng(11); J = rng.random((cells, cells, 2)); y, x = np.mgrid[0:n, 0:n]/n*cells
+    x = x+.35*tile_noise(rng, n, 30); y = y+.35*tile_noise(rng, n, 30); ix, iy = np.floor(x).astype(int), np.floor(y).astype(int)
+    d = np.sort(np.stack([np.hypot(ix+a+J[(iy+b) % cells, (ix+a) % cells, 0]-x, iy+b+J[(iy+b) % cells, (ix+a) % cells, 1]-y) for a in (-1, 0, 1) for b in (-1, 0, 1)]), 0)
+    h = np.clip((d[1]-d[0])*2.2, 0, 1)**.6+.12*tile_noise(rng, n, 220); k = 3.
+    dx = (np.roll(h, -1, 1)-np.roll(h, 1, 1))*k/2; dy = (np.roll(h, -1, 0)-np.roll(h, 1, 0))*k/2; nz = 1/np.sqrt(dx*dx+dy*dy+1)
+    return np.stack([-dx*nz*.5+.5, -dy*nz*.5+.5, nz*.5+.5], -1)
+
 class Kit:
-    def __init__(self, main): self.main = main; self.parts = []; self.mats = {}; self.seed = 0
+    def __init__(self, main, save=None): self.main = main; self.save = save; self.parts = []; self.mats = {}; self.seed = 0
 
     def material(self, name, rgb, rough=.4, metal=0.):
         """A fixed secondary material (legs, metal, glass-look, stone). rgb is sRGB 0-255."""
@@ -47,6 +56,13 @@ class Kit:
             b.inputs['Base Color'].default_value = (*lin(rgb), 1); b.inputs['Roughness'].default_value = rough
             b.inputs['Metallic'].default_value = metal; self.mats[name] = m
         return self.mats[name]
+
+    def leather(self, name, rgb, rough=.5, grain=.45):
+        """Leather with a visible grain, as a second material beside the main cloth."""
+        if name in self.mats: return self.mats[name]
+        m = self.material(name, rgb, rough); N, L = m.node_tree.nodes, m.node_tree.links; b = next(n for n in N if n.type == 'BSDF_PRINCIPLED')
+        t, nm = N.new('ShaderNodeTexImage'), N.new('ShaderNodeNormalMap'); t.image = self.save('leather-normal', leather_grain()); nm.inputs[0].default_value = grain
+        L.new(t.outputs[0], nm.inputs[1]); L.new(nm.outputs[0], b.inputs['Normal']); return m
 
     def add(self, ob, mat=None, uv=True):
         """Register any Blender mesh object. mat=None uses the main (colour-changing) material."""
