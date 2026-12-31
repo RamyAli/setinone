@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Soto Sofa in 3D</title>
+<meta name="claude:search" content="Interactive 3D furniture viewer. Rotate and zoom the product, switch size and colour, show its dimensions, see square product images and an outline drawing, and download it for iPhone, iPad, Android, architecture or 3D modelling software. Also known as a 3D product configurator.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1f1b);--ink:light-dark(#13322b,#eef3f0);--stage:light-dark(#e6e3de,#c9c6c0);--line:light-dark(#cfd6d2,#35504a);--on:light-dark(#13322b,#eef3f0);--onink:light-dark(#fff,#13322b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1240px;margin:auto;padding-inline:20px}
+.app{position:relative;height:100vh;height:100dvh;min-height:620px;max-height:1000px;overflow:hidden;color:#10251f;
+background:radial-gradient(60% 55% at 88% 18%,#f7dcc0 0,#f7dcc000 70%),radial-gradient(50% 60% at 98% 78%,#a9c4bb 0,#a9c4bb00 72%),radial-gradient(60% 70% at 12% 0,#fff 0,#fff0 70%),linear-gradient(#e9e5df,#d6d0c7)}
+.scene{position:absolute;inset:calc(-1*var(--q,0px)) 0 0 calc(-1*var(--p,0px))}
+header{position:absolute;z-index:1;top:0;left:0;padding:22px 24px;pointer-events:none}
+.glass{color:#10251f;background:linear-gradient(145deg,#ffffffa8,#ffffff8f 45%,#ffffffa1);-webkit-backdrop-filter:blur(22px) saturate(1.8) brightness(1.05);backdrop-filter:blur(22px) saturate(1.8) brightness(1.05);border:1px solid #ffffff80;
+box-shadow:inset 1.5px 1.5px 1px -1px #fff,inset -1.5px -1.5px 1px -1px #ffffffd9,inset 0 0 14px #ffffff59,0 1px 2px #10251f1a,0 18px 48px #10251f33}
+.ctl{position:absolute;z-index:2;right:20px;top:50%;transform:translateY(-50%);width:328px;max-height:calc(100% - 32px);overflow:auto;scrollbar-width:none;display:grid;gap:16px;padding:20px;border-radius:36px}
+.seg{display:flex;padding:3px;border-radius:99px;background:#10251f17;box-shadow:inset 0 1px 2px #10251f1f}
+.seg button{flex:1;justify-content:center;border:0;padding:0 6px;font-size:14px;border-radius:99px;min-height:40px;white-space:nowrap;transition:background .25s,box-shadow .25s}
+.seg button[aria-pressed=true]{background:#ffffffd9;color:#10251f;box-shadow:inset 0 1px 1px #fff,0 2px 8px #10251f33}
+#colour{display:flex;flex-wrap:wrap;gap:4px}#colour.many{justify-content:space-between}
+#colour button{width:44px;padding:0;border:0;background:none;justify-content:center;border-radius:50%}
+#colour i{width:34px;height:34px;border:0;box-shadow:inset 0 2px 3px #ffffff8c,inset 0 -2px 4px #0003,0 1px 4px #0003;transition:transform .2s}
+#colour button[aria-pressed=true] i{transform:scale(.82);outline:2.5px solid #10251f;outline-offset:4px}
+.last{display:grid;gap:12px}
+#dims{border:0;background:none;padding:0;justify-content:space-between;color:inherit;font-size:16px}
+#dims::after{content:'';width:62px;height:28px;border-radius:99px;background:radial-gradient(circle 0,#0000 0,#0000 0),#10251f33;box-shadow:inset 0 1px 3px #10251f40;transition:background .25s}
+#dims{position:relative}#dims::before{content:'';position:absolute;z-index:1;right:23px;width:36px;height:22px;border-radius:99px;background:#fff;box-shadow:0 1px 5px #0004;transition:right .25s}
+#dims[aria-pressed=true]::after{background:#1f7a5c}#dims[aria-pressed=true]::before{right:3px}
+#get,#go{justify-content:center;min-height:50px;border-radius:99px;font-size:16px;font-weight:600;color:#fff;border:1px solid #ffffff59;background:linear-gradient(#13322be0,#13322bf5);box-shadow:inset 0 1.5px 1px -.5px #ffffff99,inset 0 -8px 14px -8px #ffffff40,0 6px 18px #13322b4d}
+#note{position:absolute;z-index:2;left:20px;bottom:20px;min-height:44px;display:flex;align-items:center;padding:0 18px;border-radius:99px;text-decoration:none;font-weight:500;font-size:15px}
+#note:focus-visible{outline:3px solid #d98a4e;outline-offset:2px}
+h1{font-size:32px;line-height:1.05;font-weight:600;margin:0 0 4px}h2{font-size:26px;line-height:1.15;font-weight:600;margin:0 0 10px}p{margin:0;max-width:68ch}
+model-viewer{position:absolute;inset:0;width:100%;height:100%;--poster-color:transparent;display:block}
+#msg{position:absolute;inset:auto 0 12px;text-align:center;color:#13322b;font-size:14px;pointer-events:none}
+.pt{width:0;height:0}
+#lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden}
+#lines path{fill:none;stroke:#13322b;stroke-width:2;stroke-linecap:round}#lines .ext{stroke-width:1;stroke-dasharray:3 4}
+.dim{position:absolute;left:0;top:0;background:#13322b;color:#fff;font-weight:500;font-size:14px;line-height:1.3;padding:4px 9px;border-radius:4px;white-space:nowrap;pointer-events:none}
+.hide{display:none}
+fieldset{border:0;padding:0;margin:0}legend{font-size:14px;padding:0;margin-bottom:6px}.r{display:flex;flex-wrap:wrap;gap:6px}
+button{font:500 15px Inter,sans-serif;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:6px;background:none;color:inherit;cursor:pointer;display:flex;align-items:center;gap:8px}
+button[aria-pressed=true]{background:var(--on);color:var(--onink);border-color:var(--on)}button:focus-visible{outline:3px solid #d98a4e;outline-offset:2px}
+i{width:20px;height:20px;border-radius:50%;border:1px solid #0003}
+section{padding-block:36px;border-top:1px solid var(--line)}
+.g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+figure{margin:0}.line{color:#13322b;font-size:20px;font-weight:500}.line text{fill:currentColor}.line .v{fill:#5f6b66;font-weight:400}.card{border:1px solid var(--line);border-radius:12px;background:#fff}svg.card{display:block;width:100%}img{width:100%;display:block;border-radius:4px}figcaption{font-size:14px;padding-top:6px}
+li{margin-bottom:8px;max-width:68ch}ol{padding-inline-start:22px;margin:0}
+@media(max-width:640px){.g{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.ctl{right:10px;left:10px;width:auto;top:auto;bottom:10px;transform:none;gap:10px;padding:14px 16px 16px;border-radius:32px;max-height:62%}.last{grid-template-columns:1fr 1fr;align-items:center}#dims{font-size:15px}#note{display:none}header{padding:16px 18px}legend{margin-bottom:3px}}
+@media(max-width:560px){header p{font-size:14px}}
+@media(prefers-reduced-transparency:reduce){.glass{background:#f6f5f2;-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+dialog{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;border-radius:36px;padding:24px}dialog::backdrop{background:#10251f40}#dl.glass{background:linear-gradient(145deg,#ffffffd1,#ffffffa8 45%,#ffffffc4)}
+dialog h2{margin-bottom:4px}.use{display:grid;gap:8px;margin:16px 0}
+.use label{display:grid;grid-template-columns:22px 1fr;gap:2px 10px;align-items:center;padding:11px 12px;border:1px solid #ffffff80;background:#ffffff66;border-radius:20px;cursor:pointer}
+.use label:has(:checked){background:#ffffffd9;border-color:#13322b;box-shadow:inset 0 0 0 1px #13322b}.use label:focus-within{outline:3px solid #d98a4e;outline-offset:2px}
+.use label em{font-style:normal;font-weight:400;font-size:14px;float:right}.use b{overflow:hidden}.sq{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px;margin-top:20px}.sq img{aspect-ratio:1;object-fit:cover;border-radius:12px}.sq svg{aspect-ratio:1}.use input{width:18px;height:18px;margin:0;accent-color:#13322b}.use b{font-weight:600}.use span{grid-column:2;font-size:14px}
+.foot{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}#go{flex:1}#shut{border-radius:99px;min-height:50px;padding:0 22px;border-color:#10251f33;background:#ffffff66}#go:disabled{opacity:.5;cursor:default}#say{font-size:14px;min-height:1.5em}
+</style></head><body>
+<div class="app">
+<header><h1>Soto Sofa in 3D</h1><p>Drag to rotate, scroll or pinch to zoom.</p></header>
+<div class="scene"><model-viewer id="mv" alt="3D model of the Soto Sofa" camera-controls touch-action="pan-y" interaction-prompt="none" shadow-intensity="1" shadow-softness=".8" exposure=".8" tone-mapping="neutral" camera-orbit="-32deg 76deg auto" min-camera-orbit="auto auto 35%" max-camera-orbit="auto 92deg 200%">
+</model-viewer><div id="over" class="hide"><svg id="lines" aria-hidden="true"></svg></div><div id="msg" role="status">Loading the 3D model…</div></div>
+<a id="note" class="glass" href="#review">Dimensions and notes</a>
+<div class="ctl glass" id="panel">
+<fieldset id="fsize"><legend>Size</legend><div class="seg" id="size"></div></fieldset>
+<fieldset><legend>View</legend><div class="seg" id="view"></div></fieldset>
+<fieldset id="fcolour"><legend>Colour: <span id="cname"></span></legend><div id="colour"></div></fieldset>
+<div class="last"><button id="dims" aria-pressed="false">Dimensions</button><button id="get">Download</button></div>
+</div></div>
+<dialog id="dl" class="glass" aria-labelledby="dlh"><h2 id="dlh">Where will you use it?</h2><p id="what"></p>
+<div class="use" id="use" role="radiogroup" aria-labelledby="dlh"></div>
+<p id="say" role="status"></p><div class="foot"><button id="go">Download</button><button id="shut">Close</button></div></dialog>
+<section class="w" id="review"><h2>Product images</h2><div class="sq" id="shots"></div></section>
+<section class="w"><h2>Dimensions</h2><div class="g"><figure><svg id="outline" class="card line" role="img"></svg><figcaption id="ocap"></figcaption></figure><figure id="listed" hidden></figure></div></section>
+<div id="notes"></div>
+<script>window.createImageBitmap=undefined /* load textures as plain images, which this page may do */</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.3.1/dist/model-viewer.min.js"></script>
+<script type="module">
+const C=await fetch('product.json').then(q=>q.json()).catch(()=>{document.getElementById('msg').textContent='The product data could not load here.';throw Error('product.json')});
+const $=i=>document.getElementById(i),mv=$('mv'),msg=$('msg');
+const slug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),many=(n,w)=>n===1?`one ${w}`:`${n} ${w}s`;
+const s={size:C.sizes[0].id,colour:C.default_colour,view:'Angle'},Z=()=>C.sizes.find(q=>q.id===s.size),base=()=>`${C.slug}-${s.size}`;
+const O={size:C.sizes.map(q=>[q.id,q.label]),view:[['Angle'],['Front'],['Side'],['Back'],['Top']],colour:C.colours.map(q=>[q.name,`rgb(${q.rgb})`])};
+$('fsize').hidden=C.sizes.length<2;$('fcolour').hidden=C.colours.length<2;$('colour').classList.toggle('many',C.colours.length>4);$('cname').textContent=s.colour;
+const orbit={Angle:'-32deg 76deg auto',Front:'0deg 82deg auto',Side:'-90deg 84deg auto',Back:'148deg 74deg auto',Top:'0deg 0deg auto'};
+let P=0,Q=0; // space the glass panel takes: right side on wide screens, bottom on narrow ones
+const fit=()=>{const n=$('panel'),wide=innerWidth>860,a=document.querySelector('.app').style;P=wide?n.offsetWidth+20:0;Q=wide?0:Math.max(0,n.offsetHeight-50);a.setProperty('--p',P+'px');a.setProperty('--q',Q+'px')};
+const look=()=>{fit();const {w,d,h}=Z(),on=!$('over').classList.contains('hide'),W=mv.clientWidth,H=mv.clientHeight,G=Math.hypot(w,d,h),v=s.view;
+ const vw=v==='Side'?d:v==='Front'||v==='Top'?w:w*.85+d*.53,vh=v==='Top'?d:h+(v==='Front'||v==='Side'?.14:.3)*d,deep=v==='Side'?w:v==='Top'?h:d; // size on screen, and length towards the camera
+ const m=Math.min(W,H)/G,narrow=W-2*P<600,r=Math.max(vw*m/(W-2*P),vh*m/(H-2*Q-(P?0:60)),.8*deep/G)*(narrow?1.05:1.2)*(on?1.2:1.05);
+ mv.cameraOrbit=orbit[v].replace('auto',Math.min(200,Math.max(36,r*100))+'%')};
+addEventListener('resize',look);
+// Outline drawing of the selected size, in centimetres, scaled to fit the card
+function outline(){const {w,d,h,outline:o,extra=[],label}=Z(),k=Math.min(340/w,230/h),ks=Math.min(k,130/d,230/h),kt=Math.min(190/w,130/d);
+ const art=(v,x,y,z)=>`<g transform="translate(${x} ${y}) scale(${z})" fill="#fff" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">${o[v].map(([c,p])=>`<path d="${p}" vector-effect="non-scaling-stroke"${c?' fill="#d5dad7"':''}/>`).join('')}</g>`;
+ const H=(x,y,l,t)=>`<path d="M${x} ${y}h${l}M${x} ${y-6}v12M${x+l} ${y-6}v12" stroke="currentColor" stroke-width="1.6"/><text x="${x+l/2}" y="${y+24}" text-anchor="middle">${t}</text>`;
+ const U=(x,y,l,t,left)=>`<path d="M${x} ${y}v${l}M${x-6} ${y}h12M${x-6} ${y+l}h12" stroke="currentColor" stroke-width="1.6"/><text x="${x+(left?-12:12)}" y="${y+l/2+7}" text-anchor="${left?'end':'start'}">${t}</text>`;
+ const X=112,fw=w*k,fh=h*k,fx=X+(340-fw)/2,sw=d*ks,sh=h*ks,tw=190,td=d*kt,tx=310+(190-w*kt)/2,row=Math.max(sh,td),all=24+fh+94+row+74,vb=Math.max(570,all),y1=24+(vb-all)/3,y2=y1+fh+94+(vb-all)/3;
+ const ex=(v,x,y,H1,K)=>extra.filter(q=>q.view===v).slice(0,1).map(q=>U(x-16,y+H1-q.cm*K,q.cm*K,`${q.label} ${q.cm}`,1)).join('');
+ const g=$('outline');g.setAttribute('viewBox',`0 0 570 ${vb}`);g.setAttribute('aria-label',`Outline: ${w} cm wide, ${d} cm deep, ${h} cm high`);
+ g.innerHTML=art('front',fx,y1,k)+H(fx,y1+fh+20,fw,w+' cm')+U(fx+fw+16,y1,fh,h+' cm')+ex('front',fx,y1,fh,k)+`<text class="v" x="14" y="${y1+fh+45}">Front</text>`
+ +art('side',X,y2+row-sh,ks)+H(X,y2+row+20,sw,d+' cm')+ex('side',X,y2+row-sh,sh,ks)+`<text class="v" x="14" y="${y2+row+45}">Side</text>`
+ +art('top',tx,y2+row-td,kt)+H(tx,y2+row+20,w*kt,w+' cm')+U(tx+w*kt+14,y2+row-td,td,d)+`<text class="v" x="${tx+w*kt/2}" y="${y2+row+68}" text-anchor="middle">From above</text>`;
+ const o2=$('outline2');if(o2){o2.innerHTML=g.innerHTML;for(const q of ['viewBox','aria-label'])o2.setAttribute(q,g.getAttribute(q))}
+ $('ocap').textContent=`Outline from the 3D model${C.sizes.length>1?', '+label:''}. ${extra.length&&C.outline_note||''}`}
+const load=()=>{outline();msg.textContent='Loading the 3D model…';mv.src=base()+'.glb';
+ place()};
+// Each measurement: two points on the sofa (a, b) and the two ends of its line (c, d)
+const D={w:'Width',d:'Depth',h:'Height'},lab={};
+for(const k in D){for(const e of 'abcd'){const x=document.createElement('div');x.slot=`hotspot-${k}${e}`;x.className='pt';x.dataset.position='0m 0m 0m';mv.append(x)}
+ lab[k]=document.createElement('div');lab[k].className='dim';$('over').append(lab[k])}
+let sx=-1,sz=1,end=false; // end: looking at the side of the sofa
+function place(){const {w,d,h:hc,top}=Z(),x=w/200,y=d/200,h=hc/100,g=Math.max(.05,Math.min(.2,Math.max(w,d,hc)/1800)),t=-sx,[tx,tz]=top; // top: where the highest edge is
+ const P={w:[[-x,0,sz*y],[x,0,sz*y],[-x,0,sz*(y+g)],[x,0,sz*(y+g)]],
+  d:[[sx*x,0,y],[sx*x,0,-y],[sx*(x+g),0,y],[sx*(x+g),0,-y]],
+  h:end?[[sx*x,0,-y],[sx*tx,h,tz],[sx*x,0,-y-g],[sx*x,h,-y-g]]
+   :[[t*x,0,sz*y],[t*tx,h,tz],[t*(x+g),0,sz*y],[t*(x+g),h,sz*y]]};
+ for(const k in P)P[k].forEach((v,i)=>{const n=`hotspot-${k}${'abcd'[i]}`,position=v.map(q=>q+'m').join(' ');
+  mv.querySelector(`[slot=${n}]`).dataset.position=position;mv.updateHotspot?.({name:n,position})});
+ lab.w.textContent=`Width ${w} cm`;lab.d.textContent=`Depth ${d} cm`;lab.h.textContent=`Height ${hc} cm`}
+function draw(){if($('over').classList.contains('hide')||!mv.loaded)return;
+ const th=mv.getCameraOrbit().theta,nx=Math.sin(th)>.02?1:-1,nz=Math.cos(th)>=0?1:-1,ne=Math.abs(Math.sin(th))>.9,flat=Math.sin(mv.getCameraOrbit().phi); // keep the lines on the side facing the viewer
+ if(nx!==sx||nz!==sz||ne!==end){sx=nx;sz=nz;end=ne;place()}
+ let out='';for(const k in D){const [a,b,c,d]=[...'abcd'].map(e=>mv.queryHotspot(`hotspot-${k}${e}`)?.canvasPosition);if(!d)return;
+  const X=d.x-c.x,Y=d.y-c.y,L=Math.hypot(X,Y),show=L>24&&!(k==='h'&&flat<.4)&&!(k==='w'&&ne&&flat>.9);lab[k].style.visibility=show?'':'hidden';if(!show)continue; // seen end-on
+  const u=-Y/L*7,v=X/L*7;
+  out+=`<path class="ext" d="M${a.x} ${a.y}L${c.x} ${c.y}M${b.x} ${b.y}L${d.x} ${d.y}"/><path d="M${c.x} ${c.y}L${d.x} ${d.y}M${c.x-u} ${c.y-v}l${2*u} ${2*v}M${d.x-u} ${d.y-v}l${2*u} ${2*v}"/>`;
+  // width sits on its line; depth and height sit just outside theirs
+  const l=lab[k],W=mv.clientWidth-P,hw=l.offsetWidth/2,hh=l.offsetHeight/2,mx=(c.x+d.x)/2,my=(c.y+d.y)/2;
+  let ox=mx-(a.x+b.x)/2,oy=my-(a.y+b.y)/2;const m=Math.hypot(ox,oy)||1;ox/=m;oy/=m;
+  const o=k==='w'?0:Math.min(hw/Math.max(Math.abs(ox),.01),hh/Math.max(Math.abs(oy),.01))+10;
+  let px=mx+ox*o,py=my+oy*o;
+  if(W-P<600&&k!=='w'){px=k==='h'?d.x:mx;py=k==='h'||flat<.4?Math.min(c.y,d.y)-hh-10:Math.max(c.y,d.y)+hh+12} // phone: above or below the line
+  const q=Math.min(W-hw-4,Math.max(P+hw+4,px));
+  l.style.transform=`translate(${q}px,${py}px) translate(-50%,-50%)`}
+ $('lines').innerHTML=out}
+const tick=()=>{draw();if(!$('over').classList.contains('hide'))requestAnimationFrame(tick)};
+for(const k in O){$(k).innerHTML=O[k].map(([v,l])=>`<button data-v="${v}"${k==='colour'?` aria-label="${v}"`:''} aria-pressed="${s[k]===v}">${k==='colour'?`<i style="background:${l}"></i>`:l||v}</button>`).join('');
+ $(k).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;s[k]=b.dataset.v;
+  for(const x of $(k).children)x.setAttribute('aria-pressed',x===b);
+  if(k==='colour'){mv.variantName=s.colour;$('cname').textContent=s.colour}else if(k==='view')look();else load()})}
+$('dims').addEventListener('click',e=>{const off=$('over').classList.toggle('hide');e.currentTarget.setAttribute('aria-pressed',!off);look();tick()});
+mv.addEventListener('load',()=>{msg.textContent='';mv.variantName=s.colour});
+mv.addEventListener('error',()=>{msg.textContent='The 3D model could not load here. The images below show it.'});
+const fig=(src,cap,cls='')=>{const f=document.createElement('figure'),i=new Image(),c=document.createElement('figcaption');i.loading='lazy';i.src=src;i.alt=`${C.name}, ${cap}`;i.className=cls;c.textContent=cap;f.append(i,c);return f};
+$('shots').append(...C.images.map(q=>fig(q.src,q.caption)));
+{const f=fig('','Outline');f.firstChild.remove();const v=document.createElementNS('http://www.w3.org/2000/svg','svg');v.id='outline2';v.setAttribute('class','card line');v.setAttribute('role','img');f.prepend(v);$('shots').append(f)}
+if(C.listed_image){$('listed').hidden=false;$('listed').append(...fig(C.listed_image.src,C.listed_image.caption,'card').children)}
+if(C.review){const R=C.review,sec=t=>{const e=document.createElement('section'),h=document.createElement('h2');e.className='w';h.textContent=t;e.append(h);$('notes').append(e);return e};
+ if(R.title){const e=sec(R.title),p=document.createElement('p');p.textContent=R.text||'';e.append(p);if(R.images){const g=document.createElement('div');g.className='g';g.append(...R.images.map(q=>fig(q.src,q.caption)));e.append(g)}}
+ if(R.check){const o=document.createElement('ol');o.append(...R.check.map(t=>{const l=document.createElement('li');l.textContent=t;return l}));sec('Please check').append(o)}}
+// ---- downloads
+const USE=[['ios','iPhone or iPad','USDZ. Opens in AR to place it in your room.'],
+['android','Android phone','GLB. Opens in Android 3D and AR viewers.'],
+['arch','Architecture and interiors','DXF, OBJ and FBX for AutoCAD, Revit, SketchUp, Archicad, Rhino and 3ds Max.'],
+['model','3D modelling','GLB, FBX, OBJ and all colour textures for Blender, Cinema 4D, Maya, Unreal and Unity.']];
+let use=/Android/.test(navigator.userAgent)?'android':/iPhone|iPad/.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1)?'ios':'arch';
+const own=!window.claude; // true on your own website: files download directly, with no ZIP for phones
+// Files in each download, and its size on screen: [raw bytes, zipped bytes] per file come from the build
+const tx=n=>`${C.slug}-texture-${slug(n)}.jpg`,has=n=>C.bytes[n];
+const files=u=>{const b=base(),c=slug(s.colour);return u==='ios'?[`${b}-${c}.usdz`]:u==='android'?[b+'.glb']:[b+'.fbx',b+'.obj',b+'.mtl',tx('normal'),...(u==='arch'?[b+'.dxf',tx(s.colour)]:[b+'.glb',...C.colours.map(q=>tx(q.name))])]};
+const mb=n=>(n/1e6).toFixed(1)+' MB',weigh=u=>mb(files(u).reduce((t,f)=>t+(has(f)?.[own&&(u==='ios'||u==='android')?0:1]||0),0));
+$('use').innerHTML=USE.map(([v,t,d])=>`<label><input type="radio" name="use" id="use-${v}" value="${v}"${v===use?' checked':''}><b>${t} <em id="mb-${v}"></em></b><span>${d}</span></label>`).join('');
+$('use').addEventListener('change',e=>{use=e.target.value;$('say').textContent=''});
+$('get').addEventListener('click',()=>{const z=Z();$('what').textContent=`${[C.sizes.length>1&&z.label,C.colours.length>1&&s.colour].filter(Boolean).join(' in ')||C.name}, ${z.w} × ${z.d} × ${z.h} cm`;for(const [u] of USE)$('mb-'+u).textContent=weigh(u);$('say').textContent='';$('dl').showModal();$('use-'+use).focus()});
+$('shut').addEventListener('click',()=>$('dl').close());
+const grab=async f=>{const q=await fetch(f);if(!q.ok)throw Error('missing');return q.arrayBuffer()};
+async function glb(){ // same model with the chosen colour as its only colour, since phone viewers ignore variants
+ const b=await grab(base()+'.glb'),v=new DataView(b),n=v.getUint32(12,true),j=JSON.parse(new TextDecoder().decode(new Uint8Array(b,20,n)));
+ const X='KHR_materials_variants',i=j.extensions[X].variants.findIndex(q=>q.name===s.colour);
+ for(const m of j.meshes)for(const p of m.primitives){const e=p.extensions?.[X];if(e){p.material=e.mappings.find(q=>q.variants.includes(i)).material;delete p.extensions}}
+ delete j.extensions;j.extensionsUsed=j.extensionsUsed.filter(q=>q!==X);if(!j.extensionsUsed.length)delete j.extensionsUsed;
+ let t=JSON.stringify(j);while(new TextEncoder().encode(t).length%4)t+=' ';t=new TextEncoder().encode(t);
+ const rest=new Uint8Array(b,20+n),o=new Uint8Array(20+t.length+rest.length),w=new DataView(o.buffer);
+ w.setUint32(0,0x46546C67,true);w.setUint32(4,2,true);w.setUint32(8,o.length,true);w.setUint32(12,t.length,true);w.setUint32(16,0x4E4F534A,true);o.set(t,20);o.set(rest,20+t.length);return o}
+async function pack(){const c=slug(s.colour),def=C.default_colour,id=n=>n.replace(/ /g,'_'),b=base(),f={},phone=use==='ios'||use==='android',z=Z();
+ if(use==='android')f[`${b}-${c}.glb`]=await glb();
+ else await Promise.all(files(use).map(async n=>{f[n===b+'.glb'?b+'-all-colours.glb':n]=await grab(n)}));
+ if(!phone){const txt=n=>new TextDecoder().decode(f[n]); // point the OBJ at the chosen colour
+  f[b+'.mtl']=txt(b+'.mtl').replace('newmtl '+id(def),'newmtl '+id(s.colour)).replace(tx(def),tx(s.colour));
+  f[b+'.obj']=txt(b+'.obj').replaceAll('usemtl '+id(def)+'\n','usemtl '+id(s.colour)+'\n')}
+ f['READ-ME.txt']=`${C.name}${C.brand?' by '+C.brand:''}, ${z.label}, ${s.colour}\nWidth ${z.w} cm, depth ${z.d} cm, height ${z.h} cm\n${C.file_note?C.file_note+'\n':''}\n`+
+ (use==='ios'?'Unzip in the Files app, then tap the .usdz file to view it in AR.\n':use==='android'?'Unzip, then open the .glb file in a 3D or AR viewer app.\n':
+ `${use==='arch'?'DXF: light 3D mesh in millimetres, Z up, with layers PRODUCT_MAIN and PRODUCT_DETAIL.\n':`GLB: ${many(C.colours.length,'colour')}, in metres.\n`}OBJ: in metres, Y up. Set the import unit to metres.\nFBX: carries its own scale and is in ${def}. Swap in another texture image to change the colour.\nTextures repeat every ${C.tile_cm} cm.\n`);
+ return {f,phone}}
+function link(blob,name,ar){const l=document.createElement('a');l.href=typeof blob==='string'?blob:URL.createObjectURL(blob);if(ar){l.rel='ar';l.append(document.createElement('img'))}else l.download=name;document.body.append(l);l.click();l.remove()}
+let dls=null;if(!own)claude.use('downloads').then(d=>dls=d);
+$('go').addEventListener('click',async()=>{const say=t=>$('say').textContent=t,c=slug(s.colour),n=`${base()}-${c}`;
+ if(own&&use==='ios')return link(n+'.usdz',n+'.usdz',document.createElement('a').relList.supports('ar'));
+ $('go').disabled=true;say('Preparing your files…');
+ try{if(!own&&!dls)dls=await Promise.race([claude.use('downloads'),new Promise(q=>setTimeout(q,8000,null))]);
+  if(!own&&!dls){say('Downloads are not available in this view.');return}
+  const {f,phone}=await pack();let name=`${n}-${use==='arch'?'architecture':use==='model'?'3d-modelling':use==='ios'?'iphone-ipad':'android'}.zip`,data;
+  if(own&&phone){name=n+'.glb';data=new Blob([f[name]],{type:'model/gltf-binary'})}
+  else{const z=new JSZip();for(const k in f)z.file(k,f[k]);data=await z.generateAsync({type:'blob',compression:'DEFLATE'})}
+  if(own)link(data,name);else await dls.save({filename:name,data});
+  say(`Done: ${name}, ${mb(data.size)}`)}
+ catch(e){say(e.code==='declined'?'Download cancelled.':e.code==='rate_limited'?'Please wait a moment and try again.':e.code==='host_unavailable'?'This app cannot save files. Open the page in a browser instead.':e.message==='missing'?'A file could not be loaded in this view.':'The download did not work. Please try again.')}
+ finally{$('go').disabled=false}});
+addEventListener('load',look);look();load();
+</script></body></html>
