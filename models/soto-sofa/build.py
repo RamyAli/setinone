@@ -11,6 +11,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument('size', choices=['3', '4']); ap.add_argument('out')
 ap.add_argument('--draft', action='store_true'); ap.add_argument('--views', default='')
 ap.add_argument('--colour', default='Oyster'); ap.add_argument('--glb', action='store_true')
+ap.add_argument('--formats', action='store_true', help='USDZ per colour, FBX, OBJ, DXF and fabric textures')
 ap.add_argument('--photo-height', action='store_true', help='about 70 cm, as measured from the product photos, instead of the listed 90')
 A = ap.parse_args(); OUT = os.path.abspath(A.out); os.makedirs(OUT, exist_ok=True)
 
@@ -187,6 +188,41 @@ for o in parts:
 bpy.context.view_layer.update(); lo, hi = bounds()
 print('SIZE cm', np.round((hi-lo)*100, 2), 'tris', sum(len(p.vertices)-2 for o in parts for p in o.data.polygons))
 
+if A.formats:
+    N, L = FAB.node_tree.nodes, FAB.node_tree.links
+    bs = next(n for n in N if n.type == 'BSDF_PRINCIPLED'); bs.inputs['Sheen Weight'].default_value = 0
+    nm = next(n for n in N if n.type == 'NORMAL_MAP'); nt = next(n for n in N if n.type == 'TEX_IMAGE' and n.image == IM_N)
+    def jpg(name, arr):                               # write a JPEG and return it as an image datablock
+        im = bpy.data.images.new(name+'_tmp', *arr.shape[:2]); im.colorspace_settings.name = 'Non-Color'
+        im.pixels.foreach_set(np.concatenate([arr, np.ones((*arr.shape[:2], 1))], -1).astype('f4').ravel())
+        im.filepath_raw = f'{OUT}/{name}.jpg'; im.file_format = 'JPEG'; im.save(quality=88)
+        return bpy.data.images.load(f'{OUT}/{name}.jpg')
+    nj = jpg('soto_fabric_normal', nrm); nj.colorspace_settings.name = 'Non-Color'; nt.image = nj
+    alin = ((alb+.055)/1.055)**2.4; slug = lambda n: n.lower().replace(' ', '-')
+    tex = N.new('ShaderNodeTexImage'); L.new(tex.outputs[0], bs.inputs['Base Color'])
+    base = f'{OUT}/soto-sofa-{A.size}-seater'; order = [n for n in COLOURS if n != 'Oyster']+['Oyster']
+    for n in order:                                   # Oyster last: it is the colour of FBX and OBJ
+        c = np.array(lin(COLOURS[n])); a = np.ones_like(alin)[..., None]*c if n == 'Pearl River' else np.clip(alin[..., None]*c/ALB_MEAN, 0, 1)
+        tex.image = jpg('soto_fabric_'+slug(n), 1.055*a**(1/2.4)-.055); FAB.name = n
+        nm.inputs[0].default_value = .3 if n == 'Pearl River' else 1
+        bpy.ops.wm.usd_export(filepath=f'{base}-{slug(n)}.usdz', root_prim_path='/SotoSofa', export_animation=False,
+            export_lights=False, export_cameras=False, convert_world_material=False, export_normals=True, export_uvmaps=True,
+            convert_orientation=True, export_global_forward_selection='NEGATIVE_Z', export_global_up_selection='Y')
+    for im in [i for i in bpy.data.images if i.users == 0]: bpy.data.images.remove(im)
+    bpy.ops.export_scene.fbx(filepath=base+'.fbx', path_mode='COPY', embed_textures=True, bake_anim=False, object_types={'EMPTY', 'MESH'}, mesh_smooth_type='FACE')
+    bpy.ops.wm.obj_export(filepath=base+'.obj', path_mode='STRIP', export_materials=True)
+    import ezdxf                                      # light 3D mesh for CAD, millimetres, Z up
+    dx = ezdxf.new('R2010'); dx.units = ezdxf.units.MM; bn = f'SOTO_SOFA_{A.size}_SEATER'; bk = dx.blocks.new(bn)
+    dx.layers.add('SOFA_FABRIC', color=9); dx.layers.add('SOFA_LEGS', color=250)
+    for o in parts:
+        leg = o.name[:3] == 'Leg'
+        if not leg: m = o.modifiers.new('D', 'DECIMATE'); m.ratio = .22
+        dg = bpy.context.evaluated_depsgraph_get(); me = o.evaluated_get(dg).to_mesh(); me.calc_loop_triangles()
+        mb = ezdxf.render.MeshBuilder(); mb.vertices = [ezdxf.math.Vec3(*[round(q*1000, 1) for q in v.co]) for v in me.vertices]
+        mb.faces = [tuple(t.vertices) for t in me.loop_triangles]
+        mb.render_polyface(bk, dxfattribs={'layer': 'SOFA_LEGS' if leg else 'SOFA_FABRIC'})
+        if not leg: o.modifiers.clear()
+    dx.modelspace().add_blockref(bn, (0, 0)); dx.saveas(base+'.dxf')
 if A.glb:
     # Bake contact shadows into vertex colours so seams read as dark in real-time viewers
     sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = 64
