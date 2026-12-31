@@ -1,0 +1,36 @@
+{
+ "slug": "soto-sofa",
+ "name": "Soto Sofa",
+ "brand": "Collide",
+ "surface": "weave",
+ "default_colour": "Oyster",
+ "colours": [
+  {"name": "Pearl River", "rgb": [196, 188, 181], "smooth": true},
+  {"name": "Oyster", "rgb": [153, 147, 142]},
+  {"name": "Oat", "rgb": [140, 133, 124]},
+  {"name": "Steel", "rgb": [117, 115, 114]},
+  {"name": "Coffee", "rgb": [89, 83, 78]},
+  {"name": "Sage Grey", "rgb": [155, 157, 154]}
+ ],
+ "sizes": [
+  {"id": "4-seater", "label": "4 seater", "w": 360, "d": 100, "h": 70, "seats": 3,
+   "extra": [{"label": "Seat", "view": "front", "cm": 43}, {"label": "Arm", "view": "side", "cm": 53}]},
+  {"id": "3-seater", "label": "3 seater", "w": 260, "d": 100, "h": 70, "seats": 2,
+   "extra": [{"label": "Seat", "view": "front", "cm": 43}, {"label": "Arm", "view": "side", "cm": 53}]}
+ ],
+ "extra_images": [{"size": "3-seater", "colour": "Steel", "view": "angle", "caption": "3 seater in Steel"}],
+ "file_note": "The height is measured from photos and not yet confirmed by the brand.",
+ "outline_note": "Seat and arm heights are estimates.",
+ "listed_image": {"src": "dimensions.png", "caption": "Product page image, 4 seater. It lists 90 cm high; this model uses 70 cm.", "alt": "Soto Sofa, 4 seater, product page dimensions: 360 cm wide, 100 cm deep and 90 cm high"},
+ "review": {
+  "title": "Why the model is 70 cm high",
+  "text": "Rendered from the same camera position as the shop photo, the model lines up at about 70 cm. The product page lists 90 cm, and in its front view that line reaches the top of the loose cushions, not the sofa back.",
+  "images": [{"src": "photo.jpg", "caption": "Shop photo, 3 seater in Pearl River"}, {"src": "match.jpg", "caption": "3D model at 70 cm, same camera"}],
+  "check": [
+   "Total height (70 cm), seat height and arm height. All three are measured from photos, so confirm them with the brand.",
+   "The back of the sofa. No photo shows it, so the plain panels are a guess.",
+   "Fabric colours. They come from the small website swatches; a close-up photo of each fabric would improve them.",
+   "Whether the dark scatter cushions in the 4 seater photo are included. The model leaves them out."
+  ]
+ }
+}
