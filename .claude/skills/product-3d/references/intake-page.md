@@ -24,4 +24,4 @@ If the page no longer exists, publish `assets/intake.html` again, declare `db`, 
 
 3. The page's 3D shape is only a quick draft by type. Model the real shape from the photos.
 4. After delivery, `db_write` a `merge` on `products/<id>` with `status: "built"` and `viewer: "<https link>"`, using the
-   document's current version as `ifVersion`. If something is missing, set `status: "draft"` and tell the user what.
+   document's current version as `ifVersion`. Read it again first: the user may have edited the product meanwhile. If something is missing, set `status: "draft"` and tell the user what.

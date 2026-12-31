@@ -1,0 +1,22 @@
+{
+ "slug": "dune-harmony-sofa",
+ "name": "Dune Harmony Sofa",
+ "brand": "Conceptual",
+ "surface": "weave",
+ "default_colour": "Beige",
+ "colours": [{"name": "Beige", "rgb": [161, 154, 145], "smooth": true}],
+ "sizes": [{"id": "300", "label": "300 cm", "w": 300, "d": 103, "h": 93,
+   "extra": [{"label": "Seat", "view": "front", "cm": 39}, {"label": "Arm", "view": "side", "cm": 57}]}],
+ "outline_note": "Seat and arm heights are estimates.",
+ "review": {
+  "title": "How the model was measured",
+  "text": "Width, depth and height are the listed 300 × 103 × 93 cm. In the front photo the tall back cushion measures about 88 cm, so 93 cm looks right as the height of the tall back. The low back is about 70 cm.",
+  "images": [{"src": "photo.jpg", "caption": "Shop photo"}, {"src": "image-angle.jpg", "caption": "3D model"}],
+  "check": [
+   "The back of the sofa. No photo shows it, so it is a plain version of the front.",
+   "Seat height (39 cm), arm height (57 cm) and low back height (70 cm). These are measured from photos.",
+   "Leather and fabric shades. The shop photos are warm in one room and cool in the other, so the model sits between them.",
+   "Whether the four loose cushions are included. The model leaves them out."
+  ]
+ }
+}
