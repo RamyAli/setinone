@@ -17,6 +17,9 @@ that was stretched to fit its label, and loose cushions included in the height. 
 If a site rate-limits or blocks a request, slow down or ask for the photos. Setinone images are also served from
 `setinone.ae/cdn/shop/files/...`.
 
+Look at every photo before calling a size or colour missing. Setinone often shows the measurements in a pencil sketch among
+the photos while the Dimensions text is empty, and colours are product options (add `.json` to a Shopify product address).
+
 # A list of products
 
 1. Put the list in a table first: product, sizes, colours, photos available, 3D file available, missing.
