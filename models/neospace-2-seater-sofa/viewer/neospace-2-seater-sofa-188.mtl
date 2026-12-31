@@ -23,9 +23,9 @@ map_Kd neospace-2-seater-sofa-texture-beige.jpg
 map_Bump -bm 1.000000 neospace-2-seater-sofa-texture-normal.jpg
 
 newmtl Wood
-Ns 384.399994
+Ns 360.000000
 Ka 1.000000 1.000000 1.000000
-Kd 0.181164 0.048172 0.019382
+Kd 0.144128 0.043735 0.016807
 Ks 0.500000 0.500000 0.500000
 Ke 0.000000 0.000000 0.000000
 Ni 1.500000
