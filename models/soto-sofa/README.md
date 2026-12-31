@@ -9,6 +9,7 @@
 | `viewer/*.dxf`, `*.obj`, `*.fbx` | CAD and 3D programs (DXF in mm, OBJ in m) |
 | `renders/` | Studio stills, made with the 70 cm models |
 | `build.py` | Parametric Blender model, exports and studio |
+| `outline.py` | Traces the front, side and top outline drawing from the GLB models |
 | `add_variants.py` | Adds the six fabric colours to a GLB (`KHR_materials_variants`) |
 
 Width and depth are as listed: 360 or 260 cm by 100 cm. **Confirm the height before publishing.**

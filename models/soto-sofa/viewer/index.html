@@ -45,7 +45,7 @@ button[aria-pressed=true]{background:var(--on);color:var(--onink);border-color:v
 i{width:20px;height:20px;border-radius:50%;border:1px solid #0003}
 section{padding-block:36px;border-top:1px solid var(--line)}
 .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
-figure{margin:0}img{width:100%;display:block;border-radius:4px}figcaption{font-size:14px;padding-top:6px}
+figure{margin:0}.card{border:1px solid var(--line);border-radius:12px;background:#fff}#outline{display:block;width:100%;color:#13322b;font-size:20px;font-weight:500}#outline text{fill:currentColor}#outline .v{fill:#5f6b66;font-weight:400}img{width:100%;display:block;border-radius:4px}figcaption{font-size:14px;padding-top:6px}
 li{margin-bottom:8px;max-width:68ch}ol{padding-inline-start:22px;margin:0}
 @media(max-width:640px){.g{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:860px){.ctl{right:10px;left:10px;width:auto;top:auto;bottom:10px;transform:none;gap:10px;padding:14px 16px 16px;border-radius:32px;max-height:62%}.last{grid-template-columns:1fr 1fr;align-items:center}#dims{font-size:15px}#note{display:none}header{padding:16px 18px}legend{margin-bottom:3px}}
@@ -63,7 +63,7 @@ dialog h2{margin-bottom:4px}.use{display:grid;gap:8px;margin:16px 0}
 <header><h1>Soto Sofa in 3D</h1><p>Drag to rotate, scroll or pinch to zoom.</p></header>
 <div class="scene"><model-viewer id="mv" alt="3D model of the Soto Sofa" camera-controls touch-action="pan-y" interaction-prompt="none" shadow-intensity="1" shadow-softness=".8" exposure=".8" tone-mapping="neutral" camera-orbit="-32deg 76deg auto" min-camera-orbit="auto auto 35%" max-camera-orbit="auto 92deg 160%">
 </model-viewer><div id="over" class="hide"><svg id="lines" aria-hidden="true"></svg></div><div id="msg" role="status">Loading the 3D model…</div></div>
-<a id="note" class="glass" href="#review">Review notes</a>
+<a id="note" class="glass" href="#review">Dimensions and notes</a>
 <div class="ctl glass" id="panel">
 <fieldset><legend>Size</legend><div class="seg" id="size"></div></fieldset>
 <fieldset><legend>Height</legend><div class="seg" id="height"></div></fieldset>
@@ -74,7 +74,10 @@ dialog h2{margin-bottom:4px}.use{display:grid;gap:8px;margin:16px 0}
 <dialog id="dl" class="glass" aria-labelledby="dlh"><h2 id="dlh">Where will you use it?</h2><p id="what"></p>
 <div class="use" id="use" role="radiogroup" aria-labelledby="dlh"></div>
 <p id="say" role="status"></p><div class="foot"><button id="go">Download</button><button id="shut">Close</button></div></dialog>
-<section class="w" id="review"><h2>The real sofa looks about 70 cm high, not 90</h2><p>The product page lists 90 cm. Rendered from the same camera position as the shop photo, the model only lines up at about 70 cm. Please measure one or ask the brand before this goes live.</p>
+<section class="w" id="review"><h2>Dimensions</h2>
+<div class="g"><figure><img class="card" src="dimensions.png" alt="Soto Sofa, 4 seater: 360 cm wide, 100 cm deep and 90 cm high, shown from the front, side and above"><figcaption>As listed on the product page, 4 seater</figcaption></figure>
+<figure><svg id="outline" class="card" role="img"></svg><figcaption id="ocap"></figcaption></figure></div></section>
+<section class="w"><h2>The real sofa looks about 70 cm high, not 90</h2><p>The product page lists 90 cm. Rendered from the same camera position as the shop photo, the model only lines up at about 70 cm. In the listed front view, the 90 cm line reaches the top of the loose cushions, not the sofa back, which may explain the difference. Please measure one or ask the brand before this goes live.</p>
 <div class="g"><figure><img src="photo.jpg" alt="Shop photo of the 3 seater"><figcaption>Shop photo, 3 seater in Pearl River</figcaption></figure><figure><img src="match.jpg" alt="3D render of the 3 seater from the same angle"><figcaption>3D model at 70 cm, same camera</figcaption></figure></div></section>
 <section class="w"><h2>Studio renders</h2><div class="g" id="shots"></div></section>
 <section class="w"><h2>Please check</h2><ol>
@@ -97,7 +100,20 @@ const fit=()=>{const n=$('panel'),wide=innerWidth>860,a=document.querySelector('
 const look=()=>{fit();const free=mv.clientWidth-2*P,on=!$('over').classList.contains('hide');
  const r=(P?(s.view==='Side'?60:68)*Math.max(1,mv.clientHeight*1.7/free):s.view==='Side'?72:100)*(on?1.18:1);mv.cameraOrbit=orbit[s.view].replace('auto',r+'%')};
 addEventListener('resize',look);
-const load=()=>{msg.textContent='Loading the 3D model…';mv.src=`soto-sofa-${s.size}-seater-h${s.height}.glb`;
+let OL=null;
+// Outline drawing of the selected size and height, in centimetres
+function outline(){if(!OL)return;const w=s.size==='4'?360:260,h=+s.height,seat=h===70?43:49,arm=h===70?53:65,o=OL[s.size+s.height],k=198/w;
+ const art=(v,x,y,z=1)=>`<g transform="translate(${x} ${y}) scale(${z})" fill="#fff" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">${o[v].map(([c,d])=>`<path d="${d}" vector-effect="non-scaling-stroke"${c?' fill="currentColor"':''}/>`).join('')}</g>`;
+ const H=(x,y,l,t)=>`<path d="M${x} ${y}h${l}M${x} ${y-6}v12M${x+l} ${y-6}v12" stroke="currentColor" stroke-width="1.6"/><text x="${x+l/2}" y="${y+25}" text-anchor="middle">${t}</text>`;
+ const U=(x,y,l,t,left)=>`<path d="M${x} ${y}v${l}M${x-6} ${y}h12M${x-6} ${y+l}h12" stroke="currentColor" stroke-width="1.6"/><text x="${x+(left?-12:12)}" y="${y+l/2+7}" text-anchor="${left?'end':'start'}">${t}</text>`;
+ const X=112,fx=X+(360-w)/2,y2=h+118,g=$('outline');g.setAttribute('viewBox',`0 0 580 ${y2+h+74}`);
+ g.setAttribute('aria-label',`Outline of the ${s.size} seater: ${w} cm wide, 100 cm deep, ${h} cm high`);
+ g.innerHTML=art('front',fx,24)+H(fx,h+44,w,w+' cm')+U(fx+w+16,24,h,h+' cm')+U(fx-16,24+h-seat,seat,'Seat '+seat,1)+`<text class="v" x="14" y="${h+69}">Front</text>`
+ +art('side',X,y2)+H(X,y2+h+20,100,'100 cm')+U(X-16,y2+h-arm,arm,'Arm '+arm,1)+`<text class="v" x="14" y="${y2+h+45}">Side</text>`
+ +art('top',282,y2,k)+H(282,y2+100*k+20,198,w+' cm')+U(496,y2,100*k,'100')+`<text class="v" x="381" y="${y2+100*k+74}" text-anchor="middle">From above</text>`;
+ $('ocap').textContent=`Outline from the 3D model, ${s.size} seater at ${h} cm high. Seat and arm heights are estimates.`}
+fetch('outline.json').then(q=>q.json()).then(q=>{OL=q;outline()}).catch(()=>{$('ocap').textContent='The outline could not load here.'});
+const load=()=>{outline();msg.textContent='Loading the 3D model…';mv.src=`soto-sofa-${s.size}-seater-h${s.height}.glb`;
  place()};
 // Each measurement: two points on the sofa (a, b) and the two ends of its line (c, d)
 const D={w:'Width',d:'Depth',h:'Height'},lab={};
